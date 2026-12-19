@@ -1,0 +1,38 @@
+# Lance la collecte deux fois par jour et publie piscines.json.
+# En cas d'échec, ouvre un ticket GitHub (qui envoie un e-mail) et garde le fichier précédent.
+name: Collecte des horaires
+
+on:
+  schedule:
+    - cron: "0 4 * * *"   # 5 h à Paris en hiver (6 h en été) – l'horaire GitHub est en UTC
+    - cron: "0 11 * * *"  # 12 h à Paris en hiver
+  workflow_dispatch:        # bouton « Run workflow » pour lancer à la main
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Collecter et contrôler
+        run: node scripts/collecte.mjs
+      - name: Enregistrer le nouveau fichier
+        run: |
+          git config user.name "piscirama-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add donnees/piscines.json
+          git diff --cached --quiet || git commit -m "Données du $(TZ=Europe/Paris date +'%d/%m %H:%M')"
+          git push
+      - name: Ouvrir un ticket d'alerte en cas d'échec
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Collecte en échec le $(TZ=Europe/Paris date +'%d/%m à %H:%M')" \
+            --body "La collecte a échoué : le fichier de la veille est conservé. Détail : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

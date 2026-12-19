@@ -1,0 +1,3 @@
+id;date_debut;date_fin;motif
+# Une ligne par fermeture connue. Dates au format AAAA-MM-JJ. date_fin vide = jusqu'à nouvel ordre.
+# Exemple : 2916;2026-12-24;2026-12-26;nettoyage
