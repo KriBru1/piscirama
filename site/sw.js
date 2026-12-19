@@ -3,7 +3,7 @@
 // - Les horaires (piscines.json) sont pris sur le réseau d'abord ; la copie locale ne sert qu'en secours.
 //   Si cette copie a plus de 36 h, le calcul du statut affiche « Statut incertain » de lui-même.
 const CACHE = "piscirama-v3";
-const APP = ["./", "index.html", "app.js", "statut.js", "manifest.webmanifest", "icon.svg", "vendor/leaflet.js", "vendor/leaflet.css"];
+const APP = ["./", "index.html", "app.js?v=3", "statut.js?v=3", "manifest.webmanifest", "icon.svg", "vendor/leaflet.js", "vendor/leaflet.css"];
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(APP)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) =>
