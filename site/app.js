@@ -1,15 +1,20 @@
-// Piscirama – page principale : « quelle piscine est ouverte maintenant, et la plus proche ? »
-// Tout est calculé sur le téléphone : la position ne quitte jamais l'appareil.
+// Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
+// Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
+// Seule une adresse tapée volontairement est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
 import { statut, distanceKm, trier } from "./statut.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const HOTEL_DE_VILLE = [48.8566, 2.3522]; // point de départ tant que la position n'est pas connue
+const HOTEL_DE_VILLE = [48.8566, 2.3522];
+const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+const COULEUR = { ouverte: "#12a150", bientot: "#e08a00", fermee: "#d93025", incertain: "#8a94a6" };
 
 let donnees = null;
-let position = null;
+let depart = null; // { pos: [lat, lon], libelle: "votre position" | adresse | "le point choisi" }
+let enDirect = true; // true = « maintenant », false = jour et heure choisis
+let selection = null;
 
-// Jour et minute actuels à Paris, quel que soit le fuseau du téléphone
+// ---------- Date et heure à Paris ----------
 function instantParis(d = new Date()) {
   const p = Object.fromEntries(
     new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
@@ -17,26 +22,74 @@ function instantParis(d = new Date()) {
   );
   return { date: `${p.year}-${p.month}-${p.day}`, min: Number(p.hour) * 60 + Number(p.minute) };
 }
+const versHHMM = (min) => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
 
+// Instant étudié : maintenant, ou le jour et l'heure choisis
+function instantEtudie() {
+  if (enDirect) return instantParis();
+  const [h, m] = ($("heure").value || "00:00").split(":").map(Number);
+  return { date: $("jour").value, min: h * 60 + m };
+}
+
+function remplirJours() {
+  const auj = instantParis().date;
+  const jours = donnees.jours.filter((d) => d >= auj); // seuls les jours couverts par les données
+  $("jour").innerHTML = jours.map((d, i) => {
+    const dt = new Date(d + "T12:00:00Z");
+    const lib = i === 0 ? "Aujourd'hui" : i === 1 ? "Demain" : `${JOURS[dt.getUTCDay()]} ${dt.getUTCDate()}`;
+    return `<option value="${d}">${lib[0].toUpperCase() + lib.slice(1)}</option>`;
+  }).join("");
+}
+
+function passerEnDirect() {
+  enDirect = true;
+  $("jour").selectedIndex = 0;
+  $("heure").value = versHHMM(instantParis().min);
+  afficher();
+}
+
+// ---------- Carte (fond Plan IGN, Géoplateforme) ----------
+const carte = L.map("carte", { zoomControl: false }).setView(HOTEL_DE_VILLE, 12);
+L.control.zoom({ position: "bottomright" }).addTo(carte);
+L.tileLayer(
+  "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}",
+  { minZoom: 10, maxZoom: 18, attribution: "Fond de carte © IGN – Géoplateforme" }
+).addTo(carte);
+const marqueurs = {};
+let marqueurDepart = null;
+carte.on("click", (e) => placerDepart([e.latlng.lat, e.latlng.lng], "le point choisi sur la carte"));
+
+function placerDepart(pos, libelle, zoom = false) {
+  depart = { pos, libelle };
+  if (marqueurDepart) marqueurDepart.setLatLng(pos);
+  else marqueurDepart = L.circleMarker(pos, { radius: 9, color: "#fff", weight: 3, fillColor: "#0a4fd6", fillOpacity: 1 }).addTo(carte).bindTooltip("Départ");
+  if (zoom) carte.setView(pos, 14);
+  afficher();
+}
+
+// ---------- Affichage ----------
 const fmtKm = (k) => (k < 1 ? `${Math.round((k * 1000) / 50) * 50} m` : `${k.toFixed(1).replace(".", ",")} km`);
 
 function afficher() {
   if (!donnees) return;
-  const { date, min } = instantParis();
-  const depart = position || HOTEL_DE_VILLE;
-  const lignes = trier(
-    donnees.piscines.map((p) => ({ p, km: distanceKm(depart, [p.lat, p.lon]), statut: statut(p, donnees.genere_le, date, min) }))
-  );
+  const { date, min } = instantEtudie();
+  const pos = depart?.pos || HOTEL_DE_VILLE;
+  const lignes = trier(donnees.piscines.map((p) => ({ p, km: distanceKm(pos, [p.lat, p.lon]), statut: statut(p, donnees.genere_le, date, min) })));
+
+  for (const { p, statut: s } of lignes) {
+    marqueurs[p.id].setStyle({ fillColor: COULEUR[s.code] }).setTooltipContent(`${p.nom} · ${s.texte}`);
+  }
 
   const nb = (codes) => lignes.filter((l) => codes.includes(l.statut.code)).length;
+  const quand = enDirect ? "maintenant" : `${$("jour").selectedOptions[0]?.text.toLowerCase()} à ${$("heure").value.replace(":", " h ")}`;
   $("resume").innerHTML =
-    `<b>${nb(["ouverte", "bientot"])} ouvertes maintenant</b> sur ${lignes.length} · ${nb(["incertain"])} incertaines<br>` +
-    `Distances depuis ${position ? "votre position" : "l'Hôtel de Ville : touchez « Me localiser »"}`;
+    `<b>${nb(["ouverte", "bientot"])} ouvertes ${esc(quand)}</b> sur ${lignes.length} · ${nb(["incertain"])} incertaines<br>` +
+    `Distances depuis ${depart ? esc(depart.libelle) : "l'Hôtel de Ville : localisez-vous ou cherchez une adresse"}`;
 
   $("liste").innerHTML = lignes.map(({ p, km, statut: s }) => {
     const dest = `${p.lat},${p.lon}`;
-    return `<li class="${s.code}">
-      <div class="nom">${esc(p.nom.replace(/^Piscine (?=[A-ZÀ-Ý])/, ""))}</div><div class="km">${fmtKm(km)}</div>
+    return `<li id="p-${esc(p.id)}" class="${s.code}${selection === p.id ? " choisie" : ""}">
+      <button type="button" class="nom" data-voir="${esc(p.id)}">${esc(p.nom.replace(/^Piscine (?=[A-ZÀ-Ý])/, ""))}</button><div class="km">${fmtKm(km)}</div>
       <div class="statut"><span class="pastille" aria-hidden="true"></span>${esc(s.texte)} <i>· ${esc(s.detail)}</i></div>
       <div class="actions">
         <a href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit" target="_blank" rel="noopener">Google Maps</a>
@@ -46,22 +99,73 @@ function afficher() {
   }).join("");
 
   const g = new Date(donnees.genere_le);
-  $("maj").textContent = `Données paris.fr du ${g.toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" })} à ${g.toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" })}`;
+  $("maj").textContent = `Horaires paris.fr collectés le ${g.toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" })} à ${g.toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" })}.`;
 }
 
+function choisir(id, depuisCarte) {
+  selection = id;
+  const p = donnees.piscines.find((x) => x.id === id);
+  if (!depuisCarte && p) carte.flyTo([p.lat, p.lon], 15, { duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.6 });
+  afficher();
+  if (depuisCarte) $("p-" + id)?.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+
+// ---------- Commandes ----------
 $("localiser").addEventListener("click", () => {
-  if (!navigator.geolocation) { $("resume").textContent = "Géolocalisation indisponible sur cet appareil."; return; }
+  if (!navigator.geolocation) { $("resume").textContent = "Géolocalisation indisponible : cherchez une adresse ou touchez la carte."; return; }
   $("localiser").textContent = "Localisation…";
   navigator.geolocation.getCurrentPosition(
-    (g) => { position = [g.coords.latitude, g.coords.longitude]; $("localiser").textContent = "Me relocaliser"; afficher(); },
-    () => { $("localiser").textContent = "Me localiser"; $("resume").textContent = "Position refusée ou indisponible : distances depuis l'Hôtel de Ville."; },
+    (g) => { $("localiser").textContent = "Me localiser"; placerDepart([g.coords.latitude, g.coords.longitude], "votre position", true); },
+    () => { $("localiser").textContent = "Me localiser"; $("resume").textContent = "Position refusée ou indisponible : cherchez une adresse ou touchez la carte."; },
     { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
   );
 });
 
-setInterval(afficher, 60000); // le statut change avec l'heure : on recalcule chaque minute
+// Recherche d'adresse : un seul appel à l'API Adresse (IGN) quand on valide, pas à chaque lettre tapée.
+$("recherche").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const q = $("adresse").value.trim();
+  if (q.length < 3) return;
+  $("resultats").innerHTML = "<li>Recherche…</li>";
+  try {
+    const url = `https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=5&lat=${HOTEL_DE_VILLE[0]}&lon=${HOTEL_DE_VILLE[1]}`;
+    const r = await (await fetch(url)).json();
+    const res = (r.features || []).filter((f) => String(f.properties.postcode || "").startsWith("75"));
+    $("resultats").innerHTML = res.length
+      ? res.map((f, i) => `<li><button type="button" data-res="${i}">${esc(f.properties.label)}</button></li>`).join("")
+      : "<li>Aucune adresse trouvée à Paris.</li>";
+    $("resultats").onclick = (ev) => {
+      const b = ev.target.closest("[data-res]");
+      if (!b) return;
+      const f = res[Number(b.dataset.res)];
+      $("adresse").value = f.properties.label;
+      $("resultats").innerHTML = "";
+      placerDepart([f.geometry.coordinates[1], f.geometry.coordinates[0]], f.properties.label, true);
+    };
+  } catch {
+    $("resultats").innerHTML = "<li>Recherche impossible (connexion ?).</li>";
+  }
+});
 
+$("jour").addEventListener("change", () => { enDirect = false; afficher(); });
+$("heure").addEventListener("input", () => { enDirect = false; afficher(); });
+$("maintenant").addEventListener("click", passerEnDirect);
+$("liste").addEventListener("click", (e) => { const b = e.target.closest("[data-voir]"); if (b) choisir(b.dataset.voir, false); });
+setInterval(() => { if (enDirect) passerEnDirect(); }, 60000);
+
+// ---------- Chargement ----------
 fetch("piscines.json", { cache: "no-cache" })
   .then((r) => r.json())
-  .then((d) => { donnees = d; afficher(); })
+  .then((d) => {
+    donnees = d;
+    for (const p of d.piscines) {
+      marqueurs[p.id] = L.circleMarker([p.lat, p.lon], { radius: 8, color: "#fff", weight: 2, fillColor: COULEUR.incertain, fillOpacity: 1 })
+        .addTo(carte).bindTooltip(p.nom).on("click", (ev) => { L.DomEvent.stop(ev); choisir(p.id, true); });
+    }
+    carte.fitBounds(L.latLngBounds(d.piscines.map((p) => [p.lat, p.lon])), { padding: [12, 12] });
+    remplirJours();
+    passerEnDirect();
+  })
   .catch(() => { $("resume").textContent = "Impossible de charger les horaires. Vérifiez votre connexion."; });
+
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});

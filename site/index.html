@@ -5,23 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Piscirama – piscines ouvertes à Paris</title>
 <meta name="theme-color" content="#0a4fd6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="vendor/leaflet.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#071226);--ink:light-dark(#0b1a33,#e8eefb);--mute:light-dark(#53627c,#9fb0cf);--line:light-dark(#dfe6f2,#1d2c4a);--blue:#0a4fd6;
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071226);--ink:light-dark(#0b1a33,#e8eefb);--mute:light-dark(#53627c,#9fb0cf);--line:light-dark(#dfe6f2,#1d2c4a);--card:light-dark(#f4f7fc,#0d1c38);--blue:#0a4fd6;
 --ouverte:light-dark(#0b7a43,#3ddc84);--bientot:light-dark(#a35a00,#ffb547);--fermee:light-dark(#b3261e,#ff7a70);--incertain:light-dark(#5b6475,#a7b1c4);--jaune:#ffd23f}
-*{box-sizing:border-box}
+*{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:var(--blue);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:1}
-h1{font-size:26px;line-height:1.1;margin:0 0 10px;font-weight:800}
+header{background:var(--blue);color:#fff;padding:12px 16px}
+h1{font-size:24px;line-height:1.1;margin:0 0 10px;font-weight:800}
 h1 span{color:var(--jaune)}
-button{font:600 16px system-ui,sans-serif;min-height:48px;width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+.ligne{display:flex;gap:8px;margin-top:8px}
+.ligne>*{flex:1}
+header input,header select{font:16px system-ui,sans-serif;min-height:44px;border-radius:10px;border:0;padding:0 10px;background:#fff;color:#0b1a33;width:100%}
+header button{font:600 15px system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);color:#fff;cursor:pointer;padding:0 12px}
+#recherche button{flex:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+#resultats{list-style:none;margin:6px 0 0;padding:0;background:#fff;border-radius:10px;overflow:hidden}
+#resultats:empty{display:none}
+#resultats li{padding:0;border:0;display:block;color:#0b1a33;font-size:14px}
+#resultats li:not(:has(button)){padding:10px 12px}
+#resultats button{all:unset;display:block;width:100%;padding:10px 12px;cursor:pointer;color:#0b1a33;border-bottom:1px solid #dfe6f2}
+#carte{height:38vh;min-height:220px;background:light-dark(#e8f0ff,#0b1830)}
 #resume{padding:10px 16px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
 #resume b{color:var(--ink)}
 .avert{background:light-dark(#fff6d6,#2a2205);color:light-dark(#5a4500,#ffe08a);padding:10px 16px;font-size:14px}
-ul{list-style:none;margin:0;padding:0 0 16px}
-li{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 12px}
-.nom,.km{font-weight:700;font-size:17px;line-height:1.25}
-.km{white-space:nowrap}
+#liste{list-style:none;margin:0;padding:0 0 16px}
+#liste li{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+#liste li.choisie{background:var(--card)}
+.nom{all:unset;cursor:pointer;font-weight:700;font-size:17px;line-height:1.25}
+.km{font-weight:700;font-size:17px;line-height:1.25;white-space:nowrap}
 .statut{grid-column:1/-1;font-weight:600;font-size:15px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .statut i{font-style:normal;font-weight:400;color:var(--mute)}
 .pastille{width:10px;height:10px;border-radius:50%;flex:none;align-self:center}
@@ -32,20 +47,36 @@ li.incertain .statut{color:var(--incertain)} li.incertain .pastille{background:r
 .actions{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .actions a{font:600 13px system-ui,sans-serif;min-height:40px;display:inline-flex;align-items:center;padding:0 9px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
 footer{padding:16px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.leaflet-container{font:13px system-ui,sans-serif}
 </style>
 </head>
 <body>
 <header>
   <h1>Pisci<span>rama</span></h1>
-  <button id="localiser" type="button">Me localiser</button>
+  <form id="recherche" class="ligne" role="search">
+    <input id="adresse" type="search" placeholder="Une adresse à Paris" aria-label="Adresse de départ" autocomplete="street-address">
+    <button type="submit">Chercher</button>
+  </form>
+  <ul id="resultats"></ul>
+  <div class="ligne">
+    <select id="jour" aria-label="Jour"></select>
+    <input id="heure" type="time" step="900" aria-label="Heure">
+  </div>
+  <div class="ligne">
+    <button id="maintenant" type="button">Maintenant</button>
+    <button id="localiser" type="button">Me localiser</button>
+  </div>
 </header>
+<div id="carte" role="region" aria-label="Carte des piscines"></div>
 <div id="resume">Chargement des horaires…</div>
 <div class="avert"><b>Horaires indicatifs.</b> Vérifiez sur la fiche paris.fr avant de partir.</div>
 <ul id="liste" aria-live="polite"></ul>
 <footer>
   <p id="maj"></p>
-  <p>Votre position est utilisée uniquement sur votre téléphone, elle n'est jamais envoyée. « Statut incertain » : la donnée ne permet pas de garantir l'ouverture.</p>
+  <p><b>Vie privée.</b> Votre position GPS reste sur votre téléphone. Une adresse que vous tapez est envoyée à l'API Adresse de l'IGN, uniquement pour la convertir en coordonnées. Aucun compte, aucun traçage.</p>
+  <p>« Statut incertain » : la donnée ne permet pas de garantir l'ouverture. « Entrée terminée » : paris.fr n'accepte plus de baigneurs dans les 45 minutes avant la fermeture.</p>
 </footer>
+<script src="vendor/leaflet.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
