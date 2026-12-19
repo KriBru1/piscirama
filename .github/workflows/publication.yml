@@ -1,0 +1,39 @@
+# Publie le site sur GitHub Pages : à chaque modification du code,
+# et après chaque collecte réussie (nouvelles données).
+name: Publication du site
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Collecte des horaires"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publication:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Assembler le site avec les dernières données
+        run: cp donnees/piscines.json site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploiement
+        uses: actions/deploy-pages@v4
