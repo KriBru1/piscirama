@@ -22,6 +22,8 @@ jobs:
           node-version: 22
       - name: Collecter et contrôler
         run: node scripts/collecte.mjs
+      - name: Tester le calcul du statut sur les nouvelles données
+        run: npm test
       - name: Enregistrer le nouveau fichier
         run: |
           git config user.name "piscirama-bot"
