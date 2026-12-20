@@ -4,8 +4,10 @@
 //   1. télécharge la page « tous les horaires » de paris.fr (41 piscines, 10 jours) ;
 //   2. lit le tableau et transforme chaque case en créneaux datés ;
 //   3. ajoute les coordonnées et les fermetures saisies à la main ;
-//   4. contrôle le résultat ;
-//   5. écrit donnees/piscines.json, sauf si un contrôle bloquant échoue :
+//   4. compare avec la fiche paris.fr de chaque piscine (fermetures exceptionnelles) :
+//      en cas de désaccord, la case passe en « inconnu » (voir controle-fiches.mjs) ;
+//   5. contrôle le résultat ;
+//   6. écrit donnees/piscines.json, sauf si un contrôle bloquant échoue :
 //      dans ce cas il garde le fichier de la veille et s'arrête en erreur
 //      (GitHub Actions ouvrira alors un ticket d'alerte).
 //
@@ -14,6 +16,7 @@
 //         node scripts/collecte.mjs page.html  (utilise une page déjà enregistrée)
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { lireExceptions, croiser } from "./controle-fiches.mjs";
 
 const SOURCE = "https://www.paris.fr/lieux/piscines/tous-les-horaires";
 const FICHIER_SORTIE = "donnees/piscines.json";
@@ -162,7 +165,36 @@ function appliquerFermetures(piscines) {
   }
 }
 
-// ---------- 4. Contrôles ----------
+// ---------- 4. Contrôle croisé avec les fiches ----------
+
+// Télécharge les 41 fiches une par une (pause de 0,5 s pour ménager paris.fr).
+// Une fiche illisible ne bloque pas la publication : elle est seulement signalée.
+async function controlerFiches(piscines) {
+  let lues = 0, ecarts = 0, exceptions = 0;
+  const echecs = [];
+  for (const p of piscines) {
+    if (!p.fiche) { echecs.push(p.nom); continue; }
+    try {
+      const rep = await fetch(p.fiche, { headers: { "User-Agent": "Piscirama/0.1 (projet personnel non commercial)" } });
+      if (!rep.ok) throw new Error(String(rep.status));
+      const ex = lireExceptions(await rep.text());
+      exceptions += ex.length;
+      const liste = croiser(p, ex);
+      liste.forEach((e) => alertes.push(`contrôle fiche : ${e}`));
+      ecarts += liste.length;
+      lues++;
+    } catch {
+      echecs.push(p.nom);
+    }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  // Aucune exception sur aucune fiche : très improbable, la fiche a sans doute changé de format.
+  if (lues >= 30 && exceptions === 0) alertes.push("contrôle fiche : aucune fermeture exceptionnelle lue sur les fiches, format paris.fr peut-être changé");
+  if (echecs.length) alertes.push(`contrôle fiche impossible pour ${echecs.length} piscine(s) : ${echecs.join(", ")}`);
+  return { lues, ecarts, exceptions };
+}
+
+// ---------- 5. Contrôles ----------
 
 function controler(piscines, dates, aujourdhui) {
   if (piscines.length < MIN_PISCINES) erreurs.push(`seulement ${piscines.length} piscines lues (minimum ${MIN_PISCINES})`);
@@ -186,7 +218,7 @@ function controler(piscines, dates, aujourdhui) {
   return { cases: toutes.length, inconnues };
 }
 
-// ---------- 5. Exécution ----------
+// ---------- 6. Exécution ----------
 
 const aujourdhui = aujourdhuiParis();
 const html = await recupererPage();
@@ -195,6 +227,8 @@ const dates = lireDates(tableau, aujourdhui);
 const piscines = lirePiscines(tableau, dates);
 ajouterReference(piscines);
 appliquerFermetures(piscines);
+// Le contrôle des fiches est sauté si on rejoue une page enregistrée (hors ligne) ou si CONTROLE_FICHES=0.
+const fiches = process.argv[2] || process.env.CONTROLE_FICHES === "0" ? null : await controlerFiches(piscines);
 const stats = controler(piscines, dates, aujourdhui);
 
 for (const p of piscines) {
@@ -205,6 +239,7 @@ for (const p of piscines) {
 
 console.log(`Piscines lues : ${piscines.length} · jours : ${dates[0]} → ${dates.at(-1)}`);
 console.log(`Cases : ${stats.cases}, dont ${stats.inconnues} en statut inconnu`);
+console.log(fiches ? `Fiches contrôlées : ${fiches.lues}/${piscines.length}, écarts : ${fiches.ecarts}` : "Contrôle des fiches non lancé");
 alertes.forEach((a) => console.log(`ALERTE  ${a}`));
 erreurs.forEach((e) => console.log(`ERREUR  ${e}`));
 
