@@ -16,11 +16,12 @@ test("lit les exceptions de la fiche : dates, motif, jours", () => {
 
 const piscine = (jours) => ({ nom: "Test", jours: structuredClone(jours) });
 
-test("fiche « fermé » mais tableau avec horaires → statut inconnu", () => {
+test("fiche « fermé » mais tableau avec horaires → fermée, avec le motif", () => {
   const p = piscine({ "2026-12-24": { etat: "horaires", creneaux: [["07:00", "15:00"]] } });
   const ecarts = croiser(p, ex);
   assert.equal(ecarts.length, 1);
-  assert.equal(p.jours["2026-12-24"].etat, "inconnu");
+  assert.equal(p.jours["2026-12-24"].etat, "fermee");
+  assert.match(p.jours["2026-12-24"].raison, /Travaux/);
 });
 
 test("horaires différents entre fiche et tableau → statut inconnu", () => {

@@ -3,8 +3,8 @@
 // Pourquoi : la page « tous les horaires » est notre source principale, mais la fiche
 // de chaque piscine liste aussi les « fermetures ou horaires exceptionnels » (nettoyage,
 // travaux, veille de Noël…). Si les deux sources ne disent pas la même chose pour un jour,
-// on ne sait pas qui a raison : la case passe en « inconnu », donc l'app affichera
-// « Statut incertain » et jamais « Ouverte ».
+// on ne sait pas qui a raison. Si la fiche dit « fermé », la piscine est affichée fermée ;
+// si les horaires diffèrent, la case passe en « inconnu » (« Statut incertain », jamais « Ouverte »).
 //
 // Ce fichier ne fait aucun appel réseau : il lit du HTML et compare. C'est collecte.mjs
 // qui télécharge les fiches. Il est donc testable hors ligne (tests/controle-fiches.test.mjs).
@@ -61,8 +61,10 @@ export function croiser(p, exceptions) {
       const motif = e.motif ? ` (${e.motif})` : "";
       if (attendu === "F") {
         if (j.etat === "horaires") {
-          ecarts.push(`${p.nom}, ${date} : la fiche indique « fermé »${motif}, le tableau ${resumer(j)}`);
-          p.jours[date] = { etat: "inconnu", raison: `paris.fr se contredit : la fiche indique une fermeture${motif}` };
+          // Décision du 20/12 : la fiche « fermé » l'emporte (si elle se trompe, on annonce
+          // fermée une piscine ouverte, ce qui n'est pas le risque n°1).
+          ecarts.push(`${p.nom}, ${date} : la fiche indique « fermé »${motif}, le tableau ${resumer(j)} → affichée fermée`);
+          p.jours[date] = { etat: "fermee", raison: `fermeture indiquée sur la fiche paris.fr${motif}` };
         }
       } else if (j.etat === "fermee" || (j.etat === "horaires" && JSON.stringify(j.creneaux) !== JSON.stringify(attendu))) {
         const fiche = attendu.map((c) => c.join("-")).join(", ");
