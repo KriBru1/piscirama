@@ -28,6 +28,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #resultats li{padding:0;border:0;display:block;color:#0b1a33;font-size:14px}
 #resultats li:not(:has(button)){padding:10px 12px}
 #resultats button{all:unset;display:block;width:100%;padding:10px 12px;cursor:pointer;color:#0b1a33;border-bottom:1px solid #dfe6f2}
+#carte-boite{position:relative}
+#carte-info{position:absolute;z-index:1000;top:8px;left:8px;right:8px;margin:0;padding:6px 10px;border-radius:8px;background:rgba(11,26,51,.85);color:#fff;font-size:13px;text-align:center;pointer-events:none}
 #carte{height:38vh;min-height:220px;background:light-dark(#e8f0ff,#0b1830)}
 #resume{padding:10px 16px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
 #resume b{color:var(--ink)}
@@ -67,7 +69,8 @@ footer{padding:16px;font-size:13px;color:var(--mute);border-top:1px solid var(--
     <button id="localiser" type="button">Me localiser</button>
   </div>
 </header>
-<div id="carte" role="region" aria-label="Carte des piscines"></div>
+<div id="carte-boite"><div id="carte" role="region" aria-label="Carte des piscines"></div>
+<p id="carte-info" hidden>Hors connexion : seuls les quartiers déjà consultés s'affichent en détail.</p></div>
 <div id="resume">Chargement des horaires…</div>
 <div class="avert"><b>Horaires indicatifs.</b> Vérifiez sur la fiche paris.fr avant de partir.</div>
 <ul id="liste" aria-live="polite"></ul>
@@ -77,6 +80,6 @@ footer{padding:16px;font-size:13px;color:var(--mute);border-top:1px solid var(--
   <p>« Statut incertain » : la donnée ne permet pas de garantir l'ouverture. « Entrée terminée » : paris.fr n'accepte plus de baigneurs dans les 45 minutes avant la fermeture.</p>
 </footer>
 <script src="vendor/leaflet.js"></script>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>
