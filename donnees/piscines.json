@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-20T11:23:01.675Z",
+ "genere_le": "2026-12-20T12:47:56.763Z",
  "source": "https://www.paris.fr/lieux/piscines/tous-les-horaires",
  "jours": [
   "2026-12-20",
@@ -17,7 +17,7 @@
   "contrôle fiche : Piscine Marie-Marvingt, 2026-12-20 : la fiche indique 08:00-12:00, 14:00-18:00 (Raisons de sécurité), le tableau 08:00-18:00",
   "contrôle fiche : Piscine Georges Rigal, 2026-12-20 : la fiche indique 08:00-12:30, 14:30-18:00 (Raisons de sécurité), le tableau 08:00-18:00",
   "contrôle fiche : Piscine Dunois, 2026-12-20 : la fiche indique 09:30-18:00 (Incident technique), le tableau 08:00-18:00",
-  "contrôle fiche : Piscine Rouvet, 2026-12-20 : la fiche indique « fermé » (Mouvement social), le tableau 08:00-18:00",
+  "contrôle fiche : Piscine Rouvet, 2026-12-20 : la fiche indique « fermé » (Mouvement social), le tableau 08:00-18:00 → affichée fermée",
   "Piscine Marie-Marvingt, 2026-12-20 : paris.fr se contredit : la fiche indique 08:00-12:00, 14:00-18:00 (Raisons de sécurité)",
   "Piscine Georges Rigal, 2026-12-20 : paris.fr se contredit : la fiche indique 08:00-12:30, 14:30-18:00 (Raisons de sécurité)",
   "Piscine Dunois, 2026-12-20 : paris.fr se contredit : la fiche indique 09:30-18:00 (Incident technique)",
@@ -28,8 +28,7 @@
   "Piscine Hébert, 2026-12-26 : libellé « ouverture scolaire » : créneau peut-être fermé au public",
   "Piscine Hébert, 2026-12-27 : libellé « ouverture scolaire » : créneau peut-être fermé au public",
   "Piscine Hébert, 2026-12-28 : libellé « ouverture scolaire » : créneau peut-être fermé au public",
-  "Piscine Hébert, 2026-12-29 : libellé « ouverture scolaire » : créneau peut-être fermé au public",
-  "Piscine Rouvet, 2026-12-20 : paris.fr se contredit : la fiche indique une fermeture (Mouvement social)"
+  "Piscine Hébert, 2026-12-29 : libellé « ouverture scolaire » : créneau peut-être fermé au public"
  ],
  "piscines": [
   {
@@ -3072,8 +3071,8 @@
    "fiche": "https://www.paris.fr/lieux/piscine-rouvet-2947",
    "jours": {
     "2026-12-20": {
-     "etat": "inconnu",
-     "raison": "paris.fr se contredit : la fiche indique une fermeture (Mouvement social)"
+     "etat": "fermee",
+     "raison": "fermeture indiquée sur la fiche paris.fr (Mouvement social)"
     },
     "2026-12-21": {
      "etat": "horaires",
