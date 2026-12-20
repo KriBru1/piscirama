@@ -1,7 +1,7 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Seule une adresse tapée volontairement est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier } from "./statut.js?v=3";
+import { statut, distanceKm, trier } from "./statut.js?v=4";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -51,10 +51,25 @@ function passerEnDirect() {
 // ---------- Carte (fond Plan IGN, Géoplateforme) ----------
 const carte = L.map("carte", { zoomControl: false }).setView(HOTEL_DE_VILLE, 12);
 L.control.zoom({ position: "bottomright" }).addTo(carte);
-L.tileLayer(
+const fond = L.tileLayer(
   "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}",
-  { minZoom: 10, maxZoom: 18, attribution: "Fond de carte © IGN – Géoplateforme" }
+  { minZoom: 10, maxZoom: 18, attribution: "Fond de carte © IGN – Géoplateforme · Contours © Ville de Paris (ODbL)" }
 ).addTo(carte);
+
+// Fond de repli : contours des arrondissements (fichier local, gardé hors connexion),
+// placés SOUS les tuiles IGN : ils ne se voient que là où une tuile manque.
+carte.createPane("repli").style.zIndex = 150;
+fetch("paris.json")
+  .then((r) => r.json())
+  .then((geo) => L.geoJSON(geo, { pane: "repli", interactive: false, style: { color: "#6f8fd8", weight: 1, opacity: 0.7, fillColor: "#6f8fd8", fillOpacity: 0.08 } }).addTo(carte))
+  .catch(() => {});
+
+// Message si des tuiles n'ont pas pu être chargées (le plus souvent : pas de connexion).
+let tuilesEnErreur = 0;
+fond.on("loading", () => { tuilesEnErreur = 0; });
+fond.on("tileerror", () => { tuilesEnErreur++; });
+fond.on("load", () => { $("carte-info").hidden = tuilesEnErreur === 0; });
+window.addEventListener("online", () => fond.redraw());
 const marqueurs = {};
 let marqueurDepart = null;
 carte.on("click", (e) => placerDepart([e.latlng.lat, e.latlng.lng], "le point choisi sur la carte"));
