@@ -2,12 +2,13 @@
 // - L'application (pages, scripts, contours de Paris) est gardée en cache.
 // - Les horaires (piscines.json) sont pris sur le réseau d'abord ; la copie locale ne sert qu'en secours.
 //   Si cette copie a plus de 36 h, le calcul du statut affiche « Statut incertain » de lui-même.
+//   Elle est prise dès l'installation, pour que la liste marche hors connexion même juste après une mise à jour.
 // - Les tuiles du Plan IGN déjà affichées sont gardées (au plus 400, les plus anciennes sont effacées),
 //   pour revoir hors connexion les quartiers déjà consultés. Aucune tuile n'est téléchargée à l'avance.
-const CACHE = "piscirama-v4";
+const CACHE = "piscirama-v5";
 const CACHE_TUILES = "piscirama-tuiles-1"; // séparé : on ne le vide pas à chaque version de l'app
 const MAX_TUILES = 400; // environ 10 à 15 Mo
-const APP = ["./", "index.html", "app.js?v=4", "statut.js?v=4", "manifest.webmanifest", "icon.svg", "paris.json", "vendor/leaflet.js", "vendor/leaflet.css"];
+const APP = ["./", "index.html", "app.js?v=5", "statut.js?v=5", "piscines.json", "manifest.webmanifest", "icon.svg", "paris.json", "vendor/leaflet.js", "vendor/leaflet.css"];
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(APP)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) =>
