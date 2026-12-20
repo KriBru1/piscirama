@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-20T04:35:09.957Z",
+ "genere_le": "2026-12-20T07:02:27.827Z",
  "source": "https://www.paris.fr/lieux/piscines/tous-les-horaires",
  "jours": [
   "2026-12-20",
@@ -14,6 +14,7 @@
   "2026-12-29"
  ],
  "alertes": [
+  "contrôle fiche impossible pour 1 piscine(s) : Piscine Hébert",
   "Piscine Hébert, 2026-12-20 : libellé « ouverture scolaire » : créneau peut-être fermé au public",
   "Piscine Hébert, 2026-12-21 : libellé « ouverture scolaire » : créneau peut-être fermé au public",
   "Piscine Hébert, 2026-12-22 : libellé « ouverture scolaire » : créneau peut-être fermé au public",
