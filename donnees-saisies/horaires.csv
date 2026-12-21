@@ -1,0 +1,4 @@
+id;date_debut;date_fin;jour;creneaux;source
+# Horaires au public des jours que paris.fr laisse vides (« non renseigné »). Une ligne par jour de semaine.
+# date_fin obligatoire : après cette date, la piscine repasse en « Statut incertain ».
+# Exemple : 2949;2026-12-21;2027-01-03;Lundi;10:00-13:00,14:00-20:00;vallerey-piscine.fr, relevé le 22/12
