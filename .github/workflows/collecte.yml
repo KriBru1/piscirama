@@ -8,6 +8,11 @@ on:
     - cron: "0 4 * * *"   # 5 h à Paris en hiver (6 h en été) – l'horaire GitHub est en UTC
     - cron: "0 11 * * *"  # 12 h à Paris en hiver
   workflow_dispatch:        # bouton « Run workflow » pour lancer à la main
+    inputs:
+      simuler_echec:
+        description: "Simuler un échec pour tester l'alerte e-mail"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -30,6 +35,9 @@ jobs:
       LIEN_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
+      - name: Simuler un échec (test de l'alerte uniquement)
+        if: inputs.simuler_echec
+        run: exit 1
       - uses: actions/setup-node@v4
         with:
           node-version: 22
