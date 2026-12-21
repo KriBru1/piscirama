@@ -14,15 +14,24 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  issues: write
 
+# Une seule publication à la fois. On n'interrompt plus celle en cours (c'est ce qui a fait
+# échouer la publication du 20/12 à 13 h 47) : la suivante attend, puis publie la dernière version.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   publication:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    # Informations utilisées par le script d'alerte
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PROPRIETAIRE: ${{ github.repository_owner }}
+      LIEN_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     environment:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
@@ -32,8 +41,18 @@ jobs:
           ref: main
       - name: Assembler le site avec les dernières données
         run: cp donnees/piscines.json site/
+      # Nom unique par tentative : une relance (« Re-run ») ne bute plus sur l'archive de la tentative précédente
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+          name: site-${{ github.run_attempt }}
       - id: deploiement
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: site-${{ github.run_attempt }}
+      - name: Alerter en cas d'échec
+        if: failure()
+        run: .github/scripts/alerte.sh echec "Publication"
+      - name: Fermer l'alerte si tout remarche
+        if: success()
+        run: .github/scripts/alerte.sh retour "Publication"

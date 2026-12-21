@@ -1,5 +1,6 @@
 # Lance la collecte deux fois par jour et publie piscines.json.
-# En cas d'échec, ouvre un ticket GitHub (qui envoie un e-mail) et garde le fichier précédent.
+# En cas d'échec, ouvre un ticket GitHub qui mentionne la propriétaire (=> e-mail) et garde le fichier précédent.
+# Le ticket se ferme tout seul à la collecte réussie suivante.
 name: Collecte des horaires
 
 on:
@@ -7,16 +8,36 @@ on:
     - cron: "0 4 * * *"   # 5 h à Paris en hiver (6 h en été) – l'horaire GitHub est en UTC
     - cron: "0 11 * * *"  # 12 h à Paris en hiver
   workflow_dispatch:        # bouton « Run workflow » pour lancer à la main
+    inputs:
+      simuler_echec:
+        description: "Simuler un échec pour tester l'alerte e-mail"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
   issues: write
 
+# Une seule collecte à la fois : un lancement manuel pendant la collecte planifiée attend son tour
+# (sinon les deux enregistrent piscines.json en même temps et l'une échoue).
+concurrency:
+  group: collecte
+  cancel-in-progress: false
+
 jobs:
   collecte:
     runs-on: ubuntu-latest
+    # Informations utilisées par le script d'alerte
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PROPRIETAIRE: ${{ github.repository_owner }}
+      LIEN_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
+      - name: Simuler un échec (test de l'alerte uniquement)
+        if: inputs.simuler_echec
+        run: exit 1
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -30,11 +51,12 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add donnees/piscines.json
           git diff --cached --quiet || git commit -m "Données du $(TZ=Europe/Paris date +'%d/%m %H:%M')"
+          # Si du code a été poussé pendant la collecte, se remettre à jour avant d'envoyer
+          git pull --rebase origin main
           git push
-      - name: Ouvrir un ticket d'alerte en cas d'échec
+      - name: Alerter en cas d'échec
         if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh issue create --title "Collecte en échec le $(TZ=Europe/Paris date +'%d/%m à %H:%M')" \
-            --body "La collecte a échoué : le fichier de la veille est conservé. Détail : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: .github/scripts/alerte.sh echec "Collecte"
+      - name: Fermer l'alerte si tout remarche
+        if: success()
+        run: .github/scripts/alerte.sh retour "Collecte"
