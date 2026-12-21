@@ -1,4 +1,11 @@
 id;date_debut;date_fin;jour;creneaux;source
 # Horaires au public des jours que paris.fr laisse vides (« non renseigné »). Une ligne par jour de semaine.
 # date_fin obligatoire : après cette date, la piscine repasse en « Statut incertain ».
-# Exemple : 2949;2026-12-21;2027-01-03;Lundi;10:00-13:00,14:00-20:00;vallerey-piscine.fr, relevé le 22/12
+# Georges-Vallerey (UCPA), vacances de Noël. Le site affiche 7 h ou 10 h pour l'ouverture du mercredi selon le document :
+# on retient 10 h, le plus prudent. Jeudis 24 et 31/12 : fermeture avancée à 17 h. Vendredis 25/12 et 1/01 : fermée.
+2949;2026-12-21;2027-01-03;Lundi;10:00-20:00;vallerey-piscine.fr, relevé le 21/12/2026
+2949;2026-12-21;2027-01-03;Mardi;10:00-22:00;vallerey-piscine.fr, relevé le 21/12/2026
+2949;2026-12-21;2027-01-03;Mercredi;10:00-20:00;vallerey-piscine.fr, relevé le 21/12/2026
+2949;2026-12-21;2027-01-03;Jeudi;10:00-17:00;vallerey-piscine.fr, relevé le 21/12/2026
+2949;2026-12-21;2027-01-03;Samedi;10:00-20:00;vallerey-piscine.fr, relevé le 21/12/2026
+2949;2026-12-21;2027-01-03;Dimanche;10:00-20:00;vallerey-piscine.fr, relevé le 21/12/2026

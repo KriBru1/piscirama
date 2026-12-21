@@ -39,6 +39,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #liste li.choisie{background:var(--card)}
 .nom{all:unset;cursor:pointer;font-weight:700;font-size:17px;line-height:1.25}
 .km{font-weight:700;font-size:17px;line-height:1.25;white-space:nowrap}
+.source{grid-column:1/-1;font-size:13px;opacity:.75}
 .statut{grid-column:1/-1;font-weight:600;font-size:15px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .statut i{font-style:normal;font-weight:400;color:var(--mute)}
 .pastille{width:10px;height:10px;border-radius:50%;flex:none;align-self:center}
@@ -79,9 +80,9 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
   <p id="maj"></p>
   <p><a href="apropos.html">À propos : sources des données, licences, contact</a></p>
   <p><b>Vie privée.</b> Votre position GPS reste sur votre téléphone. Une adresse que vous tapez est envoyée à l'API Adresse de l'IGN, uniquement pour la convertir en coordonnées. Aucun compte, aucun traçage.</p>
-  <p>« Statut incertain » : la donnée ne permet pas de garantir l'ouverture. « Entrée terminée » : paris.fr n'accepte plus de baigneurs dans les 45 minutes avant la fermeture.</p>
+  <p>« Statut incertain » : la donnée ne permet pas de garantir l'ouverture. « Entrée terminée » : la piscine n'accepte plus de baigneurs dans les 45 minutes avant la fermeture (1 h à Georges-Vallerey).</p>
 </footer>
 <script src="vendor/leaflet.js"></script>
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=7"></script>
 </body>
 </html>

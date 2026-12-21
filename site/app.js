@@ -1,7 +1,7 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Seule une adresse tapée volontairement est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier } from "./statut.js?v=6";
+import { statut, distanceKm, trier } from "./statut.js?v=7";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -106,6 +106,7 @@ function afficher() {
     return `<li id="p-${esc(p.id)}" class="${s.code}${selection === p.id ? " choisie" : ""}">
       <button type="button" class="nom" data-voir="${esc(p.id)}">${esc(p.nom.replace(/^Piscine (?=[A-ZÀ-Ý])/, ""))}</button><div class="km">${fmtKm(km)}</div>
       <div class="statut"><span class="pastille" aria-hidden="true"></span>${esc(s.texte)} <i>· ${esc(s.detail)}</i></div>
+      ${p.jours[date]?.source ? `<div class="source">Horaires : ${esc(p.jours[date].source)}</div>` : ""}
       <div class="actions">
         <a href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit" target="_blank" rel="noopener">Google Maps</a>
         <a href="https://citymapper.com/directions?endcoord=${dest}&endname=${encodeURIComponent(p.nom)}" target="_blank" rel="noopener">Citymapper</a>

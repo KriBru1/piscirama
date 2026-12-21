@@ -139,7 +139,7 @@ export function completerHoraires(piscines, lignes) {
     for (const [date, j] of Object.entries(p.jours)) {
       if (j.raison !== "non renseigné par paris.fr") continue;
       if (date < l.date_debut || date > l.date_fin || jourSemaine(date) !== l.jour) continue;
-      p.jours[date] = { etat: "horaires", creneaux, libelle: `Horaires saisis à la main (${l.source})` };
+      p.jours[date] = { etat: "horaires", creneaux, source: l.source };
     }
   }
   return refus;

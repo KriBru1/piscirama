@@ -148,6 +148,8 @@ function ajouterReference(piscines) {
     p.lon = Number(r.lon);
     p.longueur_bassin_m = r.longueur_bassin_m ? Number(r.longueur_bassin_m) : null;
     p.type_bassin = r.type_bassin || null;
+    // Vide = règle générale de paris.fr (45 min). Vallerey ferme ses caisses 1 h avant.
+    if (r.derniere_entree_min) p.derniere_entree_min = Number(r.derniere_entree_min);
     p.tarif_plein_eur = r.tarif_plein_eur ? Number(r.tarif_plein_eur) : null;
   }
 }
