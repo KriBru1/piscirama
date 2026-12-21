@@ -11,3 +11,13 @@ Application web mobile (PWA) : quelle piscine municipale de Paris est ouverte ma
 - `.github/workflows/collecte.yml` : collecte automatique à 5 h et 12 h (heure de Paris), ticket d'alerte en cas d'échec.
 
 Horaires indicatifs : vérifiez sur paris.fr.
+
+## Sources et licences
+
+- Horaires : paris.fr (contenu © Ville de Paris), repris à titre d'information avec lien vers chaque fiche.
+- Coordonnées des piscines : Paris Data, « Îlots de fraîcheur – Équipements / Activités », licence ODbL.
+- Contours des arrondissements (`site/paris.json`) : Paris Data, « Arrondissements », licence ODbL.
+- Fond de carte Plan IGN et géocodage : IGN – Géoplateforme, Licence Ouverte 2.0.
+- `donnees-saisies/piscines-reference.csv` dérive de données ODbL : il est mis à disposition sous licence ODbL (https://opendatacommons.org/licenses/odbl/1-0/).
+
+Détail affiché dans l'application : page `site/apropos.html`.
