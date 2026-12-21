@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos – Piscirama</title>
+<meta name="theme-color" content="#0a4fd6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071226);--ink:light-dark(#0b1a33,#e8eefb);--mute:light-dark(#53627c,#9fb0cf);--line:light-dark(#dfe6f2,#1d2c4a);--blue:#0a4fd6;--lien:light-dark(#0a4fd6,#8fb4ff);--jaune:#ffd23f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--blue);color:#fff;padding:12px 16px}
+header a{color:#fff;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+h1{font-size:24px;line-height:1.1;margin:4px 0 6px;font-weight:800}
+h1 span{color:var(--jaune)}
+main{padding:4px 16px 24px;max-width:46rem}
+h2{font-size:19px;margin:24px 0 8px}
+ul{padding-left:20px;margin:0}
+li{margin:0 0 10px}
+a{color:var(--lien)}
+a:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+.note{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <a href="./">← Retour aux piscines</a>
+  <h1>Pisci<span>rama</span> – à propos</h1>
+</header>
+<main>
+  <p>Piscirama indique quelles piscines municipales de Paris sont ouvertes, maintenant ou à l'heure choisie, et lesquelles sont les plus proches. C'est un projet personnel et gratuit. <b>Ce n'est pas un service de la Ville de Paris.</b></p>
+  <p>Les horaires sont indicatifs : vérifiez toujours sur la fiche paris.fr de la piscine avant de partir.</p>
+
+  <h2>D'où viennent les données</h2>
+  <ul>
+    <li><b>Horaires et fermetures</b> : site <a href="https://www.paris.fr/lieux/piscines/tous-les-horaires" rel="noopener">paris.fr, page « horaires des piscines »</a> et fiche de chaque piscine, consultés deux fois par jour. Contenu © Ville de Paris, repris à titre d'information, avec un lien vers la fiche officielle de chaque piscine.</li>
+    <li><b>Position des piscines</b> : <a href="https://opendata.paris.fr/explore/dataset/ilots-de-fraicheur-equipements-activites/" rel="noopener">Paris Data, jeu « Îlots de fraîcheur – Équipements / Activités »</a>, Ville de Paris, sous licence <a href="https://opendatacommons.org/licenses/odbl/" rel="noopener">ODbL</a>.</li>
+    <li><b>Contours des arrondissements</b> (carte hors connexion) : <a href="https://opendata.paris.fr/explore/dataset/arrondissements/" rel="noopener">Paris Data, jeu « Arrondissements »</a>, Ville de Paris, sous licence ODbL.</li>
+    <li><b>Fond de carte</b> : Plan IGN, © IGN – Géoplateforme, sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0</a>.</li>
+    <li><b>Recherche d'adresse</b> : service de géocodage de la Géoplateforme (IGN), à partir de la Base Adresse Nationale, sous Licence Ouverte 2.0.</li>
+    <li><b>Affichage de la carte</b> : bibliothèque <a href="https://leafletjs.com/" rel="noopener">Leaflet</a> 1.9.4, © Vladimir Agafonkin, licence BSD-2.</li>
+  </ul>
+
+  <h2>Licence de nos données</h2>
+  <p>La table des piscines (position, caractéristiques) dérive de données sous ODbL. Elle est donc partagée à son tour sous <a href="https://opendatacommons.org/licenses/odbl/" rel="noopener">licence ODbL</a>, dans le <a href="https://github.com/KriBru1/piscirama/tree/main/donnees-saisies" rel="noopener">dépôt du projet</a>. Les horaires restent la propriété de la Ville de Paris.</p>
+
+  <h2>Vie privée</h2>
+  <p>Votre position GPS reste sur votre téléphone. Une adresse que vous tapez est envoyée au service de géocodage de l'IGN, uniquement pour la convertir en coordonnées. Pas de compte, pas de publicité, aucun traçage.</p>
+
+  <h2>Contact</h2>
+  <p>Une erreur d'horaire, une demande de retrait ou une question : <a href="https://github.com/KriBru1/piscirama/issues" rel="noopener">ouvrez un ticket sur le dépôt du projet</a>.</p>
+  <p class="note">Code source : <a href="https://github.com/KriBru1/piscirama" rel="noopener">github.com/KriBru1/piscirama</a>.</p>
+</main>
+</body>
+</html>

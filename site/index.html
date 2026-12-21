@@ -49,6 +49,7 @@ li.incertain .statut{color:var(--incertain)} li.incertain .pastille{background:r
 .actions{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .actions a{font:600 13px system-ui,sans-serif;min-height:40px;display:inline-flex;align-items:center;padding:0 9px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
 footer{padding:16px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
 .leaflet-container{font:13px system-ui,sans-serif}
 </style>
 </head>
@@ -76,10 +77,11 @@ footer{padding:16px;font-size:13px;color:var(--mute);border-top:1px solid var(--
 <ul id="liste" aria-live="polite"></ul>
 <footer>
   <p id="maj"></p>
+  <p><a href="apropos.html">À propos : sources des données, licences, contact</a></p>
   <p><b>Vie privée.</b> Votre position GPS reste sur votre téléphone. Une adresse que vous tapez est envoyée à l'API Adresse de l'IGN, uniquement pour la convertir en coordonnées. Aucun compte, aucun traçage.</p>
   <p>« Statut incertain » : la donnée ne permet pas de garantir l'ouverture. « Entrée terminée » : paris.fr n'accepte plus de baigneurs dans les 45 minutes avant la fermeture.</p>
 </footer>
 <script src="vendor/leaflet.js"></script>
-<script type="module" src="app.js?v=5"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>
