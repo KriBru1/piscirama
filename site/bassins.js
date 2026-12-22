@@ -5,14 +5,24 @@
 const nombre = (n) => String(n).replace(".", ",");
 const euros = (n) => `${Number.isInteger(n) ? n : n.toFixed(2).replace(".", ",")} €`;
 
-// « 50 m (parfois divisé en 2 × 25 m) + 15 m · découvrable en été »
+// Longueurs de nage d'une piscine : bassins de 25 m et plus. Un 50 m à mur amovible compte pour 25 ET 50.
+const grands = (p) => (p.bassins || []).filter((b) => b.longueur_m >= 25).sort((a, b) => b.longueur_m - a.longueur_m);
+const modulable = (b) => b.modulable && b.longueur_m === 50;
+function longueursNage(p) {
+  const l = grands(p).flatMap((b) => (modulable(b) ? [25, 50] : [b.longueur_m]));
+  return l.length ? l : [p.longueur_bassin_m].filter(Boolean); // longueur saisie à la main, sans détail des bassins
+}
+
+// Étiquette mise en évidence : « 25 m », « 33 m », « 25 ou 50 m », « 33 m + 25 m »
+export function etiquetteLongueur(p) {
+  const textes = grands(p).map((b) => (modulable(b) ? "25 ou 50 m" : `${nombre(b.longueur_m)} m`));
+  return [...new Set(textes.length ? textes : longueursNage(p).map((l) => `${nombre(l)} m`))].join(" + ");
+}
+
+// Complément : « petit bassin 12,5 m · découvrable en été »
 export function texteBassins(p) {
-  const connus = (p.bassins || []).filter((b) => b.longueur_m).sort((a, b) => b.longueur_m - a.longueur_m);
-  const morceaux = connus.length
-    ? connus.map((b) => `${nombre(b.longueur_m)} m${b.modulable && b.longueur_m === 50 ? " (parfois divisé en 2 × 25 m)" : ""}`)
-    : p.longueur_bassin_m ? [`${nombre(p.longueur_bassin_m)} m`] : [];
-  const longueurs = morceaux.length ? `Bassin${morceaux.length > 1 ? "s" : ""} ${morceaux.join(" + ")}` : "";
-  return [longueurs, p.type_bassin].filter(Boolean).join(" · ");
+  const petits = (p.bassins || []).filter((b) => b.longueur_m && b.longueur_m < 25).map((b) => `petit bassin ${nombre(b.longueur_m)} m`);
+  return [...petits, p.type_bassin].filter(Boolean).join(" · ");
 }
 
 // « Entrée 4,10 €, réduit 2,85 € · tarif d'été 5,05 €, réduit 3,70 € »
@@ -27,6 +37,6 @@ export function texteTarif(p) {
   ].filter(Boolean).join(" · ");
 }
 
-// longueurMin : 0 (toutes), 33 ou 50 ; decouvert : true = bassin extérieur ou toit ouvrant seulement
-export const correspond = (p, longueurMin, decouvert) =>
-  (!longueurMin || (p.longueur_bassin_m || 0) >= longueurMin) && (!decouvert || Boolean(p.type_bassin));
+// longueur : 0 (toutes), 25, 33 ou 50 ; decouvert : true = bassin extérieur ou toit ouvrant seulement
+export const correspond = (p, longueur, decouvert) =>
+  (!longueur || longueursNage(p).includes(longueur)) && (!decouvert || Boolean(p.type_bassin));

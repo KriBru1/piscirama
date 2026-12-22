@@ -1,8 +1,8 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Seule une adresse tapée volontairement est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier } from "./statut.js?v=8";
-import { texteBassins, texteTarif, correspond } from "./bassins.js?v=8";
+import { statut, distanceKm, trier } from "./statut.js?v=9";
+import { etiquetteLongueur, texteBassins, texteTarif, correspond } from "./bassins.js?v=9";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -90,8 +90,8 @@ function afficher() {
   if (!donnees) return;
   const { date, min } = instantEtudie();
   const pos = depart?.pos || HOTEL_DE_VILLE;
-  const longueurMin = Number($("longueur").value), decouvert = $("decouvert").value === "oui";
-  const retenues = donnees.piscines.filter((p) => correspond(p, longueurMin, decouvert));
+  const longueur = Number($("longueur").value), decouvert = $("decouvert").value === "oui";
+  const retenues = donnees.piscines.filter((p) => correspond(p, longueur, decouvert));
   // Les piscines écartées par les filtres quittent aussi la carte.
   for (const p of donnees.piscines) {
     if (retenues.includes(p)) marqueurs[p.id].addTo(carte);
@@ -115,7 +115,8 @@ function afficher() {
       <button type="button" class="nom" data-voir="${esc(p.id)}">${esc(p.nom.replace(/^Piscine (?=[A-ZÀ-Ý])/, ""))}</button><div class="km">${fmtKm(km)}</div>
       <div class="statut"><span class="pastille" aria-hidden="true"></span>${esc(s.texte)} <i>· ${esc(s.detail)}</i></div>
       ${p.jours[date]?.source ? `<div class="source">Horaires : ${esc(p.jours[date].source)}</div>` : ""}
-      ${[texteBassins(p), texteTarif(p)].filter(Boolean).map((t) => `<div class="infos">${esc(t)}</div>`).join("")}
+      ${etiquetteLongueur(p) ? `<div class="infos"><b class="longueur">${esc(etiquetteLongueur(p))}</b> ${esc(texteBassins(p))}</div>` : ""}
+      ${texteTarif(p) ? `<div class="infos">${esc(texteTarif(p))}</div>` : ""}
       <div class="actions">
         <a href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit" target="_blank" rel="noopener">Google Maps</a>
         <a href="https://citymapper.com/directions?endcoord=${dest}&endname=${encodeURIComponent(p.nom)}" target="_blank" rel="noopener">Citymapper</a>
