@@ -1,7 +1,8 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Seule une adresse tapée volontairement est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier } from "./statut.js?v=7";
+import { statut, distanceKm, trier } from "./statut.js?v=8";
+import { texteBassins, texteTarif, correspond } from "./bassins.js?v=8";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -89,7 +90,14 @@ function afficher() {
   if (!donnees) return;
   const { date, min } = instantEtudie();
   const pos = depart?.pos || HOTEL_DE_VILLE;
-  const lignes = trier(donnees.piscines.map((p) => ({ p, km: distanceKm(pos, [p.lat, p.lon]), statut: statut(p, donnees.genere_le, date, min) })));
+  const longueurMin = Number($("longueur").value), decouvert = $("decouvert").value === "oui";
+  const retenues = donnees.piscines.filter((p) => correspond(p, longueurMin, decouvert));
+  // Les piscines écartées par les filtres quittent aussi la carte.
+  for (const p of donnees.piscines) {
+    if (retenues.includes(p)) marqueurs[p.id].addTo(carte);
+    else marqueurs[p.id].remove();
+  }
+  const lignes = trier(retenues.map((p) => ({ p, km: distanceKm(pos, [p.lat, p.lon]), statut: statut(p, donnees.genere_le, date, min) })));
 
   for (const { p, statut: s } of lignes) {
     marqueurs[p.id].setStyle({ fillColor: COULEUR[s.code] }).setTooltipContent(`${p.nom} · ${s.texte}`);
@@ -98,7 +106,7 @@ function afficher() {
   const nb = (codes) => lignes.filter((l) => codes.includes(l.statut.code)).length;
   const quand = enDirect ? "maintenant" : `${$("jour").selectedOptions[0]?.text.toLowerCase()} à ${$("heure").value.replace(":", " h ")}`;
   $("resume").innerHTML =
-    `<b>${nb(["ouverte", "bientot"])} ouvertes ${esc(quand)}</b> sur ${lignes.length} · ${nb(["incertain"])} incertaines<br>` +
+    `<b>${nb(["ouverte", "bientot"])} ouvertes ${esc(quand)}</b> sur ${lignes.length}${lignes.length < donnees.piscines.length ? " correspondant aux filtres" : ""} · ${nb(["incertain"])} incertaines<br>` +
     `Distances depuis ${depart ? esc(depart.libelle) : "l'Hôtel de Ville : localisez-vous ou cherchez une adresse"}`;
 
   $("liste").innerHTML = lignes.map(({ p, km, statut: s }) => {
@@ -107,6 +115,7 @@ function afficher() {
       <button type="button" class="nom" data-voir="${esc(p.id)}">${esc(p.nom.replace(/^Piscine (?=[A-ZÀ-Ý])/, ""))}</button><div class="km">${fmtKm(km)}</div>
       <div class="statut"><span class="pastille" aria-hidden="true"></span>${esc(s.texte)} <i>· ${esc(s.detail)}</i></div>
       ${p.jours[date]?.source ? `<div class="source">Horaires : ${esc(p.jours[date].source)}</div>` : ""}
+      ${[texteBassins(p), texteTarif(p)].filter(Boolean).map((t) => `<div class="infos">${esc(t)}</div>`).join("")}
       <div class="actions">
         <a href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit" target="_blank" rel="noopener">Google Maps</a>
         <a href="https://citymapper.com/directions?endcoord=${dest}&endname=${encodeURIComponent(p.nom)}" target="_blank" rel="noopener">Citymapper</a>
@@ -165,6 +174,8 @@ $("recherche").addEventListener("submit", async (e) => {
 
 $("jour").addEventListener("change", () => { enDirect = false; afficher(); });
 $("heure").addEventListener("input", () => { enDirect = false; afficher(); });
+$("longueur").addEventListener("change", afficher);
+$("decouvert").addEventListener("change", afficher);
 $("maintenant").addEventListener("click", passerEnDirect);
 $("liste").addEventListener("click", (e) => { const b = e.target.closest("[data-voir]"); if (b) choisir(b.dataset.voir, false); });
 setInterval(() => { if (enDirect) passerEnDirect(); }, 60000);
@@ -179,6 +190,7 @@ fetch("piscines.json", { cache: "no-cache" })
         .addTo(carte).bindTooltip(p.nom).on("click", (ev) => { L.DomEvent.stop(ev); choisir(p.id, true); });
     }
     carte.fitBounds(L.latLngBounds(d.piscines.map((p) => [p.lat, p.lon])), { padding: [12, 12] });
+    $("filtres").hidden = !d.piscines.some((p) => p.longueur_bassin_m); // données d'avant l'ajout des bassins : pas de filtre
     remplirJours();
     passerEnDirect();
   })
