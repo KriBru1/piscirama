@@ -1,9 +1,10 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
-// Seule une adresse tapée volontairement est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier } from "./statut.js?v=11";
-import { texteLongueurs, correspond } from "./bassins.js?v=11";
-import { lireFavoris, ecrireFavoris } from "./favoris.js?v=11";
+// Un nom de piscine est cherché sur le téléphone. Seule une adresse (texte validé qui n'est pas une piscine) est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
+import { statut, distanceKm, trier } from "./statut.js?v=13";
+import { texteLongueurs, correspond } from "./bassins.js?v=13";
+import { lireFavoris, ecrireFavoris } from "./favoris.js?v=13";
+import { chercherPiscines } from "./recherche.js?v=13";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -94,8 +95,7 @@ const fmtKm = (k) => (k < 1 ? `${Math.round((k * 1000) / 50) * 50} m` : `${k.toF
 
 function afficher() {
   if (!donnees) return;
-  const { date, min } = instantEtudie();
-  const pos = depart?.pos || HOTEL_DE_VILLE;
+  const { date } = instantEtudie();
   const longueur = Number($("longueur").value), decouvert = $("decouvert").value === "oui";
   const retenues = donnees.piscines.filter((p) => correspond(p, longueur, decouvert) && (!favorisSeuls || favoris.has(p.id)));
   const nbFavoris = donnees.piscines.filter((p) => favoris.has(p.id)).length;
@@ -107,7 +107,8 @@ function afficher() {
     if (retenues.includes(p)) marqueurs[p.id].addTo(carte);
     else marqueurs[p.id].remove();
   }
-  const lignes = trier(retenues.map((p) => ({ p, km: distanceKm(pos, [p.lat, p.lon]), statut: statut(p, donnees.genere_le, date, min) })));
+  const lignes = parDistance(retenues);
+  if (suggestions) proposerPiscines(); // le statut affiché sous le champ suit le jour et l'heure
 
   for (const { p, statut: s } of lignes) {
     marqueurs[p.id].setStyle({ fillColor: COULEUR[s.code] }).setTooltipContent(`${p.nom} · ${s.texte}`);
@@ -125,7 +126,7 @@ function afficher() {
   $("liste").innerHTML = lignes.map(({ p, km, statut: s }) => {
     const dest = `${p.lat},${p.lon}`;
     return `<li id="p-${esc(p.id)}" class="${s.code}${selection === p.id ? " choisie" : ""}">
-      <button type="button" class="nom" data-voir="${esc(p.id)}">${esc(p.nom.replace(/^Piscine (?=[A-ZÀ-Ý])/, ""))}</button><div class="km">${fmtKm(km)}</div>
+      <button type="button" class="nom" data-voir="${esc(p.id)}">${esc(nomCourt(p))}</button><div class="km">${fmtKm(km)}</div>
       <button type="button" class="etoile" data-favori="${esc(p.id)}" aria-pressed="${favoris.has(p.id)}" aria-label="Favori : ${esc(p.nom)}">${ETOILE}</button>
       <div class="statut"><span class="pastille" aria-hidden="true"></span>${esc(s.texte)} <i>· ${esc(s.detail)}</i></div>
       ${p.jours[date]?.source ? `<div class="source">Horaires : ${esc(p.jours[date].source)}</div>` : ""}
@@ -177,30 +178,92 @@ $("localiser").addEventListener("click", () => {
   );
 });
 
-// Recherche d'adresse : un seul appel à l'API Adresse (IGN) quand on valide, pas à chaque lettre tapée.
-$("recherche").addEventListener("submit", async (e) => {
-  e.preventDefault();
+// ---------- Recherche : une piscine par son nom, ou une adresse de départ ----------
+let suggestions = false; // vrai quand la liste sous le champ montre des piscines
+let demande = 0; // numéro de la dernière saisie : une réponse de l'IGN arrivée trop tard est ignorée
+
+const nomCourt = (p) => p.nom.trim().replace(/^Piscine (?=[A-ZÀ-Ý])/, "");
+const parDistance = (piscines) => {
+  const { date, min } = instantEtudie();
+  const pos = depart?.pos || HOTEL_DE_VILLE;
+  return trier(piscines.map((p) => ({ p, km: distanceKm(pos, [p.lat, p.lon]), statut: statut(p, donnees.genere_le, date, min) })));
+};
+
+// À chaque lettre : les piscines sont cherchées sur le téléphone, rien n'est envoyé.
+// La recherche porte sur les 41 piscines, même si un filtre ou l'onglet favoris en cache une partie.
+function proposerPiscines() {
+  const q = $("adresse").value.trim();
+  const trouvees = donnees ? chercherPiscines(donnees.piscines, q) : [];
+  suggestions = trouvees.length > 0;
+  $("resultats").innerHTML = suggestions
+    ? '<li class="titre">Piscines</li>' +
+      parDistance(trouvees).map(({ p, statut: s }) => `<li><button type="button" class="piscine" data-piscine="${esc(p.id)}"><b>${esc(nomCourt(p))}</b><span>${esc(s.texte)}</span></button></li>`).join("") +
+      (q.length < 3 ? "" : `<li class="titre">Adresse</li><li><button type="button" data-adresse>Chercher l'adresse « ${esc(q)} »</button></li>`)
+    : "";
+}
+
+function fermerRecherche() {
+  demande++;
+  suggestions = false;
+  $("resultats").innerHTML = "";
+}
+
+// Piscine choisie : on lève ce qui la cacherait (filtres, onglet favoris), puis on montre sa ligne et on centre la carte.
+function allerALaPiscine(id) {
+  const p = donnees.piscines.find((x) => x.id === id);
+  if (!correspond(p, Number($("longueur").value), $("decouvert").value === "oui")) {
+    $("longueur").value = "0";
+    $("decouvert").value = "";
+  }
+  if (!favoris.has(id)) favorisSeuls = false;
+  $("adresse").value = "";
+  fermerRecherche();
+  choisir(id, false);
+  const ligne = $("p-" + id);
+  ligne.querySelector(".nom").focus({ preventScroll: true }); // ferme aussi le clavier du téléphone
+  ligne.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+// Adresse : un seul appel à l'API Adresse (IGN) quand on valide, pas à chaque lettre tapée.
+async function chercherAdresse() {
   const q = $("adresse").value.trim();
   if (q.length < 3) return;
+  const sansPiscine = !donnees || !chercherPiscines(donnees.piscines, q).length;
+  fermerRecherche();
+  const numero = demande;
   $("resultats").innerHTML = "<li>Recherche…</li>";
   try {
     const url = `https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=5&lat=${HOTEL_DE_VILLE[0]}&lon=${HOTEL_DE_VILLE[1]}`;
     const r = await (await fetch(url)).json();
-    const res = (r.features || []).filter((f) => String(f.properties.postcode || "").startsWith("75"));
-    $("resultats").innerHTML = res.length
-      ? res.map((f, i) => `<li><button type="button" data-res="${i}">${esc(f.properties.label)}</button></li>`).join("")
-      : "<li>Aucune adresse trouvée à Paris.</li>";
-    $("resultats").onclick = (ev) => {
-      const b = ev.target.closest("[data-res]");
-      if (!b) return;
-      const f = res[Number(b.dataset.res)];
-      $("adresse").value = f.properties.label;
-      $("resultats").innerHTML = "";
-      placerDepart([f.geometry.coordinates[1], f.geometry.coordinates[0]], f.properties.label, true);
-    };
+    if (numero !== demande) return;
+    adresses = (r.features || []).filter((f) => String(f.properties.postcode || "").startsWith("75"));
+    $("resultats").innerHTML = adresses.length
+      ? adresses.map((f, i) => `<li><button type="button" data-res="${i}">${esc(f.properties.label)}</button></li>`).join("")
+      : `<li>Aucune ${sansPiscine ? "piscine ni " : ""}adresse trouvée à Paris.</li>`;
   } catch {
-    $("resultats").innerHTML = "<li>Recherche impossible (connexion ?).</li>";
+    if (numero === demande) $("resultats").innerHTML = `<li>${sansPiscine ? "Aucune piscine à ce nom. " : ""}Recherche d'adresse impossible (connexion ?).</li>`;
   }
+}
+let adresses = []; // dernières adresses proposées par l'IGN
+
+$("adresse").addEventListener("input", () => { demande++; proposerPiscines(); });
+$("recherche").addEventListener("submit", (e) => {
+  e.preventDefault();
+  proposerPiscines();
+  const trouvees = $("resultats").querySelectorAll("[data-piscine]");
+  // Une seule piscine : on y va. Plusieurs : la liste reste affichée pour choisir. Aucune : c'est une adresse.
+  if (trouvees.length === 1) allerALaPiscine(trouvees[0].dataset.piscine);
+  else if (!trouvees.length) chercherAdresse();
+});
+$("resultats").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.piscine) return allerALaPiscine(b.dataset.piscine);
+  if ("adresse" in b.dataset) return chercherAdresse();
+  const f = adresses[Number(b.dataset.res)];
+  $("adresse").value = f.properties.label;
+  fermerRecherche();
+  placerDepart([f.geometry.coordinates[1], f.geometry.coordinates[0]], f.properties.label, true);
 });
 
 $("jour").addEventListener("change", () => { enDirect = false; afficher(); });
