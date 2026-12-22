@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { lireBassins, lireTarifs, lireDecouvrable, completerCaracteristiques } from "../scripts/caracteristiques.mjs";
-import { texteBassins, texteTarif, correspond } from "../site/bassins.js";
+import { etiquetteLongueur, texteBassins, texteTarif, correspond } from "../site/bassins.js";
 
 const page = (nom) => readFileSync(new URL(`./pages/fiche-${nom}-bassins-tarifs.html`, import.meta.url), "utf8");
 const tarif = (plein, reduit, ete_plein = null, ete_reduit = null, nocturne = null) => ({ plein, reduit, ete_plein, ete_reduit, nocturne });
@@ -53,10 +53,14 @@ test("saisie manuelle prioritaire, changement de prix signalé", () => {
 
 test("affichage et filtres", () => {
   const p = { bassins: [{ longueur_m: 12.5 }, { longueur_m: 50, modulable: true }], longueur_bassin_m: 50, type_bassin: "découvrable en été", tarif: tarif(4.1, 2, 5.05, 3.7) };
-  assert.equal(texteBassins(p), "Bassins 50 m (parfois divisé en 2 × 25 m) + 12,5 m · découvrable en été");
+  assert.equal(etiquetteLongueur(p), "25 ou 50 m");
+  assert.equal(texteBassins(p), "petit bassin 12,5 m · découvrable en été");
+  assert.equal(etiquetteLongueur({ bassins: [{ longueur_m: 25 }, { longueur_m: 33 }, { longueur_m: 25 }] }), "33 m + 25 m");
+  assert.equal(etiquetteLongueur({ longueur_bassin_m: 33 }), "33 m"); // saisie manuelle
+  assert.equal(etiquetteLongueur({}), "");
   assert.equal(texteTarif(p), "Entrée 4,10 €, réduit 2 € · tarif d'été 5,05 €, réduit 3,70 €");
   assert.equal(texteBassins({}) + texteTarif({}), "");
-  assert.ok(correspond(p, 50, true));
+  assert.ok(correspond(p, 50, true) && correspond(p, 25, true) && !correspond(p, 33, true)); // modulable : 25 et 50
   assert.ok(!correspond({ longueur_bassin_m: 33 }, 50, false));
   assert.ok(!correspond({}, 33, false)); // longueur inconnue : ne passe pas le filtre
   assert.ok(!correspond({ longueur_bassin_m: 33, type_bassin: null }, 0, true));
