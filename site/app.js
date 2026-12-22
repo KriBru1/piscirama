@@ -1,8 +1,9 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Seule une adresse tapée volontairement est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier } from "./statut.js?v=10";
-import { texteLongueurs, correspond } from "./bassins.js?v=10";
+import { statut, distanceKm, trier } from "./statut.js?v=11";
+import { texteLongueurs, correspond } from "./bassins.js?v=11";
+import { lireFavoris, ecrireFavoris } from "./favoris.js?v=11";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -14,6 +15,11 @@ let donnees = null;
 let depart = null; // { pos: [lat, lon], libelle: "votre position" | adresse | "le point choisi" }
 let enDirect = true; // true = « maintenant », false = jour et heure choisis
 let selection = null;
+const stockage = () => window.localStorage; // fonction : le simple accès peut être refusé par le navigateur
+let favoris = lireFavoris(stockage);
+let favorisSeuls = false; // l'app s'ouvre toujours sur toutes les piscines
+let favorisNonGardes = false; // vrai si le navigateur refuse l'enregistrement
+const ETOILE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg>';
 
 // ---------- Date et heure à Paris ----------
 function instantParis(d = new Date()) {
@@ -91,7 +97,11 @@ function afficher() {
   const { date, min } = instantEtudie();
   const pos = depart?.pos || HOTEL_DE_VILLE;
   const longueur = Number($("longueur").value), decouvert = $("decouvert").value === "oui";
-  const retenues = donnees.piscines.filter((p) => correspond(p, longueur, decouvert));
+  const retenues = donnees.piscines.filter((p) => correspond(p, longueur, decouvert) && (!favorisSeuls || favoris.has(p.id)));
+  const nbFavoris = donnees.piscines.filter((p) => favoris.has(p.id)).length;
+  $("nb-favoris").textContent = nbFavoris ? `Mes favoris (${nbFavoris})` : "Mes favoris";
+  $("vue-toutes").setAttribute("aria-pressed", String(!favorisSeuls));
+  $("vue-favoris").setAttribute("aria-pressed", String(favorisSeuls));
   // Les piscines écartées par les filtres quittent aussi la carte.
   for (const p of donnees.piscines) {
     if (retenues.includes(p)) marqueurs[p.id].addTo(carte);
@@ -105,14 +115,18 @@ function afficher() {
 
   const nb = (codes) => lignes.filter((l) => codes.includes(l.statut.code)).length;
   const quand = enDirect ? "maintenant" : `${$("jour").selectedOptions[0]?.text.toLowerCase()} à ${$("heure").value.replace(":", " h ")}`;
+  const accord = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+  const filtre = Boolean(longueur || decouvert);
   $("resume").innerHTML =
-    `<b>${nb(["ouverte", "bientot"])} ouvertes ${esc(quand)}</b> sur ${lignes.length}${lignes.length < donnees.piscines.length ? " correspondant aux filtres" : ""} · ${nb(["incertain"])} incertaines<br>` +
+    `<b>${accord(nb(["ouverte", "bientot"]), "ouverte")} ${esc(quand)}</b> sur ${favorisSeuls ? accord(lignes.length, "favori") : lignes.length}${filtre ? " correspondant aux filtres" : ""} · ${accord(nb(["incertain"]), "incertaine")}<br>` +
+    (favorisNonGardes ? "<b>Votre navigateur refuse d'enregistrer les favoris :</b> ils seront perdus à la fermeture.<br>" : "") +
     `Distances depuis ${depart ? esc(depart.libelle) : "l'Hôtel de Ville : localisez-vous ou cherchez une adresse"}`;
 
   $("liste").innerHTML = lignes.map(({ p, km, statut: s }) => {
     const dest = `${p.lat},${p.lon}`;
     return `<li id="p-${esc(p.id)}" class="${s.code}${selection === p.id ? " choisie" : ""}">
       <button type="button" class="nom" data-voir="${esc(p.id)}">${esc(p.nom.replace(/^Piscine (?=[A-ZÀ-Ý])/, ""))}</button><div class="km">${fmtKm(km)}</div>
+      <button type="button" class="etoile" data-favori="${esc(p.id)}" aria-pressed="${favoris.has(p.id)}" aria-label="Favori : ${esc(p.nom)}">${ETOILE}</button>
       <div class="statut"><span class="pastille" aria-hidden="true"></span>${esc(s.texte)} <i>· ${esc(s.detail)}</i></div>
       ${p.jours[date]?.source ? `<div class="source">Horaires : ${esc(p.jours[date].source)}</div>` : ""}
       ${texteLongueurs(p) ? `<div class="infos"><b>${esc(texteLongueurs(p))}</b></div>` : ""}
@@ -122,10 +136,26 @@ function afficher() {
         <a href="https://citymapper.com/directions?endcoord=${dest}&endname=${encodeURIComponent(p.nom)}" target="_blank" rel="noopener">Citymapper</a>
         ${p.fiche ? `<a href="${esc(p.fiche)}" target="_blank" rel="noopener">Fiche paris.fr</a>` : ""}
       </div></li>`;
-  }).join("");
+  }).join("") || `<li class="vide">${favorisSeuls && !nbFavoris
+    ? "Aucun favori pour l'instant. Dans « Toutes », touchez l'étoile d'une piscine pour l'ajouter."
+    : `Aucun${favorisSeuls ? " de vos favoris" : "e piscine"} ne correspond aux filtres.`}</li>`;
 
   const g = new Date(donnees.genere_le);
   $("maj").textContent = `Horaires paris.fr collectés le ${g.toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" })} à ${g.toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" })}.`;
+}
+
+function basculerFavori(id) {
+  if (!favorisNonGardes) favoris = lireFavoris(stockage); // relu avant d'écrire : l'app peut être ouverte deux fois
+  if (!favoris.delete(id)) favoris.add(id);
+  favorisNonGardes = !ecrireFavoris(stockage, favoris);
+  afficher();
+  // La liste vient d'être reconstruite : on rend le focus à l'étoile (clavier, lecteur d'écran).
+  ($("p-" + id)?.querySelector(".etoile") || $("vue-favoris")).focus({ preventScroll: true });
+}
+
+function choisirVue(seuls) {
+  favorisSeuls = seuls;
+  afficher();
 }
 
 function choisir(id, depuisCarte) {
@@ -178,7 +208,13 @@ $("heure").addEventListener("input", () => { enDirect = false; afficher(); });
 $("longueur").addEventListener("change", afficher);
 $("decouvert").addEventListener("change", afficher);
 $("maintenant").addEventListener("click", passerEnDirect);
-$("liste").addEventListener("click", (e) => { const b = e.target.closest("[data-voir]"); if (b) choisir(b.dataset.voir, false); });
+$("vue-toutes").addEventListener("click", () => choisirVue(false));
+$("vue-favoris").addEventListener("click", () => choisirVue(true));
+$("liste").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-voir], [data-favori]");
+  if (b?.dataset.favori) basculerFavori(b.dataset.favori);
+  else if (b) choisir(b.dataset.voir, false);
+});
 setInterval(() => { if (enDirect) passerEnDirect(); }, 60000);
 
 // ---------- Chargement ----------
