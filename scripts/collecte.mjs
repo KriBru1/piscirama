@@ -6,7 +6,7 @@
 //   3. ajoute les coordonnées et les fermetures saisies à la main ;
 //   4. compare avec la fiche paris.fr de chaque piscine (fermetures exceptionnelles) :
 //      en cas de désaccord, la case passe en « inconnu » (voir controle-fiches.mjs) ;
-//      la même fiche donne les bassins et les tarifs (voir caracteristiques.mjs) ;
+//      la même fiche donne les bassins (voir caracteristiques.mjs) ;
 //   5. contrôle le résultat ;
 //   6. écrit donnees/piscines.json, sauf si un contrôle bloquant échoue :
 //      dans ce cas il garde le fichier de la veille et s'arrête en erreur
@@ -190,7 +190,7 @@ async function telechargerFiche(url) {
 
 // Télécharge les 41 fiches une par une (pause de 0,5 s pour ménager paris.fr).
 // Une fiche illisible ne bloque pas la publication : elle est seulement signalée.
-// Renvoie aussi le HTML des fiches lues, pour en tirer les bassins et les tarifs.
+// Renvoie aussi le HTML des fiches lues, pour en tirer les bassins.
 async function controlerFiches(piscines) {
   let lues = 0, ecarts = 0, exceptions = 0;
   const echecs = [], html = {};
@@ -217,7 +217,7 @@ async function controlerFiches(piscines) {
   return { lues, ecarts, exceptions, html };
 }
 
-// Bassins et tarifs : lus sur la fiche ; si elle manque, on garde 30 jours au plus les valeurs précédentes.
+// Bassins : lus sur la fiche ; si elle manque, on garde 30 jours au plus les valeurs précédentes.
 // Une anomalie est signalée, sans jamais bloquer la publication des horaires.
 function ajouterCaracteristiques(piscines, html, aujourdhui) {
   const avant = existsSync(FICHIER_SORTIE) ? JSON.parse(readFileSync(FICHIER_SORTIE, "utf8")).piscines : [];
@@ -275,7 +275,7 @@ for (const p of piscines) {
 
 console.log(`Piscines lues : ${piscines.length} · jours : ${dates[0]} → ${dates.at(-1)}`);
 console.log(`Cases : ${stats.cases}, dont ${stats.inconnues} en statut inconnu`);
-console.log(`Bassins connus : ${piscines.filter((p) => p.longueur_bassin_m).length}/${piscines.length}, tarifs : ${piscines.filter((p) => p.tarif).length}/${piscines.length}`);
+console.log(`Bassins connus : ${piscines.filter((p) => p.longueur_bassin_m).length}/${piscines.length}`);
 console.log(fiches ? `Fiches contrôlées : ${fiches.lues}/${piscines.length}, écarts : ${fiches.ecarts}` : "Contrôle des fiches non lancé");
 alertes.forEach((a) => console.log(`ALERTE  ${a}`));
 erreurs.forEach((e) => console.log(`ERREUR  ${e}`));
