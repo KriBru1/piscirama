@@ -16,7 +16,7 @@
 //         node scripts/collecte.mjs page.html  (utilise une page déjà enregistrée)
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
-import { lireExceptions, croiser } from "./controle-fiches.mjs";
+import { lireExceptions, lireHabituels, confirmerLibelles, completerHoraires, croiser } from "./controle-fiches.mjs";
 
 const SOURCE = "https://www.paris.fr/lieux/piscines/tous-les-horaires";
 const FICHIER_SORTIE = "donnees/piscines.json";
@@ -108,9 +108,10 @@ function lireCase(brut) {
   }
 
   // Un libellé « horaires d'ouverture scolaire » peut désigner des créneaux réservés aux écoles :
-  // dans le doute, on ne promet pas que la piscine est ouverte au public.
+  // dans le doute, on ne promet pas que la piscine est ouverte au public. Le doute n'est levé que si
+  // la fiche de la piscine annonce les mêmes créneaux au public (confirmerLibelles, étape 4).
   if (/ouverture scolaire/i.test(libelle)) {
-    return { etat: "inconnu", raison: "libellé « ouverture scolaire » : créneau peut-être fermé au public", creneaux, libelle };
+    return { etat: "inconnu", raison: "libellé « ouverture scolaire » : créneau peut-être fermé au public", creneaux, libelle, a_confirmer: true };
   }
   return { etat: "horaires", creneaux, libelle };
 }
@@ -147,6 +148,8 @@ function ajouterReference(piscines) {
     p.lon = Number(r.lon);
     p.longueur_bassin_m = r.longueur_bassin_m ? Number(r.longueur_bassin_m) : null;
     p.type_bassin = r.type_bassin || null;
+    // Vide = règle générale de paris.fr (45 min). Vallerey ferme ses caisses 1 h avant.
+    if (r.derniere_entree_min) p.derniere_entree_min = Number(r.derniere_entree_min);
     p.tarif_plein_eur = r.tarif_plein_eur ? Number(r.tarif_plein_eur) : null;
   }
 }
@@ -165,7 +168,26 @@ function appliquerFermetures(piscines) {
   }
 }
 
+// Horaires saisis à la main pour les jours que paris.fr laisse vides (ex. Georges-Vallerey, gérée par l'UCPA).
+function ajouterHorairesSaisis(piscines) {
+  alertes.push(...completerHoraires(piscines, lireCsv("donnees-saisies/horaires.csv")));
+}
+
 // ---------- 4. Contrôle croisé avec les fiches ----------
+
+// Deux essais : une panne passagère de paris.fr ne doit pas laisser une piscine en « incertain » jusqu'à la collecte suivante.
+async function telechargerFiche(url) {
+  for (let essai = 1; ; essai++) {
+    try {
+      const rep = await fetch(url, { headers: { "User-Agent": "Piscirama/0.1 (projet personnel non commercial)" } });
+      if (!rep.ok) throw new Error(String(rep.status));
+      return await rep.text();
+    } catch (e) {
+      if (essai === 2) throw e;
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  }
+}
 
 // Télécharge les 41 fiches une par une (pause de 0,5 s pour ménager paris.fr).
 // Une fiche illisible ne bloque pas la publication : elle est seulement signalée.
@@ -175,9 +197,9 @@ async function controlerFiches(piscines) {
   for (const p of piscines) {
     if (!p.fiche) { echecs.push(p.nom); continue; }
     try {
-      const rep = await fetch(p.fiche, { headers: { "User-Agent": "Piscirama/0.1 (projet personnel non commercial)" } });
-      if (!rep.ok) throw new Error(String(rep.status));
-      const ex = lireExceptions(await rep.text());
+      const fiche = await telechargerFiche(p.fiche);
+      const ex = lireExceptions(fiche);
+      confirmerLibelles(p, lireHabituels(fiche));
       exceptions += ex.length;
       const liste = croiser(p, ex);
       liste.forEach((e) => alertes.push(`contrôle fiche : ${e}`));
@@ -226,7 +248,8 @@ const tableau = extraireTableau(html);
 const dates = lireDates(tableau, aujourdhui);
 const piscines = lirePiscines(tableau, dates);
 ajouterReference(piscines);
-appliquerFermetures(piscines);
+ajouterHorairesSaisis(piscines);
+appliquerFermetures(piscines); // après les horaires saisis : une fermeture l'emporte toujours
 // Le contrôle des fiches est sauté si on rejoue une page enregistrée (hors ligne) ou si CONTROLE_FICHES=0.
 const fiches = process.argv[2] || process.env.CONTROLE_FICHES === "0" ? null : await controlerFiches(piscines);
 const stats = controler(piscines, dates, aujourdhui);

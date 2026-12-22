@@ -6,7 +6,7 @@
 // Ce fichier ne dépend de rien : il tourne dans le navigateur et dans les tests (Node).
 
 export const SEUIL_DONNEES_PERIMEES_H = 36; // tolère un échec isolé sur 2 collectes par jour
-export const DERNIERE_ENTREE_MIN = 45; // paris.fr : « accueil des derniers baigneurs 45 min avant la fermeture »
+export const DERNIERE_ENTREE_MIN = 45; // paris.fr : « accueil des derniers baigneurs 45 min avant la fermeture » (sauf piscine.derniere_entree_min)
 export const FERME_BIENTOT_MIN = 30; // on prévient 30 min avant la dernière entrée
 
 // Jours fériés : paris.fr publie souvent des exceptions, mais pas toujours.
@@ -47,7 +47,7 @@ export function statut(piscine, genereLe, date, min, maintenant = new Date()) {
   const creneaux = jour.creneaux.map(([d, f]) => [enMin(d), enMin(f)]);
   const encours = creneaux.find(([d, f]) => min >= d && min < f);
   if (encours) {
-    const derniereEntree = encours[1] - DERNIERE_ENTREE_MIN;
+    const derniereEntree = encours[1] - (piscine.derniere_entree_min || DERNIERE_ENTREE_MIN);
     if (min >= derniereEntree) {
       return { code: "fermee", texte: "Entrée terminée", detail: `dernière entrée ${affHeure(derniereEntree)}, fermeture ${affHeure(encours[1])}` };
     }

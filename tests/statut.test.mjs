@@ -26,6 +26,11 @@ test("entrée terminée dans les 45 dernières minutes", () => {
   assert.equal(r.code, "fermee");
   assert.equal(r.texte, "Entrée terminée");
 });
+test("dernière entrée propre à la piscine (Vallerey : 1 h avant)", () => {
+  const p = { ...piscine, derniere_entree_min: 60 };
+  assert.equal(s("2026-12-21", "11:05", { piscine: p }).texte, "Entrée terminée");
+  assert.equal(s("2026-12-21", "11:05").code, "bientot"); // règle générale : 45 min
+});
 test("fermée entre deux créneaux, avec l'heure de réouverture", () => {
   const r = s("2026-12-21", "13:00");
   assert.equal(r.code, "fermee");
