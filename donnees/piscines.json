@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-22T08:07:49.061Z",
+ "genere_le": "2026-12-22T11:34:51.337Z",
  "source": "https://www.paris.fr/lieux/piscines/tous-les-horaires",
  "jours": [
   "2026-12-22",
@@ -14,8 +14,12 @@
   "2026-12-31"
  ],
  "alertes": [
-  "contrôle fiche : Piscine Hébert, 2026-12-22 : la fiche indique 09:00-18:00 (Incident technique), le tableau 07:00-18:00",
-  "Piscine Hébert, 2026-12-22 : paris.fr se contredit : la fiche indique 09:00-18:00 (Incident technique)"
+  "contrôle fiche : Piscine Henry de Montherlant, 2026-12-22 : la fiche indique 07:00-16:30 (Raisons de sécurité), le tableau 07:00-22:00",
+  "contrôle fiche : Piscine Solita Salgado, 2026-12-22 : la fiche indique 10:00-18:00 (Mouvement social), le tableau 10:00-22:00",
+  "contrôle fiche : Piscine Hébert, 2026-12-22 : la fiche indique 12:00-18:00 (Incident technique), le tableau 07:00-18:00",
+  "Piscine Henry de Montherlant, 2026-12-22 : paris.fr se contredit : la fiche indique 07:00-16:30 (Raisons de sécurité)",
+  "Piscine Solita Salgado, 2026-12-22 : paris.fr se contredit : la fiche indique 10:00-18:00 (Mouvement social)",
+  "Piscine Hébert, 2026-12-22 : paris.fr se contredit : la fiche indique 12:00-18:00 (Incident technique)"
  ],
  "piscines": [
   {
@@ -2894,14 +2898,8 @@
    "fiche": "https://www.paris.fr/lieux/piscine-henry-de-montherlant-2939",
    "jours": {
     "2026-12-22": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "22:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+     "etat": "inconnu",
+     "raison": "paris.fr se contredit : la fiche indique 07:00-16:30 (Raisons de sécurité)"
     },
     "2026-12-23": {
      "etat": "horaires",
@@ -3271,14 +3269,8 @@
    "fiche": "https://www.paris.fr/lieux/piscine-solita-salgado-20617",
    "jours": {
     "2026-12-22": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "10:00",
-       "22:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d''ouverture grand public"
+     "etat": "inconnu",
+     "raison": "paris.fr se contredit : la fiche indique 10:00-18:00 (Mouvement social)"
     },
     "2026-12-23": {
      "etat": "horaires",
@@ -3510,7 +3502,7 @@
    "jours": {
     "2026-12-22": {
      "etat": "inconnu",
-     "raison": "paris.fr se contredit : la fiche indique 09:00-18:00 (Incident technique)"
+     "raison": "paris.fr se contredit : la fiche indique 12:00-18:00 (Incident technique)"
     },
     "2026-12-23": {
      "etat": "horaires",
