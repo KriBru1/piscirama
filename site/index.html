@@ -35,10 +35,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #resume b{color:var(--ink)}
 .avert{background:light-dark(#fff6d6,#2a2205);color:light-dark(#5a4500,#ffe08a);padding:10px 16px;font-size:14px}
 #liste{list-style:none;margin:0;padding:0 0 16px}
-#liste li{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+#liste li{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto auto;gap:4px 12px}
 #liste li.choisie{background:var(--card)}
 .nom{all:unset;cursor:pointer;font-weight:700;font-size:17px;line-height:1.25}
 .km{font-weight:700;font-size:17px;line-height:1.25;white-space:nowrap}
+.etoile{all:unset;cursor:pointer;width:44px;height:44px;margin:-10px -10px -10px -8px;display:grid;place-items:center}
+.etoile svg,#vues svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.etoile[aria-pressed=true] svg{fill:currentColor}
+#vues{display:flex;border-bottom:1px solid var(--line)}
+#vues button{all:unset;box-sizing:border-box;flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-weight:600;font-size:15px;color:var(--mute);border-bottom:3px solid transparent}
+#vues button[aria-pressed=true]{color:var(--ink);border-bottom-color:currentColor}
+#vues svg{width:18px;height:18px;fill:currentColor}
+#vues button:focus-visible,.etoile:focus-visible{outline:3px solid var(--jaune);outline-offset:-3px}
+#liste li.vide{display:block;color:var(--mute)}
 .ligne[hidden]{display:none}
 .infos{grid-column:1/-1;font-size:14px;color:var(--mute)}
 .source{grid-column:1/-1;font-size:13px;opacity:.75}
@@ -87,17 +96,21 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
 </header>
 <div id="carte-boite"><div id="carte" role="region" aria-label="Carte des piscines"></div>
 <p id="carte-info" hidden>Hors connexion : seuls les quartiers déjà consultés s'affichent en détail.</p></div>
+<div id="vues" role="group" aria-label="Piscines affichées">
+  <button type="button" id="vue-toutes" aria-pressed="true">Toutes</button>
+  <button type="button" id="vue-favoris" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg><span id="nb-favoris">Mes favoris</span></button>
+</div>
 <div id="resume">Chargement des horaires…</div>
 <div class="avert"><b>Horaires indicatifs.</b> Vérifiez sur la fiche paris.fr avant de partir.</div>
 <ul id="liste" aria-live="polite"></ul>
 <footer>
   <p id="maj"></p>
   <p><a href="apropos.html">À propos : sources des données, licences, contact</a></p>
-  <p><b>Vie privée.</b> Votre position GPS reste sur votre téléphone. Une adresse que vous tapez est envoyée à l'API Adresse de l'IGN, uniquement pour la convertir en coordonnées. Aucun compte, aucun traçage.</p>
+  <p><b>Vie privée.</b> Votre position GPS reste sur votre téléphone. Une adresse que vous tapez est envoyée à l'API Adresse de l'IGN, uniquement pour la convertir en coordonnées. Vos favoris sont enregistrés sur votre téléphone ; effacer les données du navigateur les supprime. Aucun compte, aucun traçage.</p>
   <p>« Statut incertain » : la donnée ne permet pas de garantir l'ouverture. « Entrée terminée » : la piscine n'accepte plus de baigneurs dans les 45 minutes avant la fermeture (1 h à Georges-Vallerey).</p>
   <p>« 25 ou 50 m » : bassin de 50 m qu'un mur amovible peut couper en deux ; la configuration change selon l'heure. Bassins : relevés sur les fiches paris.fr, à titre indicatif. « Découvrable en été » : le toit reste fermé le reste de l'année.</p>
 </footer>
 <script src="vendor/leaflet.js"></script>
-<script type="module" src="app.js?v=10"></script>
+<script type="module" src="app.js?v=11"></script>
 </body>
 </html>
