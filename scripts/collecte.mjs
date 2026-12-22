@@ -6,6 +6,7 @@
 //   3. ajoute les coordonnées et les fermetures saisies à la main ;
 //   4. compare avec la fiche paris.fr de chaque piscine (fermetures exceptionnelles) :
 //      en cas de désaccord, la case passe en « inconnu » (voir controle-fiches.mjs) ;
+//      la même fiche donne les bassins et les tarifs (voir caracteristiques.mjs) ;
 //   5. contrôle le résultat ;
 //   6. écrit donnees/piscines.json, sauf si un contrôle bloquant échoue :
 //      dans ce cas il garde le fichier de la veille et s'arrête en erreur
@@ -17,6 +18,7 @@
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { lireExceptions, lireHabituels, confirmerLibelles, completerHoraires, croiser } from "./controle-fiches.mjs";
+import { completerCaracteristiques } from "./caracteristiques.mjs";
 
 const SOURCE = "https://www.paris.fr/lieux/piscines/tous-les-horaires";
 const FICHIER_SORTIE = "donnees/piscines.json";
@@ -146,11 +148,8 @@ function ajouterReference(piscines) {
     }
     p.lat = Number(r.lat);
     p.lon = Number(r.lon);
-    p.longueur_bassin_m = r.longueur_bassin_m ? Number(r.longueur_bassin_m) : null;
-    p.type_bassin = r.type_bassin || null;
     // Vide = règle générale de paris.fr (45 min). Vallerey ferme ses caisses 1 h avant.
     if (r.derniere_entree_min) p.derniere_entree_min = Number(r.derniere_entree_min);
-    p.tarif_plein_eur = r.tarif_plein_eur ? Number(r.tarif_plein_eur) : null;
   }
 }
 
@@ -191,13 +190,15 @@ async function telechargerFiche(url) {
 
 // Télécharge les 41 fiches une par une (pause de 0,5 s pour ménager paris.fr).
 // Une fiche illisible ne bloque pas la publication : elle est seulement signalée.
+// Renvoie aussi le HTML des fiches lues, pour en tirer les bassins et les tarifs.
 async function controlerFiches(piscines) {
   let lues = 0, ecarts = 0, exceptions = 0;
-  const echecs = [];
+  const echecs = [], html = {};
   for (const p of piscines) {
     if (!p.fiche) { echecs.push(p.nom); continue; }
     try {
       const fiche = await telechargerFiche(p.fiche);
+      html[p.id] = fiche;
       const ex = lireExceptions(fiche);
       confirmerLibelles(p, lireHabituels(fiche));
       exceptions += ex.length;
@@ -213,7 +214,18 @@ async function controlerFiches(piscines) {
   // Aucune exception sur aucune fiche : très improbable, la fiche a sans doute changé de format.
   if (lues >= 30 && exceptions === 0) alertes.push("contrôle fiche : aucune fermeture exceptionnelle lue sur les fiches, format paris.fr peut-être changé");
   if (echecs.length) alertes.push(`contrôle fiche impossible pour ${echecs.length} piscine(s) : ${echecs.join(", ")}`);
-  return { lues, ecarts, exceptions };
+  return { lues, ecarts, exceptions, html };
+}
+
+// Bassins et tarifs : lus sur la fiche ; si elle manque, on garde 30 jours au plus les valeurs précédentes.
+// Une anomalie est signalée, sans jamais bloquer la publication des horaires.
+function ajouterCaracteristiques(piscines, html, aujourdhui) {
+  const avant = existsSync(FICHIER_SORTIE) ? JSON.parse(readFileSync(FICHIER_SORTIE, "utf8")).piscines : [];
+  const ref = lireCsv("donnees-saisies/piscines-reference.csv");
+  const parId = (liste, id) => liste.find((x) => x.id === id);
+  for (const p of piscines) {
+    alertes.push(...completerCaracteristiques(p, html[p.id] || null, parId(avant, p.id), parId(ref, p.id), aujourdhui));
+  }
 }
 
 // ---------- 5. Contrôles ----------
@@ -252,6 +264,7 @@ ajouterHorairesSaisis(piscines);
 appliquerFermetures(piscines); // après les horaires saisis : une fermeture l'emporte toujours
 // Le contrôle des fiches est sauté si on rejoue une page enregistrée (hors ligne) ou si CONTROLE_FICHES=0.
 const fiches = process.argv[2] || process.env.CONTROLE_FICHES === "0" ? null : await controlerFiches(piscines);
+ajouterCaracteristiques(piscines, fiches?.html || {}, aujourdhui);
 const stats = controler(piscines, dates, aujourdhui);
 
 for (const p of piscines) {
@@ -262,6 +275,7 @@ for (const p of piscines) {
 
 console.log(`Piscines lues : ${piscines.length} · jours : ${dates[0]} → ${dates.at(-1)}`);
 console.log(`Cases : ${stats.cases}, dont ${stats.inconnues} en statut inconnu`);
+console.log(`Bassins connus : ${piscines.filter((p) => p.longueur_bassin_m).length}/${piscines.length}, tarifs : ${piscines.filter((p) => p.tarif).length}/${piscines.length}`);
 console.log(fiches ? `Fiches contrôlées : ${fiches.lues}/${piscines.length}, écarts : ${fiches.ecarts}` : "Contrôle des fiches non lancé");
 alertes.forEach((a) => console.log(`ALERTE  ${a}`));
 erreurs.forEach((e) => console.log(`ERREUR  ${e}`));

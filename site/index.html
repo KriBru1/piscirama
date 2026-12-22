@@ -39,6 +39,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #liste li.choisie{background:var(--card)}
 .nom{all:unset;cursor:pointer;font-weight:700;font-size:17px;line-height:1.25}
 .km{font-weight:700;font-size:17px;line-height:1.25;white-space:nowrap}
+.ligne[hidden]{display:none}
+.infos{grid-column:1/-1;font-size:14px;color:var(--mute)}
 .source{grid-column:1/-1;font-size:13px;opacity:.75}
 .statut{grid-column:1/-1;font-weight:600;font-size:15px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .statut i{font-style:normal;font-weight:400;color:var(--mute)}
@@ -70,6 +72,17 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
     <button id="maintenant" type="button">Maintenant</button>
     <button id="localiser" type="button">Me localiser</button>
   </div>
+  <div class="ligne" id="filtres" hidden>
+    <select id="longueur" aria-label="Longueur du bassin">
+      <option value="0">Toutes longueurs</option>
+      <option value="33">33 m et plus</option>
+      <option value="50">50 m</option>
+    </select>
+    <select id="decouvert" aria-label="Couvert ou découvert">
+      <option value="">Couvert ou non</option>
+      <option value="oui">Plein air possible</option>
+    </select>
+  </div>
 </header>
 <div id="carte-boite"><div id="carte" role="region" aria-label="Carte des piscines"></div>
 <p id="carte-info" hidden>Hors connexion : seuls les quartiers déjà consultés s'affichent en détail.</p></div>
@@ -81,8 +94,9 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
   <p><a href="apropos.html">À propos : sources des données, licences, contact</a></p>
   <p><b>Vie privée.</b> Votre position GPS reste sur votre téléphone. Une adresse que vous tapez est envoyée à l'API Adresse de l'IGN, uniquement pour la convertir en coordonnées. Aucun compte, aucun traçage.</p>
   <p>« Statut incertain » : la donnée ne permet pas de garantir l'ouverture. « Entrée terminée » : la piscine n'accepte plus de baigneurs dans les 45 minutes avant la fermeture (1 h à Georges-Vallerey).</p>
+  <p>Bassins et tarifs : relevés sur les fiches paris.fr, à titre indicatif. Prix d'une entrée à l'unité ; conditions du tarif réduit, abonnements et dates du tarif d'été sur la fiche. « Découvrable en été » : le toit reste fermé le reste de l'année.</p>
 </footer>
 <script src="vendor/leaflet.js"></script>
-<script type="module" src="app.js?v=7"></script>
+<script type="module" src="app.js?v=8"></script>
 </body>
 </html>

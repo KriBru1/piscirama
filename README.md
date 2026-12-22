@@ -6,7 +6,8 @@ Application web mobile (PWA) : quelle piscine municipale de Paris est ouverte ma
 
 - `scripts/collecte.mjs` : lit la page « tous les horaires » de paris.fr, contrôle les données et écrit `donnees/piscines.json`.
 - `scripts/controle-fiches.mjs` : compare avec la fiche paris.fr de chaque piscine (fermetures et horaires exceptionnels) ; si la fiche dit « fermé », la piscine est affichée fermée ; si les horaires diffèrent, le jour passe en « Statut incertain ». Elle confirme aussi les cases au libellé ambigu (« ouverture scolaire »).
-- `donnees-saisies/piscines-reference.csv` : coordonnées et caractéristiques des piscines (saisie manuelle).
+- `scripts/caracteristiques.mjs` : lit sur la même fiche les bassins (longueur, découvrable) et le prix d'une entrée. Une valeur illisible est signalée ; la précédente est gardée 30 jours au plus.
+- `donnees-saisies/piscines-reference.csv` : coordonnées des piscines. Les colonnes `longueur_bassin_m`, `type_bassin` et `tarif_plein_eur` sont facultatives : une valeur saisie l'emporte sur la fiche paris.fr.
 - `donnees-saisies/fermetures.csv` : fermetures connues, prioritaires sur paris.fr.
 - `donnees-saisies/horaires.csv` : horaires saisis à la main pour les jours que paris.fr laisse vides, avec date de fin obligatoire.
 - `.github/workflows/collecte.yml` : collecte automatique à 5 h et 12 h (heure de Paris), ticket d'alerte en cas d'échec.
@@ -15,7 +16,7 @@ Horaires indicatifs : vérifiez sur paris.fr.
 
 ## Sources et licences
 
-- Horaires : paris.fr (contenu © Ville de Paris), repris à titre d'information avec lien vers chaque fiche.
+- Horaires, bassins et tarifs : paris.fr (contenu © Ville de Paris), repris à titre d'information avec lien vers chaque fiche.
 - Coordonnées des piscines : Paris Data, « Îlots de fraîcheur – Équipements / Activités », licence ODbL.
 - Contours des arrondissements (`site/paris.json`) : Paris Data, « Arrondissements », licence ODbL.
 - Fond de carte Plan IGN et géocodage : IGN – Géoplateforme, Licence Ouverte 2.0.
