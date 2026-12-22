@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-22T04:47:02.794Z",
+ "genere_le": "2026-12-22T08:07:49.061Z",
  "source": "https://www.paris.fr/lieux/piscines/tous-les-horaires",
  "jours": [
   "2026-12-22",
@@ -14,13 +14,8 @@
   "2026-12-31"
  ],
  "alertes": [
-  "Piscine Hébert, 2026-12-22 : libellé « ouverture scolaire » : créneau peut-être fermé au public",
-  "Piscine Hébert, 2026-12-23 : libellé « ouverture scolaire » : créneau peut-être fermé au public",
-  "Piscine Hébert, 2026-12-26 : libellé « ouverture scolaire » : créneau peut-être fermé au public",
-  "Piscine Hébert, 2026-12-27 : libellé « ouverture scolaire » : créneau peut-être fermé au public",
-  "Piscine Hébert, 2026-12-28 : libellé « ouverture scolaire » : créneau peut-être fermé au public",
-  "Piscine Hébert, 2026-12-29 : libellé « ouverture scolaire » : créneau peut-être fermé au public",
-  "Piscine Hébert, 2026-12-30 : libellé « ouverture scolaire » : créneau peut-être fermé au public"
+  "contrôle fiche : Piscine Hébert, 2026-12-22 : la fiche indique 09:00-18:00 (Incident technique), le tableau 07:00-18:00",
+  "Piscine Hébert, 2026-12-22 : paris.fr se contredit : la fiche indique 09:00-18:00 (Incident technique)"
  ],
  "piscines": [
   {
@@ -61,9 +56,24 @@
    },
    "lat": 48.861794,
    "lon": 2.347165,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin olympique",
+     "longueur_m": 50,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 5.1,
+    "reduit": 4,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 50,
+   "type_bassin": null
   },
   {
    "id": "2",
@@ -166,9 +176,24 @@
    },
    "lat": 48.85906,
    "lon": 2.352828,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2918",
@@ -297,9 +322,24 @@
    },
    "lat": 48.848969,
    "lon": 2.351425,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin",
+     "longueur_m": 33,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 5.2,
+    "reduit": 3.1,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": 11.5
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 33,
+   "type_bassin": null
   },
   {
    "id": "3325",
@@ -402,9 +442,29 @@
    },
    "lat": 48.844762,
    "lon": 2.347867,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin d'apprentissage",
+     "longueur_m": 15,
+     "modulable": false
+    },
+    {
+     "nom": "Grand bassin",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2919",
@@ -472,9 +532,24 @@
    },
    "lat": 48.851825,
    "lon": 2.335852,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "17349",
@@ -563,9 +638,29 @@
    },
    "lat": 48.876307,
    "lon": 2.305895,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin d'apprentissage",
+     "longueur_m": null,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2920",
@@ -668,9 +763,24 @@
    },
    "lat": 48.882035,
    "lon": 2.342222,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2921",
@@ -773,9 +883,24 @@
    },
    "lat": 48.877967,
    "lon": 2.345022,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2923",
@@ -878,9 +1003,29 @@
    },
    "lat": 48.883241,
    "lon": 2.363789,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin sportif",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin ludique",
+     "longueur_m": 6.3,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "5041",
@@ -948,9 +1093,24 @@
    },
    "lat": 48.871703,
    "lon": 2.369272,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2925",
@@ -1053,9 +1213,24 @@
    },
    "lat": 48.860625,
    "lon": 2.370246,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2924",
@@ -1158,9 +1333,29 @@
    },
    "lat": 48.856603,
    "lon": 2.393869,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin 2",
+     "longueur_m": 12.5,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2950",
@@ -1263,9 +1458,29 @@
    },
    "lat": 48.841654,
    "lon": 2.412576,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 50,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin 2",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": 5.8,
+    "ete_reduit": 3.4,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 50,
+   "type_bassin": "découvrable en été"
   },
   {
    "id": "2926",
@@ -1368,9 +1583,29 @@
    },
    "lat": 48.842147,
    "lon": 2.389398,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin 2",
+     "longueur_m": 15,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2929",
@@ -1473,9 +1708,24 @@
    },
    "lat": 48.83317,
    "lon": 2.366279,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2927",
@@ -1515,9 +1765,34 @@
    },
    "lat": 48.826914,
    "lon": 2.352892,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin nordique",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin enfants",
+     "longueur_m": 12,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin intérieur",
+     "longueur_m": 33,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 33,
+   "type_bassin": "bassin extérieur de 25 m toute l'année"
   },
   {
    "id": "2928",
@@ -1620,9 +1895,24 @@
    },
    "lat": 48.830706,
    "lon": 2.363046,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "19569",
@@ -1725,9 +2015,24 @@
    },
    "lat": 48.821598,
    "lon": 2.325901,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2932",
@@ -1830,9 +2135,24 @@
    },
    "lat": 48.824842,
    "lon": 2.309759,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2931",
@@ -1872,9 +2192,24 @@
    },
    "lat": 48.831822,
    "lon": 2.326198,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2934",
@@ -1977,9 +2312,24 @@
    },
    "lat": 48.843305,
    "lon": 2.307504,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 50,
+     "modulable": true
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 50,
+   "type_bassin": null
   },
   {
    "id": "19201",
@@ -2082,9 +2432,29 @@
    },
    "lat": 48.855695,
    "lon": 2.290701,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin 2",
+     "longueur_m": 12.5,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2936",
@@ -2187,9 +2557,29 @@
    },
    "lat": 48.847387,
    "lon": 2.282125,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin apprentissage",
+     "longueur_m": 15,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin Sportif",
+     "longueur_m": 50,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 50,
+   "type_bassin": "découvrable en été"
   },
   {
    "id": "2933",
@@ -2229,9 +2619,34 @@
    },
    "lat": 48.843333,
    "lon": 2.323362,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 33,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin 2",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin 3",
+     "longueur_m": 12.5,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 33,
+   "type_bassin": null
   },
   {
    "id": "2937",
@@ -2327,9 +2742,24 @@
    },
    "lat": 48.827688,
    "lon": 2.2936,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2938",
@@ -2439,9 +2869,24 @@
    },
    "lat": 48.848738,
    "lon": 2.284807,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2939",
@@ -2537,9 +2982,29 @@
    },
    "lat": 48.867291,
    "lon": 2.271528,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin 2",
+     "longueur_m": 15,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "3324",
@@ -2579,9 +3044,29 @@
    },
    "lat": 48.858187,
    "lon": 2.261659,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin 2",
+     "longueur_m": 15,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": "toit partiellement découvrable"
   },
   {
    "id": "2941",
@@ -2631,9 +3116,29 @@
    },
    "lat": 48.888555,
    "lon": 2.295886,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin Sportif",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin Ludique",
+     "longueur_m": 12.5,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2940",
@@ -2736,9 +3241,29 @@
    },
    "lat": 48.894474,
    "lon": 2.318686,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin 2",
+     "longueur_m": 12.5,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "20617",
@@ -2841,9 +3366,29 @@
    },
    "lat": 48.896234,
    "lon": 2.334725,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin sportif",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin d'apprentissage avec rampe accès PMR",
+     "longueur_m": 15,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2944",
@@ -2939,9 +3484,24 @@
    },
    "lat": 48.894359,
    "lon": 2.351004,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 33,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 33,
+   "type_bassin": null
   },
   {
    "id": "2943",
@@ -2950,18 +3510,10 @@
    "jours": {
     "2026-12-22": {
      "etat": "inconnu",
-     "raison": "libellé « ouverture scolaire » : créneau peut-être fermé au public",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture scolaire"
+     "raison": "paris.fr se contredit : la fiche indique 09:00-18:00 (Incident technique)"
     },
     "2026-12-23": {
-     "etat": "inconnu",
-     "raison": "libellé « ouverture scolaire » : créneau peut-être fermé au public",
+     "etat": "horaires",
      "creneaux": [
       [
        "07:00",
@@ -2984,8 +3536,7 @@
      "etat": "fermee"
     },
     "2026-12-26": {
-     "etat": "inconnu",
-     "raison": "libellé « ouverture scolaire » : créneau peut-être fermé au public",
+     "etat": "horaires",
      "creneaux": [
       [
        "07:00",
@@ -2995,8 +3546,7 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture scolaire"
     },
     "2026-12-27": {
-     "etat": "inconnu",
-     "raison": "libellé « ouverture scolaire » : créneau peut-être fermé au public",
+     "etat": "horaires",
      "creneaux": [
       [
        "08:00",
@@ -3006,8 +3556,7 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture scolaire"
     },
     "2026-12-28": {
-     "etat": "inconnu",
-     "raison": "libellé « ouverture scolaire » : créneau peut-être fermé au public",
+     "etat": "horaires",
      "creneaux": [
       [
        "11:30",
@@ -3017,8 +3566,7 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture scolaire"
     },
     "2026-12-29": {
-     "etat": "inconnu",
-     "raison": "libellé « ouverture scolaire » : créneau peut-être fermé au public",
+     "etat": "horaires",
      "creneaux": [
       [
        "07:00",
@@ -3028,8 +3576,7 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture scolaire"
     },
     "2026-12-30": {
-     "etat": "inconnu",
-     "raison": "libellé « ouverture scolaire » : créneau peut-être fermé au public",
+     "etat": "horaires",
      "creneaux": [
       [
        "07:00",
@@ -3051,9 +3598,29 @@
    },
    "lat": 48.893969,
    "lon": 2.363212,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin 2",
+     "longueur_m": 11.84,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": "découvrable en été"
   },
   {
    "id": "2942",
@@ -3100,9 +3667,29 @@
    },
    "lat": 48.899597,
    "lon": 2.342357,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin 2",
+     "longueur_m": 12.5,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2945",
@@ -3142,9 +3729,29 @@
    },
    "lat": 48.880518,
    "lon": 2.377709,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin historique",
+     "longueur_m": 33,
+     "modulable": false
+    },
+    {
+     "nom": "Bassins ludiques",
+     "longueur_m": null,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 4.1,
+    "reduit": 2.85,
+    "ete_plein": 5.05,
+    "ete_reduit": 3.7,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 33,
+   "type_bassin": null
   },
   {
    "id": "2948",
@@ -3247,9 +3854,29 @@
    },
    "lat": 48.882362,
    "lon": 2.389479,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin olympique",
+     "longueur_m": 50,
+     "modulable": true
+    },
+    {
+     "nom": "Fosse à plongeons",
+     "longueur_m": null,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 50,
+   "type_bassin": "découvrable en été"
   },
   {
    "id": "2946",
@@ -3289,9 +3916,29 @@
    },
    "lat": 48.890739,
    "lon": 2.375062,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 12.5,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin 2",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2947",
@@ -3394,9 +4041,24 @@
    },
    "lat": 48.893081,
    "lon": 2.384807,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 33,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 33,
+   "type_bassin": null
   },
   {
    "id": "19543",
@@ -3499,9 +4161,29 @@
    },
    "lat": 48.860786,
    "lon": 2.410607,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin sportif",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin ludique",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "4012",
@@ -3604,9 +4286,24 @@
    },
    "lat": 48.871483,
    "lon": 2.378677,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2949",
@@ -3614,50 +4311,120 @@
    "fiche": "https://www.paris.fr/lieux/piscine-georges-vallerey-2949",
    "jours": {
     "2026-12-22": {
-     "etat": "inconnu",
-     "raison": "non renseigné par paris.fr"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "22:00"
+      ]
+     ],
+     "source": "vallerey-piscine.fr, relevé le 21/12/2026"
     },
     "2026-12-23": {
-     "etat": "inconnu",
-     "raison": "non renseigné par paris.fr"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "20:00"
+      ]
+     ],
+     "source": "vallerey-piscine.fr, relevé le 21/12/2026"
     },
     "2026-12-24": {
-     "etat": "inconnu",
-     "raison": "non renseigné par paris.fr"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "17:00"
+      ]
+     ],
+     "source": "vallerey-piscine.fr, relevé le 21/12/2026"
     },
     "2026-12-25": {
      "etat": "fermee"
     },
     "2026-12-26": {
-     "etat": "inconnu",
-     "raison": "non renseigné par paris.fr"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "20:00"
+      ]
+     ],
+     "source": "vallerey-piscine.fr, relevé le 21/12/2026"
     },
     "2026-12-27": {
-     "etat": "inconnu",
-     "raison": "non renseigné par paris.fr"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "20:00"
+      ]
+     ],
+     "source": "vallerey-piscine.fr, relevé le 21/12/2026"
     },
     "2026-12-28": {
-     "etat": "inconnu",
-     "raison": "non renseigné par paris.fr"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "20:00"
+      ]
+     ],
+     "source": "vallerey-piscine.fr, relevé le 21/12/2026"
     },
     "2026-12-29": {
-     "etat": "inconnu",
-     "raison": "non renseigné par paris.fr"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "22:00"
+      ]
+     ],
+     "source": "vallerey-piscine.fr, relevé le 21/12/2026"
     },
     "2026-12-30": {
-     "etat": "inconnu",
-     "raison": "non renseigné par paris.fr"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "20:00"
+      ]
+     ],
+     "source": "vallerey-piscine.fr, relevé le 21/12/2026"
     },
     "2026-12-31": {
-     "etat": "inconnu",
-     "raison": "non renseigné par paris.fr"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "17:00"
+      ]
+     ],
+     "source": "vallerey-piscine.fr, relevé le 21/12/2026"
     }
    },
    "lat": 48.875489,
    "lon": 2.40673,
-   "longueur_bassin_m": null,
-   "type_bassin": null,
-   "tarif_plein_eur": null
+   "derniere_entree_min": 60,
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 50,
+     "modulable": true
+    }
+   ],
+   "bassins_le": "2026-12-22",
+   "tarif": {
+    "plein": 3.5,
+    "reduit": 2,
+    "ete_plein": null,
+    "ete_reduit": null,
+    "nocturne": null
+   },
+   "tarif_le": "2026-12-22",
+   "longueur_bassin_m": 50,
+   "type_bassin": "découvrable en été"
   }
  ]
 }
