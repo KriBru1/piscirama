@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-24T04:49:30.050Z",
+ "genere_le": "2026-12-24T11:38:43.625Z",
  "source": "https://www.paris.fr/lieux/piscines/tous-les-horaires",
  "jours": [
   "2026-12-24",
@@ -14,7 +14,14 @@
   "2027-01-02"
  ],
  "alertes": [
-  "contrôle fiche impossible pour 1 piscine(s) : Piscine Marjorie Gestring (Ex : Piscine Champerret)"
+  "contrôle fiche : Piscine Georges Rigal, 2026-12-24 : la fiche indique 12:00-15:00 (Incident technique), le tableau 07:00-15:00",
+  "contrôle fiche : Piscine Solita Salgado, 2026-12-24 : la fiche indique 07:00-13:00 (Raisons de sécurité), le tableau 07:00-15:00",
+  "contrôle fiche : Piscine Hébert, 2026-12-24 : la fiche indique 07:00-12:30 (Raisons de sécurité), le tableau 07:00-15:00",
+  "contrôle fiche : Piscine Hébert, 2026-12-26 : la fiche indique 07:00-12:30, 14:30-17:30 (Raisons de sécurité), le tableau 07:00-17:30",
+  "Piscine Georges Rigal, 2026-12-24 : paris.fr se contredit : la fiche indique 12:00-15:00 (Incident technique)",
+  "Piscine Solita Salgado, 2026-12-24 : paris.fr se contredit : la fiche indique 07:00-13:00 (Raisons de sécurité)",
+  "Piscine Hébert, 2026-12-24 : paris.fr se contredit : la fiche indique 07:00-12:30 (Raisons de sécurité)",
+  "Piscine Hébert, 2026-12-26 : paris.fr se contredit : la fiche indique 07:00-12:30, 14:30-17:30 (Raisons de sécurité)"
  ],
  "piscines": [
   {
@@ -1128,14 +1135,8 @@
    "fiche": "https://www.paris.fr/lieux/piscine-georges-rigal-2924",
    "jours": {
     "2026-12-24": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "15:00"
-      ]
-     ],
-     "libelle": "07:00 à 15:00"
+     "etat": "inconnu",
+     "raison": "paris.fr se contredit : la fiche indique 12:00-15:00 (Incident technique)"
     },
     "2026-12-25": {
      "etat": "fermee"
@@ -2811,7 +2812,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-23",
+   "bassins_le": "2026-12-24",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -2931,14 +2932,8 @@
    "fiche": "https://www.paris.fr/lieux/piscine-solita-salgado-20617",
    "jours": {
     "2026-12-24": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "15:00"
-      ]
-     ],
-     "libelle": "07:00 à 15:00"
+     "etat": "inconnu",
+     "raison": "paris.fr se contredit : la fiche indique 07:00-13:00 (Raisons de sécurité)"
     },
     "2026-12-25": {
      "etat": "fermee"
@@ -3139,27 +3134,15 @@
    "fiche": "https://www.paris.fr/lieux/piscine-hebert-2943",
    "jours": {
     "2026-12-24": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "15:00"
-      ]
-     ],
-     "libelle": "07:00 à 15:00"
+     "etat": "inconnu",
+     "raison": "paris.fr se contredit : la fiche indique 07:00-12:30 (Raisons de sécurité)"
     },
     "2026-12-25": {
      "etat": "fermee"
     },
     "2026-12-26": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "17:30"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture scolaire"
+     "etat": "inconnu",
+     "raison": "paris.fr se contredit : la fiche indique 07:00-12:30, 14:30-17:30 (Raisons de sécurité)"
     },
     "2026-12-27": {
      "etat": "horaires",
