@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#071226);--ink:light-dark(#0b1a33,#e8eefb);--mute:light-dark(#53627c,#9fb0cf);--line:light-dark(#dfe6f2,#1d2c4a);--card:light-dark(#f4f7fc,#0d1c38);--blue:#0a4fd6;
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071226);--ink:light-dark(#0b1a33,#e8eefb);--mute:light-dark(#53627c,#9fb0cf);--line:light-dark(#dfe6f2,#1d2c4a);--card:light-dark(#f4f7fc,#0d1c38);--blue:#0a4fd6;--cadre:light-dark(#0a4fd6,#8fb4ff);
 --ouverte:light-dark(#0b7a43,#3ddc84);--bientot:light-dark(#a35a00,#ffb547);--fermee:light-dark(#b3261e,#ff7a70);--incertain:light-dark(#5b6475,#a7b1c4);--jaune:#ffd23f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -39,8 +39,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #resume b{color:var(--ink)}
 .avert{background:light-dark(#fff6d6,#2a2205);color:light-dark(#5a4500,#ffe08a);padding:10px 16px;font-size:14px}
 #liste{list-style:none;margin:0;padding:0 0 16px}
-#liste li{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto auto;gap:4px 12px}
-#liste li.choisie{background:var(--card)}
+#liste li,#fiche{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto auto;gap:4px 12px}
+#liste li.choisie{background:var(--card);box-shadow:inset 6px 0 0 var(--cadre)}
+#fiche{margin:12px;border:3px solid var(--cadre);border-radius:14px;background:var(--card)}
+#fiche:focus{outline:none}
+#fiche[hidden]{display:none}
+.titre-fiche{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin:-10px -8px 0 0;font-size:13px;font-weight:700;color:var(--cadre)}
+.titre-fiche button{all:unset;cursor:pointer;min-height:44px;padding:0 8px;display:flex;align-items:center;color:var(--ink);text-decoration:underline}
+.titre-fiche button:focus-visible{outline:3px solid var(--jaune);outline-offset:-3px}
+.leaflet-tooltip.nom-choisi{font-weight:700;font-size:14px;color:#0b1a33;border:2px solid #0b1a33;border-radius:8px;padding:3px 8px}
+.depart{fill:var(--blue)}
 .nom{all:unset;cursor:pointer;font-weight:700;font-size:17px;line-height:1.25}
 .km{font-weight:700;font-size:17px;line-height:1.25;white-space:nowrap}
 .etoile{all:unset;cursor:pointer;width:44px;height:44px;margin:-10px -10px -10px -8px;display:grid;place-items:center}
@@ -58,10 +66,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .statut{grid-column:1/-1;font-weight:600;font-size:15px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .statut i{font-style:normal;font-weight:400;color:var(--mute)}
 .pastille{width:10px;height:10px;border-radius:50%;flex:none;align-self:center}
-li.ouverte .statut{color:var(--ouverte)} li.ouverte .pastille{background:var(--ouverte)}
-li.bientot .statut{color:var(--bientot)} li.bientot .pastille{background:var(--bientot)}
-li.fermee .statut{color:var(--fermee)} li.fermee .pastille{background:var(--fermee)}
-li.incertain .statut{color:var(--incertain)} li.incertain .pastille{background:repeating-linear-gradient(45deg,var(--incertain) 0 2px,transparent 2px 4px);border:1px solid var(--incertain)}
+.ouverte .statut{color:var(--ouverte)} .ouverte .pastille{background:var(--ouverte)}
+.bientot .statut{color:var(--bientot)} .bientot .pastille{background:var(--bientot)}
+.fermee .statut{color:var(--fermee)} .fermee .pastille{background:var(--fermee)}
+.incertain .statut{color:var(--incertain)} .incertain .pastille{background:repeating-linear-gradient(45deg,var(--incertain) 0 2px,transparent 2px 4px);border:1px solid var(--incertain)}
 .actions{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .actions a{font:600 13px system-ui,sans-serif;min-height:40px;display:inline-flex;align-items:center;padding:0 9px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
 .signaler{grid-column:1/-1;justify-self:start;font-size:13px;color:var(--mute);min-height:44px;margin-bottom:-10px;display:inline-flex;align-items:center}
@@ -101,6 +109,7 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
 </header>
 <div id="carte-boite"><div id="carte" role="region" aria-label="Carte des piscines"></div>
 <p id="carte-info" hidden>Hors connexion : seuls les quartiers déjà consultés s'affichent en détail.</p></div>
+<section id="fiche" tabindex="-1" aria-label="Piscine sélectionnée" hidden></section>
 <div id="vues" role="group" aria-label="Piscines affichées">
   <button type="button" id="vue-toutes" aria-pressed="true">Toutes</button>
   <button type="button" id="vue-favoris" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg><span id="nb-favoris">Mes favoris</span></button>
@@ -116,6 +125,6 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
   <p>« 25 ou 50 m » : bassin de 50 m qu'un mur amovible peut couper en deux ; la configuration change selon l'heure. Bassins : relevés sur les fiches paris.fr, à titre indicatif. « Découvrable en été » : le toit reste fermé le reste de l'année.</p>
 </footer>
 <script src="vendor/leaflet.js"></script>
-<script type="module" src="app.js?v=14"></script>
+<script type="module" src="app.js?v=15"></script>
 </body>
 </html>
