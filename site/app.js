@@ -1,11 +1,11 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Un nom de piscine est cherché sur le téléphone. Seule une adresse (texte validé qui n'est pas une piscine) est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=18";
-import { texteLongueurs, correspond } from "./bassins.js?v=18";
-import { lireFavoris, ecrireFavoris } from "./favoris.js?v=18";
-import { chercherPiscines } from "./recherche.js?v=18";
-import { FORMULAIRE, lienSignalement } from "./signalement.js?v=18";
+import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=19";
+import { texteLongueurs, correspond } from "./bassins.js?v=19";
+import { lireFavoris, ecrireFavoris } from "./favoris.js?v=19";
+import { chercherPiscines } from "./recherche.js?v=19";
+import { FORMULAIRE, lienSignalement } from "./signalement.js?v=19";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -200,7 +200,7 @@ function afficher() {
 }
 
 // Le soir ou tôt le matin, aucune des 41 piscines n'est ouverte : on propose le prochain moment utile.
-// Le nombre annoncé tient compte des filtres et des favoris, comme la liste.
+// Le moment proposé tient compte des filtres et des favoris, comme la liste.
 function proposerLaSuite(retenues, date, min) {
   const rienOuvert = enDirect && !donnees.piscines.some((p) => estOuverte(statut(p, donnees.genere_le, date, min)));
   const suite = rienOuvert ? prochaineOuverture(retenues, donnees.genere_le, donnees.jours, date, min) : null;
@@ -210,8 +210,7 @@ function proposerLaSuite(retenues, date, min) {
   const rang = options.findIndex((o) => o.value === suite.date);
   const jour = options[rang].text.toLowerCase();
   $("texte-suite").textContent = rang > 1 ? `Aucune ouverture confirmée avant ${jour}.` : "Aucune ouverture confirmée à cette heure-ci."; // ex. le 31/12 au soir
-  const heure = affHeure(suite.min).replaceAll(" ", "\u00a0");
-  $("voir-suite").textContent = `Voir ${jour} à ${heure} : ${suite.nb} ouverte${suite.nb > 1 ? "s" : ""}`;
+  $("voir-suite").textContent = `Voir les piscines ouvertes ${jour}`; // l'heure retenue s'affiche en haut une fois le bouton touché
   $("voir-suite").onclick = () => {
     enDirect = false;
     $("jour").value = suite.date;
