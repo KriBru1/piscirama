@@ -1,11 +1,11 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Un nom de piscine est cherché sur le téléphone. Seule une adresse (texte validé qui n'est pas une piscine) est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier } from "./statut.js?v=15";
-import { texteLongueurs, correspond } from "./bassins.js?v=15";
-import { lireFavoris, ecrireFavoris } from "./favoris.js?v=15";
-import { chercherPiscines } from "./recherche.js?v=15";
-import { FORMULAIRE, lienSignalement } from "./signalement.js?v=15";
+import { statut, distanceKm, trier } from "./statut.js?v=16";
+import { texteLongueurs, correspond } from "./bassins.js?v=16";
+import { lireFavoris, ecrireFavoris } from "./favoris.js?v=16";
+import { chercherPiscines } from "./recherche.js?v=16";
+import { FORMULAIRE, lienSignalement } from "./signalement.js?v=16";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -113,7 +113,7 @@ function contenu({ p, km, statut: s }, date, min) {
       ${signaler ? `<a class="signaler" href="${esc(signaler)}" target="_blank" rel="noopener noreferrer" aria-label="Signaler une erreur : ${esc(p.nom)}">Signaler une erreur</a>` : ""}`;
 }
 
-// Piscine sélectionnée : point plus gros, cerclé de noir, avec son nom affiché en permanence.
+// Piscine sélectionnée : point plus gros, cerclé de noir (de blanc en mode sombre), avec son nom affiché en permanence.
 // La couleur du point reste celle du statut.
 function dessinerMarqueur({ p, statut: s }) {
   const m = marqueurs[p.id], choisie = p.id === selection;
@@ -121,8 +121,9 @@ function dessinerMarqueur({ p, statut: s }) {
     m.unbindTooltip().bindTooltip(p.nom, choisie ? { permanent: true, direction: "top", offset: [0, -14], className: "nom-choisi" } : {});
   }
   m.setRadius(choisie ? 14 : 8);
-  m.setStyle({ fillColor: COULEUR[s.code], color: choisie ? "#0b1a33" : "#fff", weight: choisie ? 4 : 2 });
+  m.setStyle({ fillColor: COULEUR[s.code], weight: choisie ? 4 : 2 });
   m.setTooltipContent(esc(choisie ? nomCourt(p) : `${p.nom} · ${s.texte}`));
+  m.getElement()?.classList.toggle("point-choisi", choisie); // la couleur du cercle, en CSS, suit le mode clair ou sombre
   if (choisie) m.bringToFront();
 }
 

@@ -15,6 +15,7 @@
 
   function appliquer() {
     document.documentElement.style.colorScheme = sombre() ? "dark" : "light"; // toutes les couleurs light-dark() suivent
+    document.documentElement.dataset.theme = sombre() ? "sombre" : "clair"; // pour la carte, dont le fond est une image
     document.querySelector('meta[name="theme-color"]').content = sombre() ? "#0d2227" : "#d8eff2"; // barre du téléphone
     const bouton = document.getElementById("theme");
     if (bouton) bouton.textContent = sombre() ? "☀\uFE0E Mode clair" : "☾\uFE0E Mode sombre";
