@@ -1,11 +1,11 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Un nom de piscine est cherché sur le téléphone. Seule une adresse (texte validé qui n'est pas une piscine) est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier } from "./statut.js?v=13";
-import { texteLongueurs, correspond } from "./bassins.js?v=13";
-import { lireFavoris, ecrireFavoris } from "./favoris.js?v=13";
-import { chercherPiscines } from "./recherche.js?v=13";
-import { FORMULAIRE, lienSignalement } from "./signalement.js?v=13";
+import { statut, distanceKm, trier } from "./statut.js?v=14";
+import { texteLongueurs, correspond } from "./bassins.js?v=14";
+import { lireFavoris, ecrireFavoris } from "./favoris.js?v=14";
+import { chercherPiscines } from "./recherche.js?v=14";
+import { FORMULAIRE, lienSignalement } from "./signalement.js?v=14";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -236,7 +236,8 @@ async function chercherAdresse() {
   const numero = demande;
   $("resultats").innerHTML = "<li>Recherche…</li>";
   try {
-    const url = `https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=5&lat=${HOTEL_DE_VILLE[0]}&lon=${HOTEL_DE_VILLE[1]}`;
+    // citycode=75056 (Paris) : sans lui, une rue incomplète (« rue des plan ») ne ramène que des rues d'autres villes.
+    const url = `https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=5&citycode=75056&lat=${HOTEL_DE_VILLE[0]}&lon=${HOTEL_DE_VILLE[1]}`;
     const r = await (await fetch(url)).json();
     if (numero !== demande) return;
     adresses = (r.features || []).filter((f) => String(f.properties.postcode || "").startsWith("75"));
