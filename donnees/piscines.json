@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-26T04:41:54.846Z",
+ "genere_le": "2026-12-26T11:24:36.567Z",
  "source": "https://www.paris.fr/lieux/piscines/tous-les-horaires",
  "jours": [
   "2026-12-26",
@@ -14,45 +14,13 @@
   "2027-01-04"
  ],
  "alertes": [
-  "Piscine Suzanne Berlioux (Les Halles), 2027-01-04 : case illisible",
+  "contrôle fiche : Piscine Marie-Marvingt, 2026-12-26 : la fiche indique 07:00-12:00, 14:00-18:00 (Raisons de sécurité), le tableau 07:00-18:00",
+  "contrôle fiche : Piscine La Plaine , 2026-12-26 : la fiche indique 07:00-12:00 (Raisons de sécurité), le tableau 07:00-18:00",
+  "Piscine Marie-Marvingt, 2026-12-26 : paris.fr se contredit : la fiche indique 07:00-12:00, 14:00-18:00 (Raisons de sécurité)",
   "Piscine Jean Taris, 2027-01-04 : case illisible",
-  "Espace Sportif Pontoise, 2027-01-04 : case illisible",
   "Piscine Saint-Germain , 2027-01-04 : case illisible",
-  "Piscine Jacqueline Auriol, 2027-01-04 : case illisible",
-  "Piscine Georges Drigny, 2027-01-04 : case illisible",
-  "Piscine Paul Valeyre, 2027-01-04 : case illisible",
-  "Piscine Catherine Lagatu, 2027-01-04 : case illisible",
-  "Piscine Château-Landon, 2027-01-04 : case illisible",
-  "Piscine Georges Rigal, 2027-01-04 : case illisible",
-  "Piscine de la Cour des Lions, 2027-01-04 : case illisible",
-  "Piscine Jean Boiteux, 2027-01-04 : case illisible",
-  "Piscine Roger Le Gall, 2027-01-04 : case illisible",
-  "Piscine Dunois, 2027-01-04 : case illisible",
-  "Piscine de la Butte aux Cailles, 2027-01-04 : case illisible",
-  "Piscine Château des Rentiers, 2027-01-04 : case illisible",
-  "Piscine Thérèse et Jeanne Brulé , 2027-01-04 : case illisible",
-  "Piscine Didot, 2027-01-04 : case illisible",
-  "Piscine Aspirant Dunand, 2027-01-04 : case illisible",
-  "Piscine Blomet, 2027-01-04 : case illisible",
-  "Piscine Emile Anthoine, 2027-01-04 : case illisible",
-  "Piscine Keller, 2027-01-04 : case illisible",
-  "Piscine Armand Massard, 2027-01-04 : case illisible",
-  "Piscine La Plaine , 2027-01-04 : case illisible",
-  "Piscine René et André Mourlon, 2027-01-04 : case illisible",
-  "Piscine Henry de Montherlant, 2027-01-04 : case illisible",
-  "Piscine d'Auteuil, 2027-01-04 : case illisible",
-  "Piscine Marjorie Gestring (Ex : Piscine Champerret), 2027-01-04 : case illisible",
-  "Piscine Bernard Lafay, 2027-01-04 : case illisible",
-  "Piscine des Amiraux, 2027-01-04 : case illisible",
-  "Piscine Hébert, 2027-01-04 : case illisible",
-  "Piscine Bertrand Dauvin, 2027-01-04 : case illisible",
-  "Piscine Edouard Pailleron, 2027-01-04 : case illisible",
-  "Piscine Mathis, 2027-01-04 : case illisible",
-  "Piscine Georges Hermant, 2027-01-04 : case illisible",
-  "Piscine Rouvet, 2027-01-04 : case illisible",
-  "Piscine Alfred Nakache, 2027-01-04 : case illisible",
-  "Piscine Georges-Vallerey, 2027-01-04 : case illisible",
-  "Piscine Yvonne Godard, 2027-01-04 : case illisible"
+  "Piscine La Plaine , 2026-12-26 : paris.fr se contredit : la fiche indique 07:00-12:00 (Raisons de sécurité)",
+  "Piscine Henry de Montherlant, 2027-01-04 : case illisible"
  ],
  "piscines": [
   {
@@ -89,8 +57,7 @@
     },
     "2027-01-04": {
      "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.861794,
@@ -112,14 +79,8 @@
    "fiche": "https://www.paris.fr/lieux/piscine-marie-marvingt-2",
    "jours": {
     "2026-12-26": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+     "etat": "inconnu",
+     "raison": "paris.fr se contredit : la fiche indique 07:00-12:00, 14:00-18:00 (Raisons de sécurité)"
     },
     "2026-12-27": {
      "etat": "horaires",
@@ -214,118 +175,6 @@
    "bassins": [
     {
      "nom": "Bassin 1",
-     "longueur_m": 25,
-     "modulable": false
-    }
-   ],
-   "bassins_le": "2026-12-26",
-   "longueur_bassin_m": 25,
-   "type_bassin": null
-  },
-  {
-   "id": "3325",
-   "nom": "Piscine Jean Taris",
-   "fiche": "https://www.paris.fr/lieux/piscine-jean-taris-3325",
-   "jours": {
-    "2026-12-26": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-27": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "08:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-28": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "10:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-29": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-31": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "15:00"
-      ]
-     ],
-     "libelle": "07:00 à 15:00"
-    },
-    "2027-01-01": {
-     "etat": "fermee"
-    },
-    "2027-01-02": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2027-01-03": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "08:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
-    }
-   },
-   "lat": 48.844762,
-   "lon": 2.347867,
-   "bassins": [
-    {
-     "nom": "Bassin d'apprentissage",
-     "longueur_m": 15,
-     "modulable": false
-    },
-    {
-     "nom": "Grand bassin",
      "longueur_m": 25,
      "modulable": false
     }
@@ -459,9 +308,22 @@
      "libelle": "Période scolaire"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "06:30",
+       "07:45"
+      ],
+      [
+       "11:45",
+       "19:45"
+      ],
+      [
+       "20:00",
+       "22:45"
+      ]
+     ],
+     "libelle": "Période scolaire"
     }
    },
    "lat": 48.848969,
@@ -475,6 +337,118 @@
    ],
    "bassins_le": "2026-12-26",
    "longueur_bassin_m": 33,
+   "type_bassin": null
+  },
+  {
+   "id": "3325",
+   "nom": "Piscine Jean Taris",
+   "fiche": "https://www.paris.fr/lieux/piscine-jean-taris-3325",
+   "jours": {
+    "2026-12-26": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-27": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "08:00",
+       "17:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-28": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "17:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-29": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-30": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-31": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "15:00"
+      ]
+     ],
+     "libelle": "07:00 à 15:00"
+    },
+    "2027-01-01": {
+     "etat": "fermee"
+    },
+    "2027-01-02": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2027-01-03": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "08:00",
+       "17:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2027-01-04": {
+     "etat": "inconnu",
+     "raison": "case illisible",
+     "brut": "<span class='equipment-closed'>Période scolaire : horaire d'ouverture grand public<br />Fermé</span><br /><br>"
+    }
+   },
+   "lat": 48.844762,
+   "lon": 2.347867,
+   "bassins": [
+    {
+     "nom": "Bassin d'apprentissage",
+     "longueur_m": 15,
+     "modulable": false
+    },
+    {
+     "nom": "Grand bassin",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-26",
+   "longueur_bassin_m": 25,
    "type_bassin": null
   },
   {
@@ -554,7 +528,7 @@
     "2027-01-04": {
      "etat": "inconnu",
      "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "brut": "<span class='equipment-closed'>Période scolaire : horaires d'ouverture grand public<br />Fermé</span><br /><br>"
     }
    },
    "lat": 48.851825,
@@ -659,9 +633,14 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "16:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.876307,
@@ -675,113 +654,6 @@
     {
      "nom": "Bassin d'apprentissage",
      "longueur_m": null,
-     "modulable": false
-    }
-   ],
-   "bassins_le": "2026-12-26",
-   "longueur_bassin_m": 25,
-   "type_bassin": null
-  },
-  {
-   "id": "2920",
-   "nom": "Piscine Georges Drigny",
-   "fiche": "https://www.paris.fr/lieux/piscine-georges-drigny-2920",
-   "jours": {
-    "2026-12-26": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-27": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "08:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-28": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "10:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-29": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "22:30"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-31": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "15:00"
-      ]
-     ],
-     "libelle": "07:00 à 15:00"
-    },
-    "2027-01-01": {
-     "etat": "fermee"
-    },
-    "2027-01-02": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2027-01-03": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "08:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
-    }
-   },
-   "lat": 48.882035,
-   "lon": 2.342222,
-   "bassins": [
-    {
-     "nom": "Bassin 1",
-     "longueur_m": 25,
      "modulable": false
     }
    ],
@@ -878,13 +750,134 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:30"
+      ],
+      [
+       "11:30",
+       "13:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public."
     }
    },
    "lat": 48.877967,
    "lon": 2.345022,
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-26",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
+  },
+  {
+   "id": "2920",
+   "nom": "Piscine Georges Drigny",
+   "fiche": "https://www.paris.fr/lieux/piscine-georges-drigny-2920",
+   "jours": {
+    "2026-12-26": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-27": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "08:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-28": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-29": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-30": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "22:30"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-31": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "15:00"
+      ]
+     ],
+     "libelle": "07:00 à 15:00"
+    },
+    "2027-01-01": {
+     "etat": "fermee"
+    },
+    "2027-01-02": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2027-01-03": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "08:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2027-01-04": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "11:30",
+       "13:45"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
+    }
+   },
+   "lat": 48.882035,
+   "lon": 2.342222,
    "bassins": [
     {
      "nom": "Bassin 1",
@@ -971,9 +964,14 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "11:30",
+       "13:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
     }
    },
    "lat": 48.871703,
@@ -1079,8 +1077,7 @@
     },
     "2027-01-04": {
      "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.883241,
@@ -1190,9 +1187,18 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:30"
+      ],
+      [
+       "11:30",
+       "13:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
     }
    },
    "lat": 48.856603,
@@ -1302,9 +1308,18 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:30"
+      ],
+      [
+       "11:30",
+       "13:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
     }
    },
    "lat": 48.860625,
@@ -1313,118 +1328,6 @@
     {
      "nom": "Bassin 1",
      "longueur_m": 25,
-     "modulable": false
-    }
-   ],
-   "bassins_le": "2026-12-26",
-   "longueur_bassin_m": 25,
-   "type_bassin": null
-  },
-  {
-   "id": "2926",
-   "nom": "Piscine Jean Boiteux",
-   "fiche": "https://www.paris.fr/lieux/piscine-jean-boiteux-2926",
-   "jours": {
-    "2026-12-26": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-27": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "08:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-28": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-29": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2026-12-31": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "10:00",
-       "15:00"
-      ]
-     ],
-     "libelle": "10:00 à 15:00"
-    },
-    "2027-01-01": {
-     "etat": "fermee"
-    },
-    "2027-01-02": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2027-01-03": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "08:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
-    "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
-    }
-   },
-   "lat": 48.842147,
-   "lon": 2.389398,
-   "bassins": [
-    {
-     "nom": "Bassin 1",
-     "longueur_m": 25,
-     "modulable": false
-    },
-    {
-     "nom": "Bassin 2",
-     "longueur_m": 15,
      "modulable": false
     }
    ],
@@ -1521,9 +1424,22 @@
      "libelle": "08:00 à 19:00"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:00"
+      ],
+      [
+       "12:00",
+       "14:00"
+      ],
+      [
+       "17:00",
+       "20:00"
+      ]
+     ],
+     "libelle": "Période scolaire"
     }
    },
    "lat": 48.841654,
@@ -1543,6 +1459,127 @@
    "bassins_le": "2026-12-26",
    "longueur_bassin_m": 50,
    "type_bassin": "découvrable en été"
+  },
+  {
+   "id": "2926",
+   "nom": "Piscine Jean Boiteux",
+   "fiche": "https://www.paris.fr/lieux/piscine-jean-boiteux-2926",
+   "jours": {
+    "2026-12-26": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-27": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "08:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-28": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-29": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-30": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2026-12-31": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "15:00"
+      ]
+     ],
+     "libelle": "10:00 à 15:00"
+    },
+    "2027-01-01": {
+     "etat": "fermee"
+    },
+    "2027-01-02": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2027-01-03": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "08:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+    },
+    "2027-01-04": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:30"
+      ],
+      [
+       "11:30",
+       "13:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
+    }
+   },
+   "lat": 48.842147,
+   "lon": 2.389398,
+   "bassins": [
+    {
+     "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin 2",
+     "longueur_m": 15,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-26",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
   },
   {
    "id": "2929",
@@ -1637,9 +1674,14 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.83317,
@@ -1688,9 +1730,7 @@
      "etat": "fermee"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "fermee"
     }
    },
    "lat": 48.826914,
@@ -1805,9 +1845,14 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "11:30",
+       "13:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.830706,
@@ -1913,8 +1958,7 @@
     },
     "2027-01-04": {
      "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.821598,
@@ -2019,9 +2063,18 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:45"
+      ],
+      [
+       "11:30",
+       "13:45"
+      ]
+     ],
+     "libelle": "Périodes scolaires : horaires d'ouverture grand public"
     }
    },
    "lat": 48.824842,
@@ -2084,9 +2137,14 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "11:30",
+       "13:45"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.831822,
@@ -2101,6 +2159,123 @@
    "bassins_le": "2026-12-26",
    "longueur_bassin_m": 25,
    "type_bassin": null
+  },
+  {
+   "id": "2936",
+   "nom": "Piscine Keller",
+   "fiche": "https://www.paris.fr/lieux/piscine-keller-2936",
+   "jours": {
+    "2026-12-26": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "09:00",
+       "20:00"
+      ]
+     ],
+     "libelle": "Vacances de Noël"
+    },
+    "2026-12-27": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "09:00",
+       "20:00"
+      ]
+     ],
+     "libelle": "Vacances de Noël"
+    },
+    "2026-12-28": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "20:30"
+      ]
+     ],
+     "libelle": "Vacances de Noël"
+    },
+    "2026-12-29": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "22:00"
+      ]
+     ],
+     "libelle": "Vacances de Noël"
+    },
+    "2026-12-30": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "20:30"
+      ]
+     ],
+     "libelle": "Vacances de Noël"
+    },
+    "2026-12-31": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "15:30"
+      ]
+     ],
+     "libelle": "07:00 à 15:30"
+    },
+    "2027-01-01": {
+     "etat": "fermee"
+    },
+    "2027-01-02": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "09:00",
+       "20:00"
+      ]
+     ],
+     "libelle": "Vacances de Noël"
+    },
+    "2027-01-03": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "09:00",
+       "20:00"
+      ]
+     ],
+     "libelle": "Vacances de Noël"
+    },
+    "2027-01-04": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "12:00",
+       "20:00"
+      ]
+     ],
+     "libelle": "Période scolaire 3"
+    }
+   },
+   "lat": 48.847387,
+   "lon": 2.282125,
+   "bassins": [
+    {
+     "nom": "Bassin apprentissage",
+     "longueur_m": 15,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin Sportif",
+     "longueur_m": 50,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-26",
+   "longueur_bassin_m": 50,
+   "type_bassin": "découvrable en été"
   },
   {
    "id": "2934",
@@ -2191,9 +2366,22 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:45"
+      ],
+      [
+       "11:30",
+       "13:45"
+      ],
+      [
+       "16:45",
+       "22:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.843305,
@@ -2298,9 +2486,18 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:45"
+      ],
+      [
+       "11:30",
+       "13:45"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.855695,
@@ -2320,118 +2517,6 @@
    "bassins_le": "2026-12-26",
    "longueur_bassin_m": 25,
    "type_bassin": null
-  },
-  {
-   "id": "2936",
-   "nom": "Piscine Keller",
-   "fiche": "https://www.paris.fr/lieux/piscine-keller-2936",
-   "jours": {
-    "2026-12-26": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "09:00",
-       "20:00"
-      ]
-     ],
-     "libelle": "Vacances de Noël"
-    },
-    "2026-12-27": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "09:00",
-       "20:00"
-      ]
-     ],
-     "libelle": "Vacances de Noël"
-    },
-    "2026-12-28": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "10:00",
-       "20:30"
-      ]
-     ],
-     "libelle": "Vacances de Noël"
-    },
-    "2026-12-29": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "22:00"
-      ]
-     ],
-     "libelle": "Vacances de Noël"
-    },
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "20:30"
-      ]
-     ],
-     "libelle": "Vacances de Noël"
-    },
-    "2026-12-31": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "15:30"
-      ]
-     ],
-     "libelle": "07:00 à 15:30"
-    },
-    "2027-01-01": {
-     "etat": "fermee"
-    },
-    "2027-01-02": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "09:00",
-       "20:00"
-      ]
-     ],
-     "libelle": "Vacances de Noël"
-    },
-    "2027-01-03": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "09:00",
-       "20:00"
-      ]
-     ],
-     "libelle": "Vacances de Noël"
-    },
-    "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
-    }
-   },
-   "lat": 48.847387,
-   "lon": 2.282125,
-   "bassins": [
-    {
-     "nom": "Bassin apprentissage",
-     "longueur_m": 15,
-     "modulable": false
-    },
-    {
-     "nom": "Bassin Sportif",
-     "longueur_m": 50,
-     "modulable": false
-    }
-   ],
-   "bassins_le": "2026-12-26",
-   "longueur_bassin_m": 50,
-   "type_bassin": "découvrable en été"
   },
   {
    "id": "2933",
@@ -2466,9 +2551,14 @@
      "etat": "fermee"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "11:30",
+       "13:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.843333,
@@ -2500,14 +2590,8 @@
    "fiche": "https://www.paris.fr/lieux/piscine-la-plaine-2937",
    "jours": {
     "2026-12-26": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+     "etat": "inconnu",
+     "raison": "paris.fr se contredit : la fiche indique 07:00-12:00 (Raisons de sécurité)"
     },
     "2026-12-27": {
      "etat": "horaires",
@@ -2583,9 +2667,14 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.827688,
@@ -2690,9 +2779,18 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "09:00"
+      ],
+      [
+       "11:30",
+       "14:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.848738,
@@ -2792,7 +2890,7 @@
     "2027-01-04": {
      "etat": "inconnu",
      "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "brut": "<span class='equipment-closed'>Période scolaire : horaires d'ouverture grand public <br />Fermé</span><br /><br>"
     }
    },
    "lat": 48.867291,
@@ -2846,9 +2944,14 @@
      "etat": "fermee"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:40"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.858187,
@@ -2911,8 +3014,7 @@
     },
     "2027-01-04": {
      "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.888555,
@@ -3022,9 +3124,14 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "11:30",
+       "13:45"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.894474,
@@ -3248,9 +3355,22 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:30"
+      ],
+      [
+       "11:30",
+       "13:30"
+      ],
+      [
+       "16:30",
+       "22:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.894359,
@@ -3359,9 +3479,18 @@
      "libelle": "Petites vacances scolaires : horaires d'ouverture scolaire"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "11:30",
+       "13:30"
+      ],
+      [
+       "16:30",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture scolaire"
     }
    },
    "lat": 48.893969,
@@ -3436,9 +3565,18 @@
      "libelle": "Petite vacances scolaires : horaires d'ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:30"
+      ],
+      [
+       "11:30",
+       "13:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.899597,
@@ -3493,8 +3631,7 @@
     },
     "2027-01-04": {
      "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.880518,
@@ -3548,9 +3685,18 @@
      "etat": "fermee"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:30"
+      ],
+      [
+       "11:30",
+       "13:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.890739,
@@ -3661,8 +3807,7 @@
     },
     "2027-01-04": {
      "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.882362,
@@ -3772,9 +3917,14 @@
      "libelle": "Petites vacances scolaires : horaires d''ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "11:30",
+       "13:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
     }
    },
    "lat": 48.893081,
@@ -3883,9 +4033,14 @@
      "libelle": "Petites vacances scolaires : horaires d''ouverture grand public"
     },
     "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "08:45"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.871483,
@@ -3893,6 +4048,117 @@
    "bassins": [
     {
      "nom": "Bassin 1",
+     "longueur_m": 25,
+     "modulable": false
+    }
+   ],
+   "bassins_le": "2026-12-26",
+   "longueur_bassin_m": 25,
+   "type_bassin": null
+  },
+  {
+   "id": "19543",
+   "nom": "Piscine Yvonne Godard",
+   "fiche": "https://www.paris.fr/lieux/piscine-yvonne-godard-19543",
+   "jours": {
+    "2026-12-26": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "09:30",
+       "20:00"
+      ]
+     ],
+     "libelle": "Période petite vacance"
+    },
+    "2026-12-27": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "09:30",
+       "20:00"
+      ]
+     ],
+     "libelle": "Période petite vacance"
+    },
+    "2026-12-28": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "11:30",
+       "22:00"
+      ]
+     ],
+     "libelle": "Période petite vacance"
+    },
+    "2026-12-29": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "20:00"
+      ]
+     ],
+     "libelle": "Période petite vacance"
+    },
+    "2026-12-30": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "08:00",
+       "20:00"
+      ]
+     ],
+     "libelle": "Période petite vacance"
+    },
+    "2026-12-31": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "17:00"
+      ]
+     ],
+     "libelle": "Période petite vacance"
+    },
+    "2027-01-01": {
+     "etat": "fermee"
+    },
+    "2027-01-02": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "09:30",
+       "20:00"
+      ]
+     ],
+     "libelle": "Période petite vacance"
+    },
+    "2027-01-03": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "09:30",
+       "20:00"
+      ]
+     ],
+     "libelle": "Période petite vacance"
+    },
+    "2027-01-04": {
+     "etat": "inconnu",
+     "raison": "non renseigné par paris.fr"
+    }
+   },
+   "lat": 48.860786,
+   "lon": 2.410607,
+   "bassins": [
+    {
+     "nom": "Bassin sportif",
+     "longueur_m": 25,
+     "modulable": false
+    },
+    {
+     "nom": "Bassin ludique",
      "longueur_m": 25,
      "modulable": false
     }
@@ -3992,8 +4258,7 @@
     },
     "2027-01-04": {
      "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.875489,
@@ -4009,118 +4274,6 @@
    "bassins_le": "2026-12-26",
    "longueur_bassin_m": 50,
    "type_bassin": "découvrable en été"
-  },
-  {
-   "id": "19543",
-   "nom": "Piscine Yvonne Godard",
-   "fiche": "https://www.paris.fr/lieux/piscine-yvonne-godard-19543",
-   "jours": {
-    "2026-12-26": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "09:30",
-       "20:00"
-      ]
-     ],
-     "libelle": "Période petite vacance"
-    },
-    "2026-12-27": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "09:30",
-       "20:00"
-      ]
-     ],
-     "libelle": "Période petite vacance"
-    },
-    "2026-12-28": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "11:30",
-       "22:00"
-      ]
-     ],
-     "libelle": "Période petite vacance"
-    },
-    "2026-12-29": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "20:00"
-      ]
-     ],
-     "libelle": "Période petite vacance"
-    },
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "08:00",
-       "20:00"
-      ]
-     ],
-     "libelle": "Période petite vacance"
-    },
-    "2026-12-31": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Période petite vacance"
-    },
-    "2027-01-01": {
-     "etat": "fermee"
-    },
-    "2027-01-02": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "09:30",
-       "20:00"
-      ]
-     ],
-     "libelle": "Période petite vacance"
-    },
-    "2027-01-03": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "09:30",
-       "20:00"
-      ]
-     ],
-     "libelle": "Période petite vacance"
-    },
-    "2027-01-04": {
-     "etat": "inconnu",
-     "raison": "case illisible",
-     "brut": "<span class='equipment-closed'><span class=\"translation_missing\" title=\"translation missing: fr.places.timetables_compon"
-    }
-   },
-   "lat": 48.860786,
-   "lon": 2.410607,
-   "bassins": [
-    {
-     "nom": "Bassin sportif",
-     "longueur_m": 25,
-     "modulable": false
-    },
-    {
-     "nom": "Bassin ludique",
-     "longueur_m": 25,
-     "modulable": false
-    }
-   ],
-   "bassins_le": "2026-12-26",
-   "longueur_bassin_m": 25,
-   "type_bassin": null
   }
  ]
 }
