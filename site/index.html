@@ -60,6 +60,7 @@ li.fermee .statut{color:var(--fermee)} li.fermee .pastille{background:var(--ferm
 li.incertain .statut{color:var(--incertain)} li.incertain .pastille{background:repeating-linear-gradient(45deg,var(--incertain) 0 2px,transparent 2px 4px);border:1px solid var(--incertain)}
 .actions{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .actions a{font:600 13px system-ui,sans-serif;min-height:40px;display:inline-flex;align-items:center;padding:0 9px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.signaler{grid-column:1/-1;justify-self:start;font-size:13px;color:var(--mute);min-height:44px;margin-bottom:-10px;display:inline-flex;align-items:center}
 footer{padding:16px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
 .leaflet-container{font:13px system-ui,sans-serif}
@@ -106,11 +107,11 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
 <footer>
   <p id="maj"></p>
   <p><a href="apropos.html">À propos : sources des données, licences, contact</a></p>
-  <p><b>Vie privée.</b> Votre position GPS reste sur votre téléphone. Une adresse que vous tapez est envoyée à l'API Adresse de l'IGN, uniquement pour la convertir en coordonnées. Vos favoris sont enregistrés sur votre téléphone ; effacer les données du navigateur les supprime. Aucun compte, aucun traçage.</p>
+  <p><b>Vie privée.</b> Votre position GPS reste sur votre téléphone. Une adresse que vous tapez est envoyée à l'API Adresse de l'IGN, uniquement pour la convertir en coordonnées. Vos favoris sont enregistrés sur votre téléphone ; effacer les données du navigateur les supprime. « Signaler une erreur » ouvre un formulaire Google : Google reçoit alors le nom de la piscine et ce que l'app affichait, jamais votre position ni l'adresse cherchée. Aucun compte, aucun traçage dans l'app.</p>
   <p>« Statut incertain » : la donnée ne permet pas de garantir l'ouverture. « Entrée terminée » : la piscine n'accepte plus de baigneurs dans les 45 minutes avant la fermeture (1 h à Georges-Vallerey).</p>
   <p>« 25 ou 50 m » : bassin de 50 m qu'un mur amovible peut couper en deux ; la configuration change selon l'heure. Bassins : relevés sur les fiches paris.fr, à titre indicatif. « Découvrable en été » : le toit reste fermé le reste de l'année.</p>
 </footer>
 <script src="vendor/leaflet.js"></script>
-<script type="module" src="app.js?v=11"></script>
+<script type="module" src="app.js?v=12"></script>
 </body>
 </html>
