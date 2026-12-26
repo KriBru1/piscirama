@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
-<script src="theme.js?v=17"></script>
+<script src="theme.js?v=18"></script>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#081619);--ink:light-dark(#0b1a33,#e8f3f5);--mute:light-dark(#53627c,#a3bcc2);--line:light-dark(#dfe6f2,#24424a);--card:light-dark(#eff8f9,#10282e);--entete:light-dark(#d8eff2,#0d2227);--accent:light-dark(#0a6f80,#7fd3de);--champ:light-dark(#fff,#132d33);--bord:light-dark(#9cc6cc,#24424a);
@@ -45,6 +45,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #resultats .piscine{display:flex;justify-content:space-between;gap:12px;box-sizing:border-box;min-height:44px;font-size:15px}
 #resultats .piscine span{flex:none;color:var(--mute);white-space:nowrap}
 #resultats button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+#suite{padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+#suite[hidden]{display:none}
+#suite p{margin:0 0 8px;font-size:15px}
+#suite button{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--accent);color:light-dark(#fff,#081619);font:700 16px system-ui,sans-serif;cursor:pointer}
 #carte-boite{position:relative}
 #carte-info{position:absolute;z-index:1000;top:8px;left:8px;right:8px;margin:0;padding:6px 10px;border-radius:8px;background:rgba(11,26,51,.85);color:#fff;font-size:13px;text-align:center;pointer-events:none}
 #carte{height:42vh;min-height:220px;background:light-dark(#e6f3f5,#0c1d22)}
@@ -147,6 +151,10 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
     <button type="button" id="vue-carte" aria-pressed="false">Carte</button>
   </div>
 </div>
+<div id="suite" hidden>
+  <p id="texte-suite"></p>
+  <button type="button" id="voir-suite"></button>
+</div>
 <div id="carte-boite" hidden><div id="carte" role="region" aria-label="Carte des piscines"></div>
 <p id="carte-info" hidden>Hors connexion : seuls les quartiers déjà consultés s'affichent en détail.</p></div>
 <section id="fiche" tabindex="-1" aria-label="Piscine sélectionnée" hidden></section>
@@ -160,6 +168,6 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
   <p>« 25 ou 50 m » : bassin de 50 m qu'un mur amovible peut couper en deux ; la configuration change selon l'heure. Bassins : relevés sur les fiches paris.fr, à titre indicatif. « Découvrable en été » : le toit reste fermé le reste de l'année.</p>
 </footer>
 <script src="vendor/leaflet.js"></script>
-<script type="module" src="app.js?v=17"></script>
+<script type="module" src="app.js?v=18"></script>
 </body>
 </html>

@@ -68,6 +68,27 @@ export function statut(piscine, genereLe, date, min, maintenant = new Date()) {
   return { code: "fermee", texte: "Fermée", detail: "plus de créneau aujourd'hui" };
 }
 
+// Ouverte à coup sûr (« Ferme bientôt » compris : on peut encore entrer)
+export const estOuverte = (s) => s.code === "ouverte" || s.code === "bientot";
+
+// Quand rien n'est ouvert : le prochain moment utile, à l'heure pile. Renvoie { date, min, nb } ou null.
+// On prend le premier jour où une ouverture est confirmée, puis, dans les 4 heures qui suivent la première
+// ouverture de ce jour, l'heure où le plus de piscines sont ouvertes (la plus tôt en cas d'égalité).
+export function prochaineOuverture(piscines, genereLe, jours, date, min, maintenant = new Date()) {
+  for (const jour of jours.filter((d) => d >= date)) {
+    const debut = jour === date ? Math.floor(min / 60) + 1 : 0;
+    let meilleur = null, limite = 24;
+    for (let h = debut; h < limite; h++) {
+      const nb = piscines.filter((p) => estOuverte(statut(p, genereLe, jour, h * 60, maintenant))).length;
+      if (!nb) continue;
+      if (!meilleur) limite = Math.min(24, h + 4);
+      if (!meilleur || nb > meilleur.nb) meilleur = { date: jour, min: h * 60, nb };
+    }
+    if (meilleur) return meilleur;
+  }
+  return null;
+}
+
 // Distance à vol d'oiseau en km (formule de haversine), calculée sur le téléphone.
 export function distanceKm([lat1, lon1], [lat2, lon2]) {
   const r = (x) => (x * Math.PI) / 180;
