@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
-<script src="theme.js?v=16"></script>
+<script src="theme.js?v=17"></script>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#081619);--ink:light-dark(#0b1a33,#e8f3f5);--mute:light-dark(#53627c,#a3bcc2);--line:light-dark(#dfe6f2,#24424a);--card:light-dark(#eff8f9,#10282e);--entete:light-dark(#d8eff2,#0d2227);--accent:light-dark(#0a6f80,#7fd3de);--champ:light-dark(#fff,#132d33);--bord:light-dark(#9cc6cc,#24424a);
@@ -21,12 +21,20 @@ h1{font-size:24px;line-height:1.1;margin:0;font-weight:800}
 h1 span{color:var(--accent)}
 .ligne{display:flex;gap:8px;margin-top:8px}
 .ligne>*{flex:1}
+.tete h1{margin-right:auto}
+header button{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+header button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+#recherche{margin-top:10px}
+#puces button{flex:auto;padding:0 8px}
+#puces button[aria-expanded=true],#puces button[aria-pressed=true]{background:var(--accent);color:light-dark(#fff,#081619)}
+#vue-favoris[aria-pressed=true] svg{fill:currentColor}
+#filtres[hidden],#puces [hidden],#maintenant[hidden]{display:none}
 header input,header select{font:16px system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--bord);padding:0 10px;background:var(--champ);color:var(--ink);width:100%}
 header input::placeholder{color:var(--mute);opacity:1}
 header button{font:600 15px system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--accent);background:light-dark(rgba(255,255,255,.55),transparent);color:var(--ink);cursor:pointer;padding:0 12px}
-#recherche button{flex:none}
-header #localiser{background:light-dark(rgba(255,255,255,.55),#7fd3de);color:light-dark(#0b1a33,#081619)}
-header #theme{flex:none;border-color:transparent;background:none;font-size:14px;padding:0 4px}
+header #localiser{background:light-dark(#fff,#7fd3de);color:light-dark(#0b1a33,#081619)}
+@media (max-width:359px){.tete{gap:4px}h1{font-size:21px}header #localiser{padding:0 8px;font-size:14px}}
+header #theme{flex:none;width:44px;border-color:transparent;background:none;font-size:20px;padding:0}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #resultats{list-style:none;margin:6px 0 0;padding:0;background:var(--champ);border:1px solid var(--bord);border-radius:10px;overflow:hidden}
 #resultats:empty{display:none}
@@ -39,14 +47,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #resultats button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 #carte-boite{position:relative}
 #carte-info{position:absolute;z-index:1000;top:8px;left:8px;right:8px;margin:0;padding:6px 10px;border-radius:8px;background:rgba(11,26,51,.85);color:#fff;font-size:13px;text-align:center;pointer-events:none}
-#carte{height:38vh;min-height:220px;background:light-dark(#e6f3f5,#0c1d22)}
-#resume{padding:10px 16px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+#carte{height:42vh;min-height:220px;background:light-dark(#e6f3f5,#0c1d22)}
+#barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+#resume{font-size:14px;line-height:1.4;color:var(--mute)}
 #resume b{color:var(--ink)}
-.avert{background:light-dark(#fff6d6,#10282e);color:light-dark(#5a4500,#e8f3f5);padding:10px 16px;font-size:14px}
+#resume b:first-child{font-size:16px}
+.avert{background:light-dark(#fff6d6,#10282e);color:light-dark(#5a4500,#e8f3f5);padding:6px 16px;font-size:13px}
 #liste{list-style:none;margin:0;padding:0 0 16px}
-#liste li,#fiche{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto auto;gap:4px 12px}
+#liste li,#fiche{padding:12px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto auto;gap:4px 12px}
+#liste li:not(.vide){cursor:pointer}
 #liste li.choisie{background:var(--card);box-shadow:inset 6px 0 0 var(--accent)}
-#fiche{margin:12px;border:3px solid var(--accent);border-radius:14px;background:var(--card)}
+#liste li.depliee{margin:8px 4px;padding:12px 9px;border:3px solid var(--accent);border-radius:14px;box-shadow:none}
+#liste .nom::after{content:" ▾";font-weight:400;color:var(--mute)}
+#liste .nom[aria-expanded=true]::after{content:" ▴"}
+#fiche{margin:8px 4px;padding:12px 9px;border:3px solid var(--accent);border-radius:14px;background:var(--card)}
 #fiche:focus{outline:none}
 #fiche[hidden]{display:none}
 .titre-fiche{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin:-10px -8px 0 0;font-size:13px;font-weight:700;color:var(--accent)}
@@ -65,12 +79,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .nom{all:unset;cursor:pointer;font-weight:700;font-size:17px;line-height:1.25}
 .km{font-weight:700;font-size:17px;line-height:1.25;white-space:nowrap}
 .etoile{all:unset;cursor:pointer;width:44px;height:44px;margin:-10px -10px -10px -8px;display:grid;place-items:center}
-.etoile svg,#vues svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.etoile svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .etoile[aria-pressed=true] svg{fill:currentColor}
-#vues{display:flex;border-bottom:1px solid var(--line)}
-#vues button{all:unset;box-sizing:border-box;flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-weight:600;font-size:15px;color:var(--mute);border-bottom:3px solid transparent}
-#vues button[aria-pressed=true]{color:var(--ink);border-bottom-color:currentColor}
-#vues svg{width:18px;height:18px;fill:currentColor}
+#vues{display:flex;flex:none;border:1px solid var(--accent);border-radius:10px;overflow:hidden}
+#vues button{all:unset;box-sizing:border-box;min-height:44px;padding:0 12px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink)}
+#vues button[aria-pressed=true]{background:var(--accent);color:light-dark(#fff,#081619)}
 #vues button:focus-visible,.etoile:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 #liste li.vide{display:block;color:var(--mute)}
 .ligne[hidden]{display:none}
@@ -84,7 +97,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .fermee .statut{color:var(--fermee)} .fermee .pastille{background:var(--fermee)}
 .incertain .statut{color:var(--incertain)} .incertain .pastille{background:repeating-linear-gradient(45deg,var(--incertain) 0 2px,transparent 2px 4px);border:1px solid var(--incertain)}
 .actions{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-.actions a{font:600 13px system-ui,sans-serif;min-height:40px;display:inline-flex;align-items:center;padding:0 9px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.actions a,.actions button{background:none;cursor:pointer;font:600 13px system-ui,sans-serif;min-height:40px;display:inline-flex;align-items:center;padding:0 9px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
 .signaler{grid-column:1/-1;justify-self:start;font-size:13px;color:var(--mute);min-height:44px;margin-bottom:-10px;display:inline-flex;align-items:center}
 footer{padding:16px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
@@ -93,19 +106,26 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
 </head>
 <body>
 <header>
-  <div class="tete"><h1>Pisci<span>rama</span></h1><button id="theme" type="button">Mode sombre</button></div>
-  <form id="recherche" class="ligne" role="search">
-    <input id="adresse" type="search" placeholder="Une piscine ou une adresse" aria-label="Nom d'une piscine ou adresse de départ" autocomplete="off" autocorrect="off" spellcheck="false">
-    <button type="submit">Chercher</button>
+  <div class="tete">
+    <h1>Pisci<span>rama</span></h1>
+    <button id="theme" type="button" aria-label="Mode sombre">☾</button>
+    <button id="localiser" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Autour de moi</span></button>
+  </div>
+  <form id="recherche" role="search">
+    <input id="adresse" type="search" enterkeyhint="search" placeholder="Une piscine ou une adresse" aria-label="Nom d'une piscine ou adresse de départ" autocomplete="off" autocorrect="off" spellcheck="false">
   </form>
   <ul id="resultats" aria-live="polite"></ul>
-  <div class="ligne">
-    <select id="jour" aria-label="Jour"></select>
-    <input id="heure" type="time" step="900" aria-label="Heure">
+  <div class="ligne" id="puces">
+    <button id="ouvrir-moment" type="button" aria-expanded="false" aria-controls="moment"><span id="quand">Maintenant</span> ▾</button>
+    <button id="ouvrir-filtres" type="button" aria-expanded="false" aria-controls="filtres" hidden><span id="nb-filtres">Filtres</span> ▾</button>
+    <button id="vue-favoris" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg><span id="nb-favoris">Favoris</span></button>
   </div>
-  <div class="ligne">
-    <button id="maintenant" type="button">Maintenant</button>
-    <button id="localiser" type="button">Me localiser</button>
+  <div id="moment" hidden>
+    <div class="ligne">
+      <select id="jour" aria-label="Jour"></select>
+      <input id="heure" type="time" step="900" aria-label="Heure">
+    </div>
+    <div class="ligne"><button id="maintenant" type="button">Revenir à maintenant</button></div>
   </div>
   <div class="ligne" id="filtres" hidden>
     <select id="longueur" aria-label="Longueur du bassin">
@@ -120,15 +140,17 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
     </select>
   </div>
 </header>
-<div id="carte-boite"><div id="carte" role="region" aria-label="Carte des piscines"></div>
+<div id="barre">
+  <div id="resume">Chargement des horaires…</div>
+  <div id="vues" role="group" aria-label="Affichage">
+    <button type="button" id="vue-liste" aria-pressed="true">Liste</button>
+    <button type="button" id="vue-carte" aria-pressed="false">Carte</button>
+  </div>
+</div>
+<div id="carte-boite" hidden><div id="carte" role="region" aria-label="Carte des piscines"></div>
 <p id="carte-info" hidden>Hors connexion : seuls les quartiers déjà consultés s'affichent en détail.</p></div>
 <section id="fiche" tabindex="-1" aria-label="Piscine sélectionnée" hidden></section>
-<div id="vues" role="group" aria-label="Piscines affichées">
-  <button type="button" id="vue-toutes" aria-pressed="true">Toutes</button>
-  <button type="button" id="vue-favoris" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg><span id="nb-favoris">Mes favoris</span></button>
-</div>
-<div id="resume">Chargement des horaires…</div>
-<div class="avert"><b>Horaires indicatifs.</b> Vérifiez sur la fiche paris.fr avant de partir.</div>
+<div class="avert">Horaires indicatifs : vérifiez sur paris.fr avant de partir.</div>
 <ul id="liste" aria-live="polite"></ul>
 <footer>
   <p id="maj"></p>
@@ -138,6 +160,6 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
   <p>« 25 ou 50 m » : bassin de 50 m qu'un mur amovible peut couper en deux ; la configuration change selon l'heure. Bassins : relevés sur les fiches paris.fr, à titre indicatif. « Découvrable en été » : le toit reste fermé le reste de l'année.</p>
 </footer>
 <script src="vendor/leaflet.js"></script>
-<script type="module" src="app.js?v=16"></script>
+<script type="module" src="app.js?v=17"></script>
 </body>
 </html>

@@ -1,11 +1,11 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Un nom de piscine est cherché sur le téléphone. Seule une adresse (texte validé qui n'est pas une piscine) est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier } from "./statut.js?v=16";
-import { texteLongueurs, correspond } from "./bassins.js?v=16";
-import { lireFavoris, ecrireFavoris } from "./favoris.js?v=16";
-import { chercherPiscines } from "./recherche.js?v=16";
-import { FORMULAIRE, lienSignalement } from "./signalement.js?v=16";
+import { statut, distanceKm, trier, affHeure } from "./statut.js?v=17";
+import { texteLongueurs, correspond } from "./bassins.js?v=17";
+import { lireFavoris, ecrireFavoris } from "./favoris.js?v=17";
+import { chercherPiscines } from "./recherche.js?v=17";
+import { FORMULAIRE, lienSignalement } from "./signalement.js?v=17";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -87,30 +87,50 @@ function placerDepart(pos, libelle, zoom = false) {
   depart = { pos, libelle };
   if (marqueurDepart) marqueurDepart.setLatLng(pos);
   else marqueurDepart = L.circleMarker(pos, { radius: 9, color: "#fff", weight: 3, className: "depart", fillOpacity: 1 }).addTo(carte).bindTooltip("Départ");
-  if (zoom) carte.setView(pos, 14);
+  if (zoom) surCarte((animate) => carte.setView(pos, 14, { animate }));
+  afficher();
+}
+
+// La carte est masquée à l'ouverture : Leaflet ne sait pas cadrer une carte invisible (taille nulle).
+// Un cadrage demandé pendant ce temps est gardé, puis appliqué quand elle s'affiche.
+let carteVisible = false;
+let cadrage = null;
+const surCarte = (f) => { if (carteVisible) f(!mouvementReduit()); else cadrage = f; };
+
+function montrerCarte(visible) {
+  carteVisible = visible;
+  $("carte-boite").hidden = !visible;
+  $("vue-liste").setAttribute("aria-pressed", String(!visible));
+  $("vue-carte").setAttribute("aria-pressed", String(visible));
+  if (visible) {
+    carte.invalidateSize({ animate: false });
+    cadrage?.(false); // sans animation : Leaflet ignorerait un second cadrage demandé pendant la première
+    cadrage = null;
+  }
   afficher();
 }
 
 // ---------- Affichage ----------
 const fmtKm = (k) => (k < 1 ? `${Math.round((k * 1000) / 50) * 50} m` : `${k.toFixed(1).replace(".", ",")} km`);
 
-// Contenu d'une piscine, identique dans la liste et dans la fiche de la piscine sélectionnée.
-function contenu({ p, km, statut: s }, date, min) {
+// Contenu d'une piscine : l'essentiel, puis les liens si elle est dépliée (ligne touchée, ou fiche sous la carte).
+function contenu({ p, km, statut: s }, date, min, depliee, dansListe) {
   const dest = `${p.lat},${p.lon}`;
+  const bassins = [texteLongueurs(p) && `<b>${esc(texteLongueurs(p))}</b>`, p.type_bassin && esc(p.type_bassin[0].toUpperCase() + p.type_bassin.slice(1))].filter(Boolean).join(" · ");
   const signaler = lienSignalement(FORMULAIRE, { piscine: p, statut: s, date, min, genereLe: donnees.genere_le });
   return `
-      <button type="button" class="nom" data-voir="${esc(p.id)}">${esc(nomCourt(p))}</button><div class="km">${fmtKm(km)}</div>
+      <button type="button" class="nom" data-voir="${esc(p.id)}"${dansListe ? ` aria-expanded="${depliee}"` : ""}>${esc(nomCourt(p))}</button><div class="km">${fmtKm(km)}</div>
       <button type="button" class="etoile" data-favori="${esc(p.id)}" aria-pressed="${favoris.has(p.id)}" aria-label="Favori : ${esc(p.nom)}">${ETOILE}</button>
-      <div class="statut"><span class="pastille" aria-hidden="true"></span>${esc(s.texte)} <i>· ${esc(s.detail)}</i></div>
+      <div class="statut"><span class="pastille" aria-hidden="true"></span>${esc(s.texte)} <i>${esc(s.detail)}</i></div>
       ${p.jours[date]?.source ? `<div class="source">Horaires : ${esc(p.jours[date].source)}</div>` : ""}
-      ${texteLongueurs(p) ? `<div class="infos"><b>${esc(texteLongueurs(p))}</b></div>` : ""}
-      ${p.type_bassin ? `<div class="infos">${esc(p.type_bassin[0].toUpperCase() + p.type_bassin.slice(1))}</div>` : ""}
+      ${bassins ? `<div class="infos">${bassins}</div>` : ""}${!depliee ? "" : `
       <div class="actions">
         <a href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit" target="_blank" rel="noopener">Google Maps</a>
         <a href="https://citymapper.com/directions?endcoord=${dest}&endname=${encodeURIComponent(p.nom)}" target="_blank" rel="noopener">Citymapper</a>
         ${p.fiche ? `<a href="${esc(p.fiche)}" target="_blank" rel="noopener">Fiche paris.fr</a>` : ""}
+        ${dansListe ? `<button type="button" data-carte="${esc(p.id)}">Voir sur la carte</button>` : ""}
       </div>
-      ${signaler ? `<a class="signaler" href="${esc(signaler)}" target="_blank" rel="noopener noreferrer" aria-label="Signaler une erreur : ${esc(p.nom)}">Signaler une erreur</a>` : ""}`;
+      ${signaler ? `<a class="signaler" href="${esc(signaler)}" target="_blank" rel="noopener noreferrer" aria-label="Signaler une erreur : ${esc(p.nom)}">Signaler une erreur</a>` : ""}`}`;
 }
 
 // Piscine sélectionnée : point plus gros, cerclé de noir (de blanc en mode sombre), avec son nom affiché en permanence.
@@ -133,8 +153,9 @@ function afficher() {
   const longueur = Number($("longueur").value), decouvert = $("decouvert").value === "oui";
   const retenues = donnees.piscines.filter((p) => correspond(p, longueur, decouvert) && (!favorisSeuls || favoris.has(p.id)));
   const nbFavoris = donnees.piscines.filter((p) => favoris.has(p.id)).length;
-  $("nb-favoris").textContent = nbFavoris ? `Mes favoris (${nbFavoris})` : "Mes favoris";
-  $("vue-toutes").setAttribute("aria-pressed", String(!favorisSeuls));
+  $("nb-favoris").textContent = nbFavoris ? `Favoris (${nbFavoris})` : "Favoris";
+  const nbFiltres = Boolean(longueur) + decouvert;
+  $("nb-filtres").textContent = nbFiltres ? `Filtres (${nbFiltres})` : "Filtres"; // panneau fermé, un filtre actif reste visible
   $("vue-favoris").setAttribute("aria-pressed", String(favorisSeuls));
   // Les piscines écartées par les filtres quittent aussi la carte.
   for (const p of donnees.piscines) {
@@ -147,25 +168,29 @@ function afficher() {
   lignes.forEach(dessinerMarqueur);
 
   const nb = (codes) => lignes.filter((l) => codes.includes(l.statut.code)).length;
-  const quand = enDirect ? "maintenant" : `${$("jour").selectedOptions[0]?.text.toLowerCase()} à ${$("heure").value.replace(":", " h ")}`;
+  const quand = enDirect ? "maintenant" : `${$("jour").selectedOptions[0]?.text.toLowerCase()} à ${affHeure(min).replaceAll(" ", "\u00a0")}`;
+  $("quand").textContent = quand[0].toUpperCase() + quand.slice(1);
+  $("maintenant").hidden = enDirect;
   const accord = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
-  const filtre = Boolean(longueur || decouvert);
   $("resume").innerHTML =
-    `<b>${accord(nb(["ouverte", "bientot"]), "ouverte")} ${esc(quand)}</b> sur ${favorisSeuls ? accord(lignes.length, "favori") : lignes.length}${filtre ? " correspondant aux filtres" : ""} · ${accord(nb(["incertain"]), "incertaine")}<br>` +
+    `<b>${accord(nb(["ouverte", "bientot"]), "ouverte")} ${esc(quand)}</b><br>sur ${favorisSeuls ? accord(lignes.length, "favori") : lignes.length}${nbFiltres ? " avec ces filtres" : ""} · ${accord(nb(["incertain"]), "incertaine")}<br>` +
     (favorisNonGardes ? "<b>Votre navigateur refuse d'enregistrer les favoris :</b> ils seront perdus à la fermeture.<br>" : "") +
-    `Distances depuis ${depart ? esc(depart.libelle) : "l'Hôtel de Ville : localisez-vous ou cherchez une adresse"}`;
+    `Distances depuis ${depart ? esc(depart.libelle) : "l'Hôtel de Ville"}`;
 
-  const choisie = lignes.find((l) => l.p.id === selection); // absente si un filtre ou l'onglet favoris l'écarte
+  const choisie = carteVisible && lignes.find((l) => l.p.id === selection); // absente si un filtre ou les favoris l'écartent
   $("fiche").hidden = !choisie;
-  $("fiche").className = choisie?.statut.code || "";
+  $("fiche").className = choisie ? choisie.statut.code : "";
   $("fiche").innerHTML = choisie
-    ? `<div class="titre-fiche"><span>Piscine sélectionnée</span><button type="button" data-fermer>Fermer</button></div>${contenu(choisie, date, min)}`
+    ? `<div class="titre-fiche"><span>Piscine sélectionnée</span><button type="button" data-fermer>Fermer</button></div>${contenu(choisie, date, min, true, false)}`
     : "";
 
-  $("liste").innerHTML = lignes.map((l) =>
-    `<li id="p-${esc(l.p.id)}" class="${l.statut.code}${selection === l.p.id ? " choisie" : ""}">${contenu(l, date, min)}</li>`
+  // Carte affichée, les liens sont dans la fiche. Sinon, la ligne touchée se déplie sur place.
+  $("liste").innerHTML = lignes.map((l) => {
+    const elue = selection === l.p.id, depliee = elue && !carteVisible;
+    return `<li id="p-${esc(l.p.id)}" data-ligne="${esc(l.p.id)}" class="${l.statut.code}${elue ? " choisie" : ""}${depliee ? " depliee" : ""}">${contenu(l, date, min, depliee, true)}</li>`;
+  }
   ).join("") || `<li class="vide">${favorisSeuls && !nbFavoris
-    ? "Aucun favori pour l'instant. Dans « Toutes », touchez l'étoile d'une piscine pour l'ajouter."
+    ? "Aucun favori pour l'instant. Touchez « Favoris » pour revenir à la liste, puis l'étoile d'une piscine pour l'ajouter."
     : `Aucun${favorisSeuls ? " de vos favoris" : "e piscine"} ne correspond aux filtres.`}</li>`;
 
   const g = new Date(donnees.genere_le);
@@ -192,36 +217,51 @@ const defilement = () => (mouvementReduit() ? "auto" : "smooth");
 // Leaflet traite une durée de 0 comme « durée par défaut » : sans animation, il faut setView.
 const centrer = (pos) => (mouvementReduit() ? carte.setView(pos, 15, { animate: false }) : carte.flyTo(pos, 15, { duration: 0.6 }));
 
-// Carte, liste ou recherche : même résultat. La carte et la fiche de la piscine sont visibles ensemble.
-let depuisListe = false; // vrai si on est parti d'une ligne de la liste : « Fermer » y ramène
+// Vue liste : la piscine se déplie sur place. Vue carte : la carte et la fiche de la piscine sont visibles ensemble.
+let retourListe = null; // d'où vient la sélection : "liste" (vue liste) ou "ligne" (liste sous la carte) ; « Fermer » y ramène
 function choisir(id, origine) {
+  if (origine === "liste" && !carteVisible) {
+    selection = selection === id ? null : id; // toucher à nouveau replie
+    afficher();
+    return $("p-" + id).querySelector(".nom").focus({ preventScroll: true });
+  }
   const p = donnees.piscines.find((x) => x.id === id);
   selection = id;
-  depuisListe = origine === "liste";
-  afficher();
+  if (origine === "recherche" && !carteVisible) {
+    afficher();
+    return montrerLigne(id);
+  }
+  retourListe = origine === "voir" ? "liste" : origine === "liste" ? "ligne" : null;
+  if (carteVisible) afficher();
+  else montrerCarte(true);
   if (origine === "carte") carte.panInside([p.lat, p.lon], { padding: [90, 60], animate: !mouvementReduit() });
   else centrer([p.lat, p.lon]);
   $("fiche").focus({ preventScroll: true }); // ferme aussi le clavier du téléphone
   $("carte-boite").scrollIntoView({ block: "start", behavior: defilement() });
 }
 
+function montrerLigne(id) {
+  const ligne = $("p-" + id);
+  ligne.querySelector(".nom").focus({ preventScroll: true }); // ferme aussi le clavier du téléphone
+  ligne.scrollIntoView({ block: "center", behavior: defilement() });
+}
+
 function fermerFiche() {
   const id = selection;
   selection = null;
-  afficher();
-  if (!depuisListe) return $("vue-toutes").focus({ preventScroll: true });
-  const ligne = $("p-" + id);
-  ligne.querySelector(".nom").focus({ preventScroll: true });
-  ligne.scrollIntoView({ block: "center", behavior: defilement() });
+  if (retourListe === "liste") montrerCarte(false);
+  else afficher();
+  if (retourListe) montrerLigne(id);
+  else $("vue-carte").focus({ preventScroll: true });
 }
 
 // ---------- Commandes ----------
 $("localiser").addEventListener("click", () => {
-  if (!navigator.geolocation) { $("resume").textContent = "Géolocalisation indisponible : cherchez une adresse ou touchez la carte."; return; }
-  $("localiser").textContent = "Localisation…";
+  if (!navigator.geolocation) { $("resume").textContent = "Géolocalisation indisponible : cherchez une adresse, ou touchez votre quartier sur la carte."; return; }
+  $("localiser").lastElementChild.textContent = "Localisation…";
   navigator.geolocation.getCurrentPosition(
-    (g) => { $("localiser").textContent = "Me localiser"; placerDepart([g.coords.latitude, g.coords.longitude], "votre position", true); },
-    () => { $("localiser").textContent = "Me localiser"; $("resume").textContent = "Position refusée ou indisponible : cherchez une adresse ou touchez la carte."; },
+    (g) => { $("localiser").lastElementChild.textContent = "Autour de moi"; placerDepart([g.coords.latitude, g.coords.longitude], "votre position", true); },
+    () => { $("localiser").lastElementChild.textContent = "Autour de moi"; $("resume").textContent = "Position refusée ou indisponible : cherchez une adresse, ou touchez votre quartier sur la carte."; },
     { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
   );
 });
@@ -238,7 +278,7 @@ const parDistance = (piscines) => {
 };
 
 // À chaque lettre : les piscines sont cherchées sur le téléphone, rien n'est envoyé.
-// La recherche porte sur les 41 piscines, même si un filtre ou l'onglet favoris en cache une partie.
+// La recherche porte sur les 41 piscines, même si un filtre ou les favoris en cachent une partie.
 function proposerPiscines() {
   const q = $("adresse").value.trim();
   const trouvees = donnees ? chercherPiscines(donnees.piscines, q) : [];
@@ -256,7 +296,7 @@ function fermerRecherche() {
   $("resultats").innerHTML = "";
 }
 
-// Piscine choisie : on lève ce qui la cacherait (filtres, onglet favoris), puis on montre sa fiche et on centre la carte.
+// Piscine choisie : on lève ce qui la cacherait (filtres, favoris), puis on la montre.
 function allerALaPiscine(id) {
   const p = donnees.piscines.find((x) => x.id === id);
   if (!correspond(p, Number($("longueur").value), $("decouvert").value === "oui")) {
@@ -317,12 +357,29 @@ $("heure").addEventListener("input", () => { enDirect = false; afficher(); });
 $("longueur").addEventListener("change", afficher);
 $("decouvert").addEventListener("change", afficher);
 $("maintenant").addEventListener("click", passerEnDirect);
-$("vue-toutes").addEventListener("click", () => choisirVue(false));
-$("vue-favoris").addEventListener("click", () => choisirVue(true));
+$("vue-favoris").addEventListener("click", () => choisirVue(!favorisSeuls));
+$("vue-liste").addEventListener("click", () => montrerCarte(false));
+$("vue-carte").addEventListener("click", () => (selection && !carteVisible ? choisir(selection, "voir") : montrerCarte(true)));
+
+// Un seul panneau de réglages ouvert à la fois
+const PANNEAUX = { "ouvrir-moment": "moment", "ouvrir-filtres": "filtres" };
+for (const bouton of Object.keys(PANNEAUX)) {
+  $(bouton).addEventListener("click", () => {
+    const ouvrir = $(PANNEAUX[bouton]).hidden;
+    for (const [b, panneau] of Object.entries(PANNEAUX)) {
+      const ouvert = ouvrir && b === bouton;
+      $(panneau).hidden = !ouvert;
+      $(b).setAttribute("aria-expanded", String(ouvert));
+    }
+  });
+}
 $("liste").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-voir], [data-favori]");
-  if (b?.dataset.favori) basculerFavori(b.dataset.favori);
-  else if (b) choisir(b.dataset.voir, "liste");
+  if (e.target.closest("a")) return;
+  const b = e.target.closest("button");
+  if (b?.dataset.favori) return basculerFavori(b.dataset.favori);
+  if (b?.dataset.carte) return choisir(b.dataset.carte, "voir");
+  const ligne = e.target.closest("[data-ligne]"); // toute la ligne se touche, pas seulement le nom
+  if (ligne && (b || !ligne.classList.contains("depliee"))) choisir(ligne.dataset.ligne, "liste");
 });
 $("fiche").addEventListener("click", (e) => {
   const b = e.target.closest("[data-voir], [data-favori], [data-fermer]");
@@ -342,8 +399,8 @@ fetch("piscines.json", { cache: "no-cache" })
       marqueurs[p.id] = L.circleMarker([p.lat, p.lon], { radius: 8, color: "#fff", weight: 2, fillColor: COULEUR.incertain, fillOpacity: 1 })
         .addTo(carte).bindTooltip(p.nom).on("click", (ev) => { L.DomEvent.stop(ev); choisir(p.id, "carte"); });
     }
-    carte.fitBounds(L.latLngBounds(d.piscines.map((p) => [p.lat, p.lon])), { padding: [12, 12] });
-    $("filtres").hidden = !d.piscines.some((p) => p.longueur_bassin_m); // données d'avant l'ajout des bassins : pas de filtre
+    surCarte((animate) => carte.fitBounds(L.latLngBounds(d.piscines.map((p) => [p.lat, p.lon])), { padding: [12, 12], animate }));
+    $("ouvrir-filtres").hidden = !d.piscines.some((p) => p.longueur_bassin_m); // données d'avant l'ajout des bassins : pas de filtre
     remplirJours();
     passerEnDirect();
   })
