@@ -96,8 +96,8 @@ export function distanceKm([lat1, lon1], [lat2, lon2]) {
   return 2 * 6371 * Math.asin(Math.sqrt(h));
 }
 
-// Ordre d'affichage : ouvertes d'abord, puis incertaines, puis fermées ; par distance à l'intérieur.
-const RANG = { ouverte: 0, bientot: 0, incertain: 1, fermee: 2 };
+// Ordre d'affichage : ouvertes d'abord, puis fermées, puis incertaines (choix du 27/12) ; par distance à l'intérieur.
+const RANG = { ouverte: 0, bientot: 0, fermee: 1, incertain: 2 };
 export function trier(lignes) {
   return [...lignes].sort((a, b) => RANG[a.statut.code] - RANG[b.statut.code] || a.km - b.km);
 }
