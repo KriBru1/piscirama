@@ -5,6 +5,7 @@ import { statut, distanceKm, trier } from "./statut.js?v=13";
 import { texteLongueurs, correspond } from "./bassins.js?v=13";
 import { lireFavoris, ecrireFavoris } from "./favoris.js?v=13";
 import { chercherPiscines } from "./recherche.js?v=13";
+import { FORMULAIRE, lienSignalement } from "./signalement.js?v=13";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -95,7 +96,7 @@ const fmtKm = (k) => (k < 1 ? `${Math.round((k * 1000) / 50) * 50} m` : `${k.toF
 
 function afficher() {
   if (!donnees) return;
-  const { date } = instantEtudie();
+  const { date, min } = instantEtudie();
   const longueur = Number($("longueur").value), decouvert = $("decouvert").value === "oui";
   const retenues = donnees.piscines.filter((p) => correspond(p, longueur, decouvert) && (!favorisSeuls || favoris.has(p.id)));
   const nbFavoris = donnees.piscines.filter((p) => favoris.has(p.id)).length;
@@ -125,6 +126,7 @@ function afficher() {
 
   $("liste").innerHTML = lignes.map(({ p, km, statut: s }) => {
     const dest = `${p.lat},${p.lon}`;
+    const signaler = lienSignalement(FORMULAIRE, { piscine: p, statut: s, date, min, genereLe: donnees.genere_le });
     return `<li id="p-${esc(p.id)}" class="${s.code}${selection === p.id ? " choisie" : ""}">
       <button type="button" class="nom" data-voir="${esc(p.id)}">${esc(nomCourt(p))}</button><div class="km">${fmtKm(km)}</div>
       <button type="button" class="etoile" data-favori="${esc(p.id)}" aria-pressed="${favoris.has(p.id)}" aria-label="Favori : ${esc(p.nom)}">${ETOILE}</button>
@@ -136,7 +138,8 @@ function afficher() {
         <a href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit" target="_blank" rel="noopener">Google Maps</a>
         <a href="https://citymapper.com/directions?endcoord=${dest}&endname=${encodeURIComponent(p.nom)}" target="_blank" rel="noopener">Citymapper</a>
         ${p.fiche ? `<a href="${esc(p.fiche)}" target="_blank" rel="noopener">Fiche paris.fr</a>` : ""}
-      </div></li>`;
+      </div>
+      ${signaler ? `<a class="signaler" href="${esc(signaler)}" target="_blank" rel="noopener noreferrer" aria-label="Signaler une erreur : ${esc(p.nom)}">Signaler une erreur</a>` : ""}</li>`;
   }).join("") || `<li class="vide">${favorisSeuls && !nbFavoris
     ? "Aucun favori pour l'instant. Dans « Toutes », touchez l'étoile d'une piscine pour l'ajouter."
     : `Aucun${favorisSeuls ? " de vos favoris" : "e piscine"} ne correspond aux filtres.`}</li>`;
