@@ -4,7 +4,11 @@
 
 // adresse : celle du formulaire. Vide : le lien n'apparaît nulle part dans l'app.
 // piscine, affichage : numéros des deux questions préremplies (« entry.123 »), lus dans un « lien prérempli » Google.
-export const FORMULAIRE = { adresse: "", piscine: "", affichage: "" };
+export const FORMULAIRE = {
+  adresse: "https://docs.google.com/forms/d/e/1FAIpQLSc5Wk4GELrBjQgb0WWeF7ADMQ3qsfVu4u5Qrnlwrmr3qySIzg/viewform",
+  piscine: "entry.46772263",
+  affichage: "entry.1827686061",
+};
 
 // Seules ces informations partent avec le lien. Ni la position, ni l'adresse cherchée, ni la distance :
 // la distance à une piscine suffirait à situer la personne.
