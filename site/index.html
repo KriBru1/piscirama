@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
-<script src="theme.js?v=15"></script>
+<script src="theme.js?v=16"></script>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#081619);--ink:light-dark(#0b1a33,#e8f3f5);--mute:light-dark(#53627c,#a3bcc2);--line:light-dark(#dfe6f2,#24424a);--card:light-dark(#eff8f9,#10282e);--entete:light-dark(#d8eff2,#0d2227);--accent:light-dark(#0a6f80,#7fd3de);--champ:light-dark(#fff,#132d33);--bord:light-dark(#9cc6cc,#24424a);
@@ -53,7 +53,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .titre-fiche button{all:unset;cursor:pointer;min-height:44px;padding:0 8px;display:flex;align-items:center;color:var(--ink);text-decoration:underline}
 .titre-fiche button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .leaflet-tooltip.nom-choisi{font-weight:700;font-size:14px;color:#0b1a33;border:2px solid #0b1a33;border-radius:8px;padding:3px 8px}
-.depart{fill:#0a6f80}
+.depart{fill:var(--accent)}
+.point-choisi{stroke:var(--ink)}
+/* Mode sombre : le plan IGN est une image claire. On l'inverse, puis on ramène les teintes (eau bleue, parcs verts).
+   Seul le fond est filtré : les points gardent leur couleur de statut. */
+[data-theme=sombre] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(1.05) contrast(.85) saturate(.6)}
+[data-theme=sombre] .leaflet-control-attribution{background:rgba(13,34,39,.85);color:var(--ink)}
+[data-theme=sombre] .leaflet-control-attribution a{color:var(--accent)}
+[data-theme=sombre] .leaflet-bar a{background:var(--champ);color:var(--ink);border-color:var(--line)}
+[data-theme=sombre] .leaflet-bar a.leaflet-disabled{color:var(--mute)}
 .nom{all:unset;cursor:pointer;font-weight:700;font-size:17px;line-height:1.25}
 .km{font-weight:700;font-size:17px;line-height:1.25;white-space:nowrap}
 .etoile{all:unset;cursor:pointer;width:44px;height:44px;margin:-10px -10px -10px -8px;display:grid;place-items:center}
@@ -130,6 +138,6 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
   <p>« 25 ou 50 m » : bassin de 50 m qu'un mur amovible peut couper en deux ; la configuration change selon l'heure. Bassins : relevés sur les fiches paris.fr, à titre indicatif. « Découvrable en été » : le toit reste fermé le reste de l'année.</p>
 </footer>
 <script src="vendor/leaflet.js"></script>
-<script type="module" src="app.js?v=15"></script>
+<script type="module" src="app.js?v=16"></script>
 </body>
 </html>
