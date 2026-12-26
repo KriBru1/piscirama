@@ -1,11 +1,11 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Un nom de piscine est cherché sur le téléphone. Seule une adresse (texte validé qui n'est pas une piscine) est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier, affHeure } from "./statut.js?v=17";
-import { texteLongueurs, correspond } from "./bassins.js?v=17";
-import { lireFavoris, ecrireFavoris } from "./favoris.js?v=17";
-import { chercherPiscines } from "./recherche.js?v=17";
-import { FORMULAIRE, lienSignalement } from "./signalement.js?v=17";
+import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=18";
+import { texteLongueurs, correspond } from "./bassins.js?v=18";
+import { lireFavoris, ecrireFavoris } from "./favoris.js?v=18";
+import { chercherPiscines } from "./recherche.js?v=18";
+import { FORMULAIRE, lienSignalement } from "./signalement.js?v=18";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -177,6 +177,8 @@ function afficher() {
     (favorisNonGardes ? "<b>Votre navigateur refuse d'enregistrer les favoris :</b> ils seront perdus à la fermeture.<br>" : "") +
     `Distances depuis ${depart ? esc(depart.libelle) : "l'Hôtel de Ville"}`;
 
+  proposerLaSuite(retenues, date, min);
+
   const choisie = carteVisible && lignes.find((l) => l.p.id === selection); // absente si un filtre ou les favoris l'écartent
   $("fiche").hidden = !choisie;
   $("fiche").className = choisie ? choisie.statut.code : "";
@@ -195,6 +197,28 @@ function afficher() {
 
   const g = new Date(donnees.genere_le);
   $("maj").textContent = `Horaires paris.fr collectés le ${g.toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" })} à ${g.toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" })}.`;
+}
+
+// Le soir ou tôt le matin, aucune des 41 piscines n'est ouverte : on propose le prochain moment utile.
+// Le nombre annoncé tient compte des filtres et des favoris, comme la liste.
+function proposerLaSuite(retenues, date, min) {
+  const rienOuvert = enDirect && !donnees.piscines.some((p) => estOuverte(statut(p, donnees.genere_le, date, min)));
+  const suite = rienOuvert ? prochaineOuverture(retenues, donnees.genere_le, donnees.jours, date, min) : null;
+  $("suite").hidden = !suite;
+  if (!suite) return;
+  const options = [...$("jour").options];
+  const rang = options.findIndex((o) => o.value === suite.date);
+  const jour = options[rang].text.toLowerCase();
+  $("texte-suite").textContent = rang > 1 ? `Aucune ouverture confirmée avant ${jour}.` : "Aucune ouverture confirmée à cette heure-ci."; // ex. le 31/12 au soir
+  const heure = affHeure(suite.min).replaceAll(" ", "\u00a0");
+  $("voir-suite").textContent = `Voir ${jour} à ${heure} : ${suite.nb} ouverte${suite.nb > 1 ? "s" : ""}`;
+  $("voir-suite").onclick = () => {
+    enDirect = false;
+    $("jour").value = suite.date;
+    $("heure").value = versHHMM(suite.min);
+    afficher();
+    $("ouvrir-moment").focus({ preventScroll: true }); // le bouton touché vient de disparaître
+  };
 }
 
 function basculerFavori(id, dansFiche) {

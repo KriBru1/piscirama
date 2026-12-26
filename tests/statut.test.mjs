@@ -1,7 +1,7 @@
 // Tests du calcul de statut. Lancer avec : node --test tests/
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { statut, distanceKm, trier } from "../site/statut.js";
+import { statut, distanceKm, trier, prochaineOuverture } from "../site/statut.js";
 
 const GENERE = "2026-12-21T04:00:00Z";
 const MAINTENANT = new Date("2026-12-21T10:00:00Z");
@@ -80,3 +80,19 @@ test("vraies données : jamais « ouverte » si la case n'est pas un créneau co
     }
   }
 });
+
+// ---------- Prochain moment utile, quand rien n'est ouvert ----------
+const suite = (piscines, date, h, jours = Object.keys(piscine.jours)) => prochaineOuverture(piscines, GENERE, jours, date, h * 60, MAINTENANT);
+
+test("le soir : première ouverture du lendemain", () =>
+  assert.deepEqual(suite([piscine], "2026-12-21", 21), { date: "2026-12-22", min: 480, nb: 1 }));
+test("tôt le matin : le jour même", () =>
+  assert.deepEqual(suite([piscine], "2026-12-21", 5), { date: "2026-12-21", min: 420, nb: 1 }));
+test("l'heure où le plus de piscines sont ouvertes, dans les 4 h", () => {
+  const tardive = { jours: { "2026-12-22": { etat: "horaires", creneaux: [["10:00", "18:00"]] } } };
+  assert.deepEqual(suite([piscine, tardive], "2026-12-21", 21), { date: "2026-12-22", min: 600, nb: 2 });
+});
+test("jours fermés, incertains ou fériés : jamais proposés", () =>
+  assert.equal(suite([piscine], "2026-12-22", 21), null));
+test("données périmées : rien à proposer", () =>
+  assert.equal(prochaineOuverture([piscine], "2026-12-18T04:00:00Z", Object.keys(piscine.jours), "2026-12-21", 1260, MAINTENANT), null));
