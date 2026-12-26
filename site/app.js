@@ -215,7 +215,8 @@ const mouvementReduit = () => matchMedia("(prefers-reduced-motion: reduce)").mat
 const defilement = () => (mouvementReduit() ? "auto" : "smooth");
 
 // Leaflet traite une durée de 0 comme « durée par défaut » : sans animation, il faut setView.
-const centrer = (pos) => (mouvementReduit() ? carte.setView(pos, 15, { animate: false }) : carte.flyTo(pos, 15, { duration: 0.6 }));
+const ZOOM_PISCINE = 13; // environ 5 km de large sur un téléphone : la piscine, ses voisines et souvent le point de départ
+const centrer = (pos) => (mouvementReduit() ? carte.setView(pos, ZOOM_PISCINE, { animate: false }) : carte.flyTo(pos, ZOOM_PISCINE, { duration: 0.6 }));
 
 // Vue liste : la piscine se déplie sur place. Vue carte : la carte et la fiche de la piscine sont visibles ensemble.
 let retourListe = null; // d'où vient la sélection : "liste" (vue liste) ou "ligne" (liste sous la carte) ; « Fermer » y ramène
