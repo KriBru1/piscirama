@@ -18,7 +18,10 @@
     document.documentElement.dataset.theme = sombre() ? "sombre" : "clair"; // pour la carte, dont le fond est une image
     document.querySelector('meta[name="theme-color"]').content = sombre() ? "#0d2227" : "#d8eff2"; // barre du téléphone
     const bouton = document.getElementById("theme");
-    if (bouton) bouton.textContent = sombre() ? "☀\uFE0E Mode clair" : "☾\uFE0E Mode sombre";
+    if (bouton) {
+      bouton.textContent = sombre() ? "☀\uFE0E" : "☾\uFE0E"; // l'icône montre le mode que l'on obtiendra
+      bouton.ariaLabel = bouton.title = sombre() ? "Passer en mode clair" : "Passer en mode sombre";
+    }
   }
 
   lire();
