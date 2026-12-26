@@ -8,7 +8,7 @@
 const CACHE = "piscirama-v15";
 const CACHE_TUILES = "piscirama-tuiles-1"; // séparé : on ne le vide pas à chaque version de l'app
 const MAX_TUILES = 400; // environ 10 à 15 Mo
-const APP = ["./", "index.html", "apropos.html", "app.js?v=15", "statut.js?v=15", "bassins.js?v=15", "favoris.js?v=15", "recherche.js?v=15", "signalement.js?v=15", "piscines.json", "manifest.webmanifest", "icon.svg", "paris.json", "vendor/leaflet.js", "vendor/leaflet.css"];
+const APP = ["./", "index.html", "apropos.html", "app.js?v=15", "theme.js?v=15", "statut.js?v=15", "bassins.js?v=15", "favoris.js?v=15", "recherche.js?v=15", "signalement.js?v=15", "piscines.json", "manifest.webmanifest", "icon.svg", "paris.json", "vendor/leaflet.js", "vendor/leaflet.css"];
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(APP)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) =>
