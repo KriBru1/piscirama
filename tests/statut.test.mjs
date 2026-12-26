@@ -56,14 +56,14 @@ test("distance Hôtel de Ville → Les Halles ≈ 0,6 km", () => {
   assert.ok(km > 0.5 && km < 0.8, `obtenu ${km}`);
 });
 
-test("tri : ouvertes d'abord, puis incertaines, puis fermées", () => {
+test("tri : ouvertes d'abord, puis fermées, puis incertaines", () => {
   const l = trier([
-    { nom: "F", km: 0.1, statut: { code: "fermee" } },
-    { nom: "I", km: 0.2, statut: { code: "incertain" } },
+    { nom: "F", km: 0.2, statut: { code: "fermee" } },
+    { nom: "I", km: 0.1, statut: { code: "incertain" } },
     { nom: "O2", km: 3, statut: { code: "ouverte" } },
     { nom: "O1", km: 1, statut: { code: "bientot" } },
   ]);
-  assert.deepEqual(l.map((x) => x.nom), ["O1", "O2", "I", "F"]);
+  assert.deepEqual(l.map((x) => x.nom), ["O1", "O2", "F", "I"]);
 });
 
 // Règle d'or vérifiée sur les vraies données : aucune piscine « ouverte » un jour où la source dit autre chose.
