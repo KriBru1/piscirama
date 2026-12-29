@@ -1,11 +1,11 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Un nom de piscine est cherché sur le téléphone. Seule une adresse (texte validé qui n'est pas une piscine) est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=21";
-import { texteLongueurs, correspond } from "./bassins.js?v=21";
-import { lireFavoris, ecrireFavoris } from "./favoris.js?v=21";
-import { chercherPiscines } from "./recherche.js?v=21";
-import { FORMULAIRE, lienSignalement } from "./signalement.js?v=21";
+import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=22";
+import { texteLongueurs, correspond } from "./bassins.js?v=22";
+import { lireFavoris, ecrireFavoris } from "./favoris.js?v=22";
+import { chercherPiscines } from "./recherche.js?v=22";
+import { FORMULAIRE, lienSignalement } from "./signalement.js?v=22";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -91,9 +91,9 @@ function placerDepart(pos, libelle, zoom = false) {
   afficher();
 }
 
-// La carte est masquée à l'ouverture : Leaflet ne sait pas cadrer une carte invisible (taille nulle).
-// Un cadrage demandé pendant ce temps est gardé, puis appliqué quand elle s'affiche.
-let carteVisible = false;
+// L'app s'ouvre sur la carte. Quand la liste la masque, Leaflet ne sait pas la cadrer (taille nulle) :
+// un cadrage demandé pendant ce temps est gardé, puis appliqué quand elle s'affiche.
+let carteVisible = true;
 let cadrage = null;
 const surCarte = (f) => { if (carteVisible) f(!mouvementReduit()); else cadrage = f; };
 
