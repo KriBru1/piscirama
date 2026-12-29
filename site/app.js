@@ -1,11 +1,11 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Un nom de piscine est cherché sur le téléphone. Seule une adresse (texte validé qui n'est pas une piscine) est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=22";
-import { texteLongueurs, correspond } from "./bassins.js?v=22";
-import { lireFavoris, ecrireFavoris } from "./favoris.js?v=22";
-import { chercherPiscines } from "./recherche.js?v=22";
-import { FORMULAIRE, lienSignalement } from "./signalement.js?v=22";
+import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=23";
+import { texteLongueurs, correspond } from "./bassins.js?v=23";
+import { lireFavoris, ecrireFavoris } from "./favoris.js?v=23";
+import { chercherPiscines } from "./recherche.js?v=23";
+import { FORMULAIRE, lienSignalement } from "./signalement.js?v=23";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -80,16 +80,42 @@ fond.on("tileerror", () => { tuilesEnErreur++; });
 fond.on("load", () => { $("carte-info").hidden = tuilesEnErreur === 0; });
 window.addEventListener("online", () => fond.redraw());
 const marqueurs = {};
-let marqueurDepart = null;
-carte.on("click", (e) => placerDepart([e.latlng.lat, e.latlng.lng], "le point choisi sur la carte"));
+
+// Départ : une épingle nommée, présente dès l'ouverture (Hôtel de Ville) pour montrer d'où partent les distances.
+// Elle ne se touche pas, pour ne pas masquer une piscine placée dessous.
+const marqueurDepart = L.marker(HOTEL_DE_VILLE, {
+  icon: L.divIcon({ className: "epingle", iconSize: [33, 44], iconAnchor: [16.5, 42], html: document.querySelector("#depart .epingle").innerHTML }),
+  interactive: false, keyboard: false, zIndexOffset: 1000,
+}).addTo(carte).bindTooltip("Départ", { permanent: true, direction: "bottom", offset: [0, 2], className: "nom-depart" });
+// Trait entre le départ et la piscine sélectionnée : c'est la distance affichée (à vol d'oiseau).
+const trait = L.polyline([], { weight: 3, dashArray: "2 7", className: "trait-depart", interactive: false });
 
 function placerDepart(pos, libelle, zoom = false) {
+  choisirDepart(false);
   depart = { pos, libelle };
-  if (marqueurDepart) marqueurDepart.setLatLng(pos);
-  else marqueurDepart = L.circleMarker(pos, { radius: 9, color: "#fff", weight: 3, className: "depart", fillOpacity: 1 }).addTo(carte).bindTooltip("Départ");
+  marqueurDepart.setLatLng(pos);
   if (zoom) surCarte((animate) => carte.setView(pos, 14, { animate }));
   afficher();
 }
+
+// Toucher le fond de carte pose le départ. Le bouton « Choisir sur la carte » l'explique,
+// et permet aussi de partir d'une piscine : le toucher suivant pose l'épingle, même sur un point.
+let choixDepart = false;
+function choisirDepart(actif) {
+  choixDepart = actif;
+  $("carte-boite").classList.toggle("choix-depart", actif);
+  $("consigne").textContent = actif ? "Touchez la carte à l'endroit d'où vous partez" : "";
+  $("choisir-depart").textContent = actif ? "Annuler" : "Choisir sur la carte";
+}
+const poserDepart = (latlng) => placerDepart([latlng.lat, latlng.lng], "le point choisi sur la carte");
+carte.on("click", (e) => poserDepart(e.latlng));
+$("choisir-depart").addEventListener("click", () => {
+  if (choixDepart) return choisirDepart(false);
+  if (!carteVisible) montrerCarte(true);
+  choisirDepart(true);
+  $("depart").scrollIntoView({ block: "start", behavior: defilement() });
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") choisirDepart(false); });
 
 // L'app s'ouvre sur la carte. Quand la liste la masque, Leaflet ne sait pas la cadrer (taille nulle) :
 // un cadrage demandé pendant ce temps est gardé, puis appliqué quand elle s'affiche.
@@ -99,6 +125,7 @@ const surCarte = (f) => { if (carteVisible) f(!mouvementReduit()); else cadrage 
 
 function montrerCarte(visible) {
   carteVisible = visible;
+  if (!visible) choisirDepart(false);
   $("carte-boite").hidden = !visible;
   $("vue-liste").setAttribute("aria-pressed", String(!visible));
   $("vue-carte").setAttribute("aria-pressed", String(visible));
@@ -133,18 +160,20 @@ function contenu({ p, km, statut: s }, date, min, depliee, dansListe) {
       ${signaler ? `<a class="signaler" href="${esc(signaler)}" target="_blank" rel="noopener noreferrer" aria-label="Signaler une erreur : ${esc(p.nom)}">Signaler une erreur</a>` : ""}`}`;
 }
 
-// Piscine sélectionnée : point plus gros, cerclé de noir (de blanc en mode sombre), avec son nom affiché en permanence.
+// Piscine sélectionnée : point plus gros, cerclé de noir (de blanc en mode sombre), avec son nom et sa distance affichés en permanence.
 // La couleur du point reste celle du statut.
-function dessinerMarqueur({ p, statut: s }) {
+function dessinerMarqueur({ p, km, statut: s }) {
   const m = marqueurs[p.id], choisie = p.id === selection;
   if (Boolean(m.getTooltip()?.options.permanent) !== choisie) {
     m.unbindTooltip().bindTooltip(p.nom, choisie ? { permanent: true, direction: "top", offset: [0, -14], className: "nom-choisi" } : {});
   }
   m.setRadius(choisie ? 14 : 8);
   m.setStyle({ fillColor: COULEUR[s.code], weight: choisie ? 4 : 2 });
-  m.setTooltipContent(esc(choisie ? nomCourt(p) : `${p.nom} · ${s.texte}`));
+  m.setTooltipContent(esc(choisie ? `${nomCourt(p)} · ${fmtKm(km)}` : `${p.nom} · ${s.texte}`));
   m.getElement()?.classList.toggle("point-choisi", choisie); // la couleur du cercle, en CSS, suit le mode clair ou sombre
-  if (choisie) m.bringToFront();
+  if (!choisie) return;
+  m.bringToFront();
+  m.openTooltip(); // passer le point au premier plan lui retire le focus, et Leaflet ferme alors l'étiquette du nom
 }
 
 function afficher() {
@@ -166,6 +195,10 @@ function afficher() {
   if (suggestions) proposerPiscines(); // le statut affiché sous le champ suit le jour et l'heure
 
   lignes.forEach(dessinerMarqueur);
+  const elue = lignes.find((l) => l.p.id === selection); // absente si un filtre ou les favoris l'écartent
+  if (elue) trait.setLatLngs([marqueurDepart.getLatLng(), [elue.p.lat, elue.p.lon]]).addTo(carte).bringToBack();
+  else trait.remove();
+  $("nom-depart").textContent = depart ? depart.libelle : "l'Hôtel de Ville";
 
   const nb = (codes) => lignes.filter((l) => codes.includes(l.statut.code)).length;
   const quand = enDirect ? "maintenant" : `${$("jour").selectedOptions[0]?.text.toLowerCase()} à ${affHeure(min).replaceAll(" ", "\u00a0")}`;
@@ -173,13 +206,12 @@ function afficher() {
   $("maintenant").hidden = enDirect;
   const accord = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
   $("resume").innerHTML =
-    `<b>${accord(nb(["ouverte", "bientot"]), "ouverte")} ${esc(quand)}</b><br>sur ${favorisSeuls ? accord(lignes.length, "favori") : lignes.length}${nbFiltres ? " avec ces filtres" : ""} · ${accord(nb(["incertain"]), "incertaine")}<br>` +
-    (favorisNonGardes ? "<b>Votre navigateur refuse d'enregistrer les favoris :</b> ils seront perdus à la fermeture.<br>" : "") +
-    `Distances depuis ${depart ? esc(depart.libelle) : "l'Hôtel de Ville"}`;
+    `<b>${accord(nb(["ouverte", "bientot"]), "ouverte")} ${esc(quand)}</b><br>sur ${favorisSeuls ? accord(lignes.length, "favori") : lignes.length}${nbFiltres ? " avec ces filtres" : ""} · ${accord(nb(["incertain"]), "incertaine")}` +
+    (favorisNonGardes ? "<br><b>Votre navigateur refuse d'enregistrer les favoris :</b> ils seront perdus à la fermeture." : "");
 
   proposerLaSuite(retenues, date, min);
 
-  const choisie = carteVisible && lignes.find((l) => l.p.id === selection); // absente si un filtre ou les favoris l'écartent
+  const choisie = carteVisible && elue;
   $("fiche").hidden = !choisie;
   $("fiche").className = choisie ? choisie.statut.code : "";
   $("fiche").innerHTML = choisie
@@ -188,8 +220,8 @@ function afficher() {
 
   // Carte affichée, les liens sont dans la fiche. Sinon, la ligne touchée se déplie sur place.
   $("liste").innerHTML = lignes.map((l) => {
-    const elue = selection === l.p.id, depliee = elue && !carteVisible;
-    return `<li id="p-${esc(l.p.id)}" data-ligne="${esc(l.p.id)}" class="${l.statut.code}${elue ? " choisie" : ""}${depliee ? " depliee" : ""}">${contenu(l, date, min, depliee, true)}</li>`;
+    const estElue = selection === l.p.id, depliee = estElue && !carteVisible;
+    return `<li id="p-${esc(l.p.id)}" data-ligne="${esc(l.p.id)}" class="${l.statut.code}${estElue ? " choisie" : ""}${depliee ? " depliee" : ""}">${contenu(l, date, min, depliee, true)}</li>`;
   }
   ).join("") || `<li class="vide">${favorisSeuls && !nbFavoris
     ? "Aucun favori pour l'instant. Touchez « Favoris » pour revenir à la liste, puis l'étoile d'une piscine pour l'ajouter."
@@ -281,11 +313,11 @@ function fermerFiche() {
 
 // ---------- Commandes ----------
 $("localiser").addEventListener("click", () => {
-  if (!navigator.geolocation) { $("resume").textContent = "Géolocalisation indisponible : cherchez une adresse, ou touchez votre quartier sur la carte."; return; }
+  if (!navigator.geolocation) { $("resume").textContent = "Géolocalisation indisponible : cherchez une adresse, ou choisissez votre départ sur la carte."; return; }
   $("localiser").lastElementChild.textContent = "Localisation…";
   navigator.geolocation.getCurrentPosition(
     (g) => { $("localiser").lastElementChild.textContent = "Autour de moi"; placerDepart([g.coords.latitude, g.coords.longitude], "votre position", true); },
-    () => { $("localiser").lastElementChild.textContent = "Autour de moi"; $("resume").textContent = "Position refusée ou indisponible : cherchez une adresse, ou touchez votre quartier sur la carte."; },
+    () => { $("localiser").lastElementChild.textContent = "Autour de moi"; $("resume").textContent = "Position refusée ou indisponible : cherchez une adresse, ou choisissez votre départ sur la carte."; },
     { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
   );
 });
@@ -421,7 +453,7 @@ fetch("piscines.json", { cache: "no-cache" })
     donnees = d;
     for (const p of d.piscines) {
       marqueurs[p.id] = L.circleMarker([p.lat, p.lon], { radius: 8, color: "#fff", weight: 2, fillColor: COULEUR.incertain, fillOpacity: 1 })
-        .addTo(carte).bindTooltip(p.nom).on("click", (ev) => { L.DomEvent.stop(ev); choisir(p.id, "carte"); });
+        .addTo(carte).bindTooltip(p.nom).on("click", (ev) => { L.DomEvent.stop(ev); if (choixDepart) poserDepart(ev.latlng); else choisir(p.id, "carte"); });
     }
     surCarte((animate) => carte.fitBounds(L.latLngBounds(d.piscines.map((p) => [p.lat, p.lon])), { padding: [12, 12], animate }));
     $("ouvrir-filtres").hidden = !d.piscines.some((p) => p.longueur_bassin_m); // données d'avant l'ajout des bassins : pas de filtre
