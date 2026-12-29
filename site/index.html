@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Piscirama – piscines ouvertes à Paris</title>
 <meta name="theme-color" content="#d8eff2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
-<script src="theme.js?v=20"></script>
+<script src="theme.js?v=21"></script>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#081619);--ink:light-dark(#0b1a33,#e8f3f5);--mute:light-dark(#53627c,#a3bcc2);--line:light-dark(#dfe6f2,#24424a);--card:light-dark(#eff8f9,#10282e);--entete:light-dark(#d8eff2,#0d2227);--accent:light-dark(#0a6f80,#7fd3de);--champ:light-dark(#fff,#132d33);--bord:light-dark(#9cc6cc,#24424a);
@@ -16,6 +16,12 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:var(--entete);color:var(--ink);padding:12px 16px}
+/* La page s'étend sous les barres du téléphone (viewport-fit=cover) : la barre de gestes prend ainsi la couleur de l'app,
+   y compris quand le mode choisi avec ☾ diffère de celui du téléphone. Ces marges gardent textes et boutons hors des barres. */
+:root{--haut:env(safe-area-inset-top,0px);--bas:env(safe-area-max-inset-bottom,env(safe-area-inset-bottom,0px))}
+body{padding:0 env(safe-area-inset-right,0px) var(--bas) env(safe-area-inset-left,0px)}
+body::before{content:"";position:fixed;z-index:2000;top:0;left:0;right:0;height:var(--haut);background:var(--entete)}
+header{padding-top:calc(12px + var(--haut))}
 h1{font-size:24px;line-height:1.1;margin:0;font-weight:800}
 .tete{display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1 span{color:var(--accent)}
@@ -49,7 +55,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #suite[hidden]{display:none}
 #suite p{margin:0 0 8px;font-size:15px}
 #suite button{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--accent);color:light-dark(#fff,#081619);font:700 16px system-ui,sans-serif;cursor:pointer}
-#carte-boite{position:relative}
+#carte-boite{position:relative;scroll-margin-top:var(--haut)}
 #carte-info{position:absolute;z-index:1000;top:8px;left:8px;right:8px;margin:0;padding:6px 10px;border-radius:8px;background:rgba(11,26,51,.85);color:#fff;font-size:13px;text-align:center;pointer-events:none}
 #carte{height:42vh;min-height:220px;background:light-dark(#e6f3f5,#0c1d22)}
 #barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
@@ -168,6 +174,6 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
   <p>« 25 ou 50 m » : bassin de 50 m qu'un mur amovible peut couper en deux ; la configuration change selon l'heure. Bassins : relevés sur les fiches paris.fr, à titre indicatif. « Découvrable en été » : le toit reste fermé le reste de l'année.</p>
 </footer>
 <script src="vendor/leaflet.js"></script>
-<script type="module" src="app.js?v=20"></script>
+<script type="module" src="app.js?v=21"></script>
 </body>
 </html>
