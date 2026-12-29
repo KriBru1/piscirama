@@ -5,10 +5,10 @@
 //   Elle est prise dès l'installation, pour que la liste marche hors connexion même juste après une mise à jour.
 // - Les tuiles du Plan IGN déjà affichées sont gardées (au plus 400, les plus anciennes sont effacées),
 //   pour revoir hors connexion les quartiers déjà consultés. Aucune tuile n'est téléchargée à l'avance.
-const CACHE = "piscirama-v22";
+const CACHE = "piscirama-v23";
 const CACHE_TUILES = "piscirama-tuiles-1"; // séparé : on ne le vide pas à chaque version de l'app
 const MAX_TUILES = 400; // environ 10 à 15 Mo
-const APP = ["./", "index.html", "apropos.html", "app.js?v=22", "theme.js?v=22", "statut.js?v=22", "bassins.js?v=22", "favoris.js?v=22", "recherche.js?v=22", "signalement.js?v=22", "piscines.json", "manifest.webmanifest", "icon.svg", "paris.json", "vendor/leaflet.js", "vendor/leaflet.css"];
+const APP = ["./", "index.html", "apropos.html", "app.js?v=23", "theme.js?v=23", "statut.js?v=23", "bassins.js?v=23", "favoris.js?v=23", "recherche.js?v=23", "signalement.js?v=23", "piscines.json", "manifest.webmanifest", "icon.svg", "paris.json", "vendor/leaflet.js", "vendor/leaflet.css"];
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(APP)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) =>
