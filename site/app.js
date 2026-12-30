@@ -1,12 +1,12 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Un nom de piscine est cherché sur le téléphone. Seule une adresse (texte validé qui n'est pas une piscine) est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=25";
-import { texteLongueurs, correspond } from "./bassins.js?v=25";
-import { lireFavoris, ecrireFavoris } from "./favoris.js?v=25";
-import { lireNotes, modifierNote, ecrireNotes } from "./notes.js?v=25";
-import { chercherPiscines } from "./recherche.js?v=25";
-import { FORMULAIRE, lienSignalement } from "./signalement.js?v=25";
+import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=26";
+import { texteLongueurs, correspond } from "./bassins.js?v=26";
+import { lireFavoris, ecrireFavoris } from "./favoris.js?v=26";
+import { lireNotes, modifierNote, ecrireNotes } from "./notes.js?v=26";
+import { chercherPiscines } from "./recherche.js?v=26";
+import { FORMULAIRE, lienSignalement } from "./signalement.js?v=26";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -147,15 +147,15 @@ const fmtKm = (k) => (k < 1 ? `${Math.round((k * 1000) / 50) * 50} m` : `${k.toF
 function contenu({ p, km, statut: s }, date, min, depliee, dansListe) {
   const dest = `${p.lat},${p.lon}`;
   const bassins = [texteLongueurs(p) && `<b>${esc(texteLongueurs(p))}</b>`, p.type_bassin && esc(p.type_bassin[0].toUpperCase() + p.type_bassin.slice(1))].filter(Boolean).join(" · ");
-  const note = notes.get(p.id); // repliée : une seule ligne ; dépliée : le texte entier
+  const note = notes.get(p.id); // visible seulement sur la piscine touchée
   const signaler = lienSignalement(FORMULAIRE, { piscine: p, statut: s, date, min, genereLe: donnees.genere_le });
   return `
       <button type="button" class="nom" data-voir="${esc(p.id)}"${dansListe ? ` aria-expanded="${depliee}"` : ""}>${esc(nomCourt(p))}</button><div class="km">${fmtKm(km)}</div>
       <button type="button" class="etoile" data-favori="${esc(p.id)}" aria-pressed="${favoris.has(p.id)}" aria-label="Favori : ${esc(p.nom)}">${ETOILE}</button>
       <div class="statut"><span class="pastille" aria-hidden="true"></span>${esc(s.texte)} <i>${esc(s.detail)}</i></div>
       ${p.jours[date]?.source ? `<div class="source">Horaires : ${esc(p.jours[date].source)}</div>` : ""}
-      ${bassins ? `<div class="infos">${bassins}</div>` : ""}
-      ${note ? `<div class="note"><b>Ma note :</b> ${esc(note)}</div>` : ""}${!depliee ? "" : `
+      ${bassins ? `<div class="infos">${bassins}</div>` : ""}${!depliee ? "" : `
+      ${note ? `<div class="note"><b>Ma note :</b> ${esc(note)}</div>` : ""}
       <div class="actions">
         <a href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit" target="_blank" rel="noopener">Google Maps</a>
         <a href="https://citymapper.com/directions?endcoord=${dest}&endname=${encodeURIComponent(p.nom)}" target="_blank" rel="noopener">Citymapper</a>
