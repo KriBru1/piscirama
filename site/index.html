@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
-<script src="theme.js?v=24"></script>
+<script src="theme.js?v=25"></script>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#081619);--ink:light-dark(#0b1a33,#e8f3f5);--mute:light-dark(#53627c,#a3bcc2);--line:light-dark(#dfe6f2,#24424a);--card:light-dark(#eff8f9,#10282e);--entete:light-dark(#d8eff2,#0d2227);--accent:light-dark(#0a6f80,#7fd3de);--champ:light-dark(#fff,#132d33);--bord:light-dark(#9cc6cc,#24424a);
@@ -122,6 +122,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .incertain .statut{color:var(--incertain)} .incertain .pastille{background:repeating-linear-gradient(45deg,var(--incertain) 0 2px,transparent 2px 4px);border:1px solid var(--incertain)}
 .actions{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .actions a,.actions button{background:none;cursor:pointer;font:600 13px system-ui,sans-serif;min-height:40px;display:inline-flex;align-items:center;padding:0 9px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.note{grid-column:1/-1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.depliee .note,#fiche .note{white-space:pre-line;overflow-wrap:anywhere;padding:8px 10px;border-left:3px solid var(--accent);background:var(--champ)}
+/* Fenêtre de saisie placée en haut : le clavier du téléphone couvre le bas de l'écran. */
+#note{width:min(32rem,calc(100% - 24px));margin:calc(16px + var(--haut)) auto auto;padding:16px;border:0;border-radius:14px;background:var(--bg);color:var(--ink)}
+#note::backdrop{background:rgba(0,0,0,.55)}
+#note h2{margin:0 0 8px;font-size:18px;line-height:1.25}
+#note textarea{display:block;width:100%;font:16px/1.45 system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--bord);background:var(--champ);color:var(--ink);resize:vertical}
+#note textarea::placeholder{color:var(--mute);opacity:1}
+#note textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#note p{margin:8px 0 0;font-size:13px;color:var(--mute)}
+#note #note-refus{color:var(--fermee);font-weight:600}
+#note form{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+#note button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--accent);background:none;color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer}
+#note button[hidden]{display:none}
+#note #note-fermer{background:var(--accent);color:light-dark(#fff,#081619)}
 .signaler{grid-column:1/-1;justify-self:start;font-size:13px;color:var(--mute);min-height:44px;margin-bottom:-10px;display:inline-flex;align-items:center}
 footer{padding:16px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
@@ -189,11 +204,18 @@ footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center
   <p id="maj"></p>
   <p>Horaires indicatifs : une fermeture de dernière minute peut ne pas y figurer.</p>
   <p><a href="apropos.html">À propos : sources des données, licences, contact</a></p>
-  <p><b>Vie privée.</b> Votre position GPS et le départ choisi sur la carte restent sur votre téléphone. La recherche d'une piscine par son nom se fait sur votre téléphone. Si le texte validé ne correspond à aucune piscine, ou si vous choisissez « Chercher l'adresse », il est envoyé à l'API Adresse de l'IGN, uniquement pour le convertir en coordonnées. Vos favoris et votre choix de mode clair ou sombre sont enregistrés sur votre téléphone ; effacer les données du navigateur les supprime. « Signaler une erreur » ouvre un formulaire Google : Google reçoit alors le nom de la piscine et ce que l'app affichait, jamais votre position ni l'adresse cherchée. Aucun compte, aucun traçage dans l'app.</p>
+  <p><b>Vie privée.</b> Votre position GPS et le départ choisi sur la carte restent sur votre téléphone. La recherche d'une piscine par son nom se fait sur votre téléphone. Si le texte validé ne correspond à aucune piscine, ou si vous choisissez « Chercher l'adresse », il est envoyé à l'API Adresse de l'IGN, uniquement pour le convertir en coordonnées. Vos favoris, vos notes et votre choix de mode clair ou sombre sont enregistrés sur votre téléphone ; effacer les données du navigateur les supprime. « Signaler une erreur » ouvre un formulaire Google : Google reçoit alors le nom de la piscine et ce que l'app affichait, jamais votre position ni l'adresse cherchée. Aucun compte, aucun traçage dans l'app.</p>
   <p>« Statut incertain » : la donnée ne permet pas de garantir l'ouverture. « Entrée terminée » : la piscine n'accepte plus de baigneurs dans les 45 minutes avant la fermeture (1 h à Georges-Vallerey).</p>
   <p>« 25 ou 50 m » : bassin de 50 m qu'un mur amovible peut couper en deux ; la configuration change selon l'heure. Bassins : relevés sur les fiches paris.fr, à titre indicatif. « Découvrable en été » : le toit reste fermé le reste de l'année.</p>
 </footer>
+<dialog id="note" aria-labelledby="note-titre">
+  <h2 id="note-titre">Ma note : <span id="note-piscine"></span></h2>
+  <textarea id="note-texte" rows="5" maxlength="500" aria-labelledby="note-titre" placeholder="Ex. : casiers à code, calme le midi"></textarea>
+  <p>Visible uniquement par vous, enregistrée sur ce téléphone au fil de la saisie.</p>
+  <p id="note-refus" role="alert" hidden>Votre navigateur refuse d'enregistrer les notes : elles seront perdues à la fermeture.</p>
+  <form method="dialog"><button type="button" id="note-effacer">Effacer</button><button id="note-fermer">Terminé</button></form>
+</dialog>
 <script src="vendor/leaflet.js"></script>
-<script type="module" src="app.js?v=24"></script>
+<script type="module" src="app.js?v=25"></script>
 </body>
 </html>
