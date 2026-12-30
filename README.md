@@ -11,6 +11,7 @@ Application web mobile (PWA) : quelle piscine municipale de Paris est ouverte ma
 - `site/recherche.js` : recherche d'une piscine par son nom, sur le téléphone (sans accents ni tirets, début de mot accepté).
 - `site/signalement.js` : lien « Signaler une erreur » vers un formulaire Google (adresse et numéros des questions dans `FORMULAIRE` ; vide = lien masqué).
 - `donnees-saisies/piscines-reference.csv` : coordonnées des piscines. Les colonnes `longueur_bassin_m` et `type_bassin` sont facultatives : une valeur saisie l'emporte sur la fiche paris.fr.
+- `donnees-saisies/piscines-ajoutees.csv` : piscines hors tableau paris.fr, proposées par formulaire puis validées ; affichées « Horaires non suivis », jamais « Ouverte ».
 - `donnees-saisies/fermetures.csv` : fermetures connues, prioritaires sur paris.fr.
 - `donnees-saisies/horaires.csv` : horaires saisis à la main pour les jours que paris.fr laisse vides, avec date de fin obligatoire.
 - `.github/workflows/collecte.yml` : collecte automatique à 5 h et 12 h (heure de Paris), ticket d'alerte en cas d'échec.

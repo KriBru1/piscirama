@@ -29,6 +29,9 @@ const incertain = (raison) => ({ code: "incertain", texte: "Statut incertain", d
 // date, min  : jour (AAAA-MM-JJ) et minute de la journée (0 à 1439), heure de Paris
 // maintenant : instant réel, pour savoir si les données sont périmées
 export function statut(piscine, genereLe, date, min, maintenant = new Date()) {
+  // Règle 0 : piscine ajoutée à la main, dont les horaires ne sont pas collectés → jamais « Ouverte »
+  if (piscine.ajoutee) return { code: "incertain", texte: "Horaires non suivis", detail: "voir le site de la piscine" };
+
   // Règle 1 : données trop vieilles
   const ageH = (maintenant - new Date(genereLe)) / 3600000;
   if (!(ageH <= SEUIL_DONNEES_PERIMEES_H)) return incertain("données trop anciennes, vérifiez sur paris.fr");

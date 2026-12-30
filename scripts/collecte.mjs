@@ -19,6 +19,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { lireExceptions, lireHabituels, confirmerLibelles, completerHoraires, croiser } from "./controle-fiches.mjs";
 import { completerCaracteristiques } from "./caracteristiques.mjs";
+import { lireAjoutees } from "./piscines-ajoutees.mjs";
 
 const SOURCE = "https://www.paris.fr/lieux/piscines/tous-les-horaires";
 const FICHIER_SORTIE = "donnees/piscines.json";
@@ -247,7 +248,7 @@ function controler(piscines, dates, aujourdhui) {
   if (existsSync(FICHIER_SORTIE)) {
     const avant = JSON.parse(readFileSync(FICHIER_SORTIE, "utf8"));
     const ids = new Set(piscines.map((p) => p.id));
-    for (const p of avant.piscines) if (!ids.has(p.id)) alertes.push(`${p.nom} a disparu de la page paris.fr`);
+    for (const p of avant.piscines) if (!p.ajoutee && !ids.has(p.id)) alertes.push(`${p.nom} a disparu de la page paris.fr`);
   }
   return { cases: toutes.length, inconnues };
 }
@@ -266,6 +267,9 @@ appliquerFermetures(piscines); // après les horaires saisis : une fermeture l'e
 const fiches = process.argv[2] || process.env.CONTROLE_FICHES === "0" ? null : await controlerFiches(piscines);
 ajouterCaracteristiques(piscines, fiches?.html || {}, aujourdhui);
 const stats = controler(piscines, dates, aujourdhui);
+// Ajoutées après les contrôles, qui portent sur les seules piscines de paris.fr.
+const ajoutees = lireAjoutees(lireCsv("donnees-saisies/piscines-ajoutees.csv"), piscines.map((p) => p.id));
+alertes.push(...ajoutees.alertes);
 
 for (const p of piscines) {
   for (const [date, j] of Object.entries(p.jours)) {
@@ -277,6 +281,7 @@ console.log(`Piscines lues : ${piscines.length} · jours : ${dates[0]} → ${dat
 console.log(`Cases : ${stats.cases}, dont ${stats.inconnues} en statut inconnu`);
 console.log(`Bassins connus : ${piscines.filter((p) => p.longueur_bassin_m).length}/${piscines.length}`);
 console.log(fiches ? `Fiches contrôlées : ${fiches.lues}/${piscines.length}, écarts : ${fiches.ecarts}` : "Contrôle des fiches non lancé");
+console.log(`Piscines ajoutées à la main : ${ajoutees.piscines.length}`);
 alertes.forEach((a) => console.log(`ALERTE  ${a}`));
 erreurs.forEach((e) => console.log(`ERREUR  ${e}`));
 
@@ -288,6 +293,6 @@ if (erreurs.length) {
 mkdirSync("donnees", { recursive: true });
 writeFileSync(
   FICHIER_SORTIE,
-  JSON.stringify({ genere_le: new Date().toISOString(), source: SOURCE, jours: dates, alertes, piscines }, null, 1) + "\n"
+  JSON.stringify({ genere_le: new Date().toISOString(), source: SOURCE, jours: dates, alertes, piscines: [...piscines, ...ajoutees.piscines] }, null, 1) + "\n"
 );
 console.log(`OK : ${FICHIER_SORTIE} écrit.`);

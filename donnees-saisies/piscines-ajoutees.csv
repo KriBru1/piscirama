@@ -1,0 +1,5 @@
+id;nom;lat;lon;site;longueur_bassin_m;type_bassin
+# Piscines absentes du tableau paris.fr, proposées par le formulaire et validées par Kristel.
+# L'app les montre avec « Horaires non suivis » : jamais « Ouverte ». id : commence par « a », ne change plus une fois publié (favoris et notes).
+# site : adresse https du site officiel, obligatoire. Longueur (en mètres) et type (découverte, découvrable…) facultatifs.
+# Exemple : a1;Piscine Exemple;48.8500;2.3500;https://www.exemple.fr/;25;

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#d8eff2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<script src="theme.js?v=26"></script>
+<script src="theme.js?v=27"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#081619);--ink:light-dark(#0b1a33,#e8f3f5);--mute:light-dark(#53627c,#a3bcc2);--line:light-dark(#dfe6f2,#24424a);--entete:light-dark(#d8eff2,#0d2227);--accent:light-dark(#0a6f80,#7fd3de)}
 *{box-sizing:border-box}
@@ -44,6 +44,7 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <ul>
     <li><b>Horaires, fermetures et bassins</b> : site <a href="https://www.paris.fr/lieux/piscines/tous-les-horaires" rel="noopener">paris.fr, page « horaires des piscines »</a> et fiche de chaque piscine, consultés deux fois par jour. Contenu © Ville de Paris, repris à titre d'information, avec un lien vers la fiche officielle de chaque piscine.</li>
     <li><b>Horaires de Georges-Vallerey</b> (gérée par l'UCPA), quand paris.fr ne les publie pas : relevés à la main sur <a href="https://www.vallerey-piscine.fr/" rel="noopener">vallerey-piscine.fr</a>.</li>
+    <li><b>Piscines « Horaires non suivis »</b> : proposées par des usagers, vérifiées puis ajoutées à la main. L'app ne connaît pas leurs horaires et renvoie vers leur site officiel.</li>
     <li><b>Position des piscines</b> : <a href="https://opendata.paris.fr/explore/dataset/ilots-de-fraicheur-equipements-activites/" rel="noopener">Paris Data, jeu « Îlots de fraîcheur – Équipements / Activités »</a>, Ville de Paris, sous licence <a href="https://opendatacommons.org/licenses/odbl/" rel="noopener">ODbL</a>.</li>
     <li><b>Contours des arrondissements</b> (carte hors connexion) : <a href="https://opendata.paris.fr/explore/dataset/arrondissements/" rel="noopener">Paris Data, jeu « Arrondissements »</a>, Ville de Paris, sous licence ODbL.</li>
     <li><b>Fond de carte</b> : Plan IGN, © IGN – Géoplateforme, sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" rel="noopener">Licence Ouverte 2.0</a>.</li>
@@ -55,7 +56,7 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <p>La table des piscines (position, caractéristiques) dérive de données sous ODbL. Elle est donc partagée à son tour sous <a href="https://opendatacommons.org/licenses/odbl/" rel="noopener">licence ODbL</a>, dans le <a href="https://github.com/KriBru1/piscirama/tree/main/donnees-saisies" rel="noopener">dépôt du projet</a>. Les horaires restent la propriété de la Ville de Paris.</p>
 
   <h2>Vie privée</h2>
-  <p>Votre position GPS et le départ choisi sur la carte restent sur votre téléphone. La recherche d'une piscine par son nom se fait sur votre téléphone. Si le texte validé ne correspond à aucune piscine, ou si vous choisissez « Chercher l'adresse », il est envoyé au service de géocodage de l'IGN, uniquement pour le convertir en coordonnées. Vos piscines favorites et vos notes personnelles sont enregistrées sur votre téléphone et ne sont envoyées nulle part ; effacer les données du navigateur les supprime. « Signaler une erreur » ouvre un formulaire Google : Google reçoit alors le nom de la piscine et ce que l'app affichait, jamais votre position ni l'adresse cherchée. Votre réponse n'est enregistrée que si vous l'envoyez ; le formulaire suit les <a href="https://policies.google.com/privacy?hl=fr" rel="noopener">règles de confidentialité de Google</a>. Pas de compte, pas de publicité, aucun traçage dans l'app.</p>
+  <p>Votre position GPS et le départ choisi sur la carte restent sur votre téléphone. La recherche d'une piscine par son nom se fait sur votre téléphone. Si le texte validé ne correspond à aucune piscine, ou si vous choisissez « Chercher l'adresse », il est envoyé au service de géocodage de l'IGN, uniquement pour le convertir en coordonnées. Vos piscines favorites et vos notes personnelles sont enregistrées sur votre téléphone et ne sont envoyées nulle part ; effacer les données du navigateur les supprime. « Signaler une erreur » ouvre un formulaire Google : Google reçoit alors le nom de la piscine et ce que l'app affichait, jamais votre position ni l'adresse cherchée. Votre réponse n'est enregistrée que si vous l'envoyez ; le formulaire suit les <a href="https://policies.google.com/privacy?hl=fr" rel="noopener">règles de confidentialité de Google</a>. « Proposer une piscine » ouvre aussi un formulaire Google, vide : rien n'est transmis avant votre envoi. Pas de compte, pas de publicité, aucun traçage dans l'app.</p>
 
   <h2>Contact</h2>
   <p>Une erreur d'horaire : touchez « Signaler une erreur » sous la piscine concernée. Une demande de retrait ou une question : <a href="https://github.com/KriBru1/piscirama/issues" rel="noopener">ouvrez un ticket sur le dépôt du projet</a> (public, compte GitHub nécessaire).</p>
