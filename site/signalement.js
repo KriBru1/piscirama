@@ -10,6 +10,9 @@ export const FORMULAIRE = {
   affichage: "entry.1827686061",
 };
 
+// Formulaire « Proposer une piscine », ouvert vide : rien n'est transmis depuis l'app. Sans adresse, le lien n'apparaît pas.
+export const PROPOSITION = "";
+
 // Seules ces informations partent avec le lien. Ni la position, ni l'adresse cherchée, ni la distance :
 // la distance à une piscine suffirait à situer la personne.
 export function lienSignalement(formulaire, { piscine, statut, date, min, genereLe }) {

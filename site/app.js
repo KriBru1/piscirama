@@ -1,12 +1,12 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Un nom de piscine est cherché sur le téléphone. Seule une adresse (texte validé qui n'est pas une piscine) est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=26";
-import { texteLongueurs, correspond } from "./bassins.js?v=26";
-import { lireFavoris, ecrireFavoris } from "./favoris.js?v=26";
-import { lireNotes, modifierNote, ecrireNotes } from "./notes.js?v=26";
-import { chercherPiscines } from "./recherche.js?v=26";
-import { FORMULAIRE, lienSignalement } from "./signalement.js?v=26";
+import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=27";
+import { texteLongueurs, correspond } from "./bassins.js?v=27";
+import { lireFavoris, ecrireFavoris } from "./favoris.js?v=27";
+import { lireNotes, modifierNote, ecrireNotes } from "./notes.js?v=27";
+import { chercherPiscines } from "./recherche.js?v=27";
+import { FORMULAIRE, PROPOSITION, lienSignalement } from "./signalement.js?v=27";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -160,6 +160,7 @@ function contenu({ p, km, statut: s }, date, min, depliee, dansListe) {
         <a href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit" target="_blank" rel="noopener">Google Maps</a>
         <a href="https://citymapper.com/directions?endcoord=${dest}&endname=${encodeURIComponent(p.nom)}" target="_blank" rel="noopener">Citymapper</a>
         ${p.fiche ? `<a href="${esc(p.fiche)}" target="_blank" rel="noopener">Fiche paris.fr</a>` : ""}
+        ${p.site ? `<a href="${esc(p.site)}" target="_blank" rel="noopener">Site de la piscine</a>` : ""}
         ${dansListe ? `<button type="button" data-carte="${esc(p.id)}">Voir sur la carte</button>` : ""}
         <button type="button" data-note="${esc(p.id)}" aria-label="${note ? "Modifier ma note" : "Ajouter une note"} : ${esc(p.nom)}">${note ? "Modifier ma note" : "Ajouter une note"}</button>
       </div>
@@ -211,8 +212,9 @@ function afficher() {
   $("quand").textContent = quand[0].toUpperCase() + quand.slice(1);
   $("maintenant").hidden = enDirect;
   const accord = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+  const nonSuivies = lignes.filter((l) => l.p.ajoutee).length; // ajoutées à la main, sans horaires
   $("resume").innerHTML =
-    `<b>${accord(nb(["ouverte", "bientot"]), "ouverte")} ${esc(quand)}</b><br>sur ${favorisSeuls ? accord(lignes.length, "favori") : lignes.length}${nbFiltres ? " avec ces filtres" : ""} · ${accord(nb(["incertain"]), "incertaine")}` +
+    `<b>${accord(nb(["ouverte", "bientot"]), "ouverte")} ${esc(quand)}</b><br>sur ${favorisSeuls ? accord(lignes.length, "favori") : lignes.length}${nbFiltres ? " avec ces filtres" : ""} · ${accord(nb(["incertain"]) - nonSuivies, "incertaine")}${nonSuivies ? ` · ${accord(nonSuivies, "non suivie")}` : ""}` +
     (favorisNonGardes ? "<br><b>Votre navigateur refuse d'enregistrer les favoris :</b> ils seront perdus à la fermeture." : "");
 
   proposerLaSuite(retenues, date, min);
@@ -500,6 +502,9 @@ $("fiche").addEventListener("click", (e) => {
   else fermerFiche();
 });
 setInterval(() => { if (enDirect) passerEnDirect(); }, 60000);
+
+$("proposer").hidden = !PROPOSITION;
+$("lien-proposer").href = PROPOSITION;
 
 // ---------- Chargement ----------
 fetch("piscines.json", { cache: "no-cache" })
