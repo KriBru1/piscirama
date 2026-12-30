@@ -1,11 +1,12 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Un nom de piscine est cherché sur le téléphone. Seule une adresse (texte validé qui n'est pas une piscine) est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=24";
-import { texteLongueurs, correspond } from "./bassins.js?v=24";
-import { lireFavoris, ecrireFavoris } from "./favoris.js?v=24";
-import { chercherPiscines } from "./recherche.js?v=24";
-import { FORMULAIRE, lienSignalement } from "./signalement.js?v=24";
+import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=25";
+import { texteLongueurs, correspond } from "./bassins.js?v=25";
+import { lireFavoris, ecrireFavoris } from "./favoris.js?v=25";
+import { lireNotes, modifierNote, ecrireNotes } from "./notes.js?v=25";
+import { chercherPiscines } from "./recherche.js?v=25";
+import { FORMULAIRE, lienSignalement } from "./signalement.js?v=25";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -21,6 +22,8 @@ const stockage = () => window.localStorage; // fonction : le simple accès peut 
 let favoris = lireFavoris(stockage);
 let favorisSeuls = false; // l'app s'ouvre toujours sur toutes les piscines
 let favorisNonGardes = false; // vrai si le navigateur refuse l'enregistrement
+let notes = lireNotes(stockage);
+let notesNonGardees = false; // idem pour les notes
 const ETOILE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg>';
 
 // ---------- Date et heure à Paris ----------
@@ -144,18 +147,21 @@ const fmtKm = (k) => (k < 1 ? `${Math.round((k * 1000) / 50) * 50} m` : `${k.toF
 function contenu({ p, km, statut: s }, date, min, depliee, dansListe) {
   const dest = `${p.lat},${p.lon}`;
   const bassins = [texteLongueurs(p) && `<b>${esc(texteLongueurs(p))}</b>`, p.type_bassin && esc(p.type_bassin[0].toUpperCase() + p.type_bassin.slice(1))].filter(Boolean).join(" · ");
+  const note = notes.get(p.id); // repliée : une seule ligne ; dépliée : le texte entier
   const signaler = lienSignalement(FORMULAIRE, { piscine: p, statut: s, date, min, genereLe: donnees.genere_le });
   return `
       <button type="button" class="nom" data-voir="${esc(p.id)}"${dansListe ? ` aria-expanded="${depliee}"` : ""}>${esc(nomCourt(p))}</button><div class="km">${fmtKm(km)}</div>
       <button type="button" class="etoile" data-favori="${esc(p.id)}" aria-pressed="${favoris.has(p.id)}" aria-label="Favori : ${esc(p.nom)}">${ETOILE}</button>
       <div class="statut"><span class="pastille" aria-hidden="true"></span>${esc(s.texte)} <i>${esc(s.detail)}</i></div>
       ${p.jours[date]?.source ? `<div class="source">Horaires : ${esc(p.jours[date].source)}</div>` : ""}
-      ${bassins ? `<div class="infos">${bassins}</div>` : ""}${!depliee ? "" : `
+      ${bassins ? `<div class="infos">${bassins}</div>` : ""}
+      ${note ? `<div class="note"><b>Ma note :</b> ${esc(note)}</div>` : ""}${!depliee ? "" : `
       <div class="actions">
         <a href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit" target="_blank" rel="noopener">Google Maps</a>
         <a href="https://citymapper.com/directions?endcoord=${dest}&endname=${encodeURIComponent(p.nom)}" target="_blank" rel="noopener">Citymapper</a>
         ${p.fiche ? `<a href="${esc(p.fiche)}" target="_blank" rel="noopener">Fiche paris.fr</a>` : ""}
         ${dansListe ? `<button type="button" data-carte="${esc(p.id)}">Voir sur la carte</button>` : ""}
+        <button type="button" data-note="${esc(p.id)}" aria-label="${note ? "Modifier ma note" : "Ajouter une note"} : ${esc(p.nom)}">${note ? "Modifier ma note" : "Ajouter une note"}</button>
       </div>
       ${signaler ? `<a class="signaler" href="${esc(signaler)}" target="_blank" rel="noopener noreferrer" aria-label="Signaler une erreur : ${esc(p.nom)}">Signaler une erreur</a>` : ""}`}`;
 }
@@ -260,6 +266,46 @@ function basculerFavori(id, dansFiche) {
   // La liste vient d'être reconstruite : on rend le focus à l'étoile (clavier, lecteur d'écran).
   ((dansFiche && $("fiche").querySelector(".etoile")) || $("p-" + id)?.querySelector(".etoile") || $("vue-favoris")).focus({ preventScroll: true });
 }
+
+// ---------- Note personnelle ----------
+// La fenêtre de saisie est à part : la liste et la fiche sont reconstruites chaque minute, ce qui effacerait un texte en cours.
+// Chaque frappe est enregistrée : rien n'est perdu si le téléphone ferme l'app ou si on revient en arrière.
+let noteOuverte = null; // { id, dansFiche, effacee: texte à rétablir }
+
+function ouvrirNote(id, dansFiche) {
+  if (!notesNonGardees) notes = lireNotes(stockage); // relu : l'app peut être ouverte deux fois
+  noteOuverte = { id, dansFiche, effacee: "" };
+  $("note-piscine").textContent = nomCourt(donnees.piscines.find((p) => p.id === id));
+  $("note-texte").value = notes.get(id) || "";
+  majNote();
+  $("note").showModal();
+}
+
+function majNote() {
+  $("note-refus").hidden = !notesNonGardees;
+  $("note-effacer").textContent = noteOuverte.effacee ? "Rétablir" : "Effacer";
+  $("note-effacer").hidden = !noteOuverte.effacee && !$("note-texte").value.trim();
+}
+
+function enregistrerNote() {
+  if (!notesNonGardees) notes = lireNotes(stockage);
+  modifierNote(notes, noteOuverte.id, $("note-texte").value);
+  notesNonGardees = !ecrireNotes(stockage, notes);
+  majNote();
+}
+
+$("note-texte").addEventListener("input", () => { noteOuverte.effacee = ""; enregistrerNote(); });
+$("note-effacer").addEventListener("click", () => {
+  const texte = $("note-texte").value;
+  $("note-texte").value = noteOuverte.effacee;
+  noteOuverte.effacee = noteOuverte.effacee ? "" : texte;
+  enregistrerNote();
+});
+$("note").addEventListener("close", () => { // bouton « Terminé », touche Échap ou retour du téléphone
+  const { id, dansFiche } = noteOuverte;
+  afficher();
+  ((dansFiche ? $("fiche") : $("p-" + id))?.querySelector("[data-note]") || $("vue-carte")).focus({ preventScroll: true });
+});
 
 function choisirVue(seuls) {
   favorisSeuls = seuls;
@@ -440,14 +486,16 @@ $("liste").addEventListener("click", (e) => {
   if (e.target.closest("a")) return;
   const b = e.target.closest("button");
   if (b?.dataset.favori) return basculerFavori(b.dataset.favori);
+  if (b?.dataset.note) return ouvrirNote(b.dataset.note, false);
   if (b?.dataset.carte) return choisir(b.dataset.carte, "voir");
   const ligne = e.target.closest("[data-ligne]"); // toute la ligne se touche, pas seulement le nom
   if (ligne && (b || !ligne.classList.contains("depliee"))) choisir(ligne.dataset.ligne, "liste");
 });
 $("fiche").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-voir], [data-favori], [data-fermer]");
+  const b = e.target.closest("[data-voir], [data-favori], [data-note], [data-fermer]");
   if (!b) return;
   if (b.dataset.favori) basculerFavori(b.dataset.favori, true);
+  else if (b.dataset.note) ouvrirNote(b.dataset.note, true);
   else if (b.dataset.voir) centrer(marqueurs[b.dataset.voir].getLatLng());
   else fermerFiche();
 });
