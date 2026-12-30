@@ -1,11 +1,11 @@
 // Piscirama – page principale : « quelle piscine est ouverte (maintenant ou à l'heure X), et la plus proche ? »
 // Le statut et la distance sont calculés sur le téléphone : la position GPS ne quitte jamais l'appareil.
 // Un nom de piscine est cherché sur le téléphone. Seule une adresse (texte validé qui n'est pas une piscine) est envoyée à l'API Adresse de l'IGN pour la convertir en coordonnées.
-import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=23";
-import { texteLongueurs, correspond } from "./bassins.js?v=23";
-import { lireFavoris, ecrireFavoris } from "./favoris.js?v=23";
-import { chercherPiscines } from "./recherche.js?v=23";
-import { FORMULAIRE, lienSignalement } from "./signalement.js?v=23";
+import { statut, distanceKm, trier, affHeure, estOuverte, prochaineOuverture } from "./statut.js?v=24";
+import { texteLongueurs, correspond } from "./bassins.js?v=24";
+import { lireFavoris, ecrireFavoris } from "./favoris.js?v=24";
+import { chercherPiscines } from "./recherche.js?v=24";
+import { FORMULAIRE, lienSignalement } from "./signalement.js?v=24";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -94,7 +94,7 @@ function placerDepart(pos, libelle, zoom = false) {
   choisirDepart(false);
   depart = { pos, libelle };
   marqueurDepart.setLatLng(pos);
-  if (zoom) surCarte((animate) => carte.setView(pos, 14, { animate }));
+  if (zoom) surCarte((animate) => carte.setView(pos, ZOOM_MAX, { animate }));
   afficher();
 }
 
@@ -270,8 +270,15 @@ const mouvementReduit = () => matchMedia("(prefers-reduced-motion: reduce)").mat
 const defilement = () => (mouvementReduit() ? "auto" : "smooth");
 
 // Leaflet traite une durée de 0 comme « durée par défaut » : sans animation, il faut setView.
-const ZOOM_PISCINE = 13; // environ 5 km de large sur un téléphone : la piscine, ses voisines et souvent le point de départ
-const centrer = (pos) => (mouvementReduit() ? carte.setView(pos, ZOOM_PISCINE, { animate: false }) : carte.flyTo(pos, ZOOM_PISCINE, { duration: 0.6 }));
+const ZOOM_MAX = 12; // environ 10 km de large sur un téléphone : on garde la vue d'ensemble de Paris
+// Piscine choisie : la carte cadre à la fois le départ et la piscine, sans dépasser ce zoom.
+// Marges : place pour l'étiquette du nom au-dessus de la piscine et celle du départ en dessous.
+function centrer(pos) {
+  const cadre = L.latLngBounds([marqueurDepart.getLatLng(), pos]);
+  const options = { paddingTopLeft: [70, 60], paddingBottomRight: [70, 45], maxZoom: ZOOM_MAX };
+  if (mouvementReduit()) carte.fitBounds(cadre, { ...options, animate: false });
+  else carte.flyToBounds(cadre, { ...options, duration: 0.6 });
+}
 
 // Vue liste : la piscine se déplie sur place. Vue carte : la carte et la fiche de la piscine sont visibles ensemble.
 let retourListe = null; // d'où vient la sélection : "liste" (vue liste) ou "ligne" (liste sous la carte) ; « Fermer » y ramène
