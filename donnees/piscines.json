@@ -1,8 +1,7 @@
 {
- "genere_le": "2026-12-30T11:35:16.126Z",
+ "genere_le": "2026-12-31T04:52:12.369Z",
  "source": "https://www.paris.fr/lieux/piscines/tous-les-horaires",
  "jours": [
-  "2026-12-30",
   "2026-12-31",
   "2027-01-01",
   "2027-01-02",
@@ -11,7 +10,8 @@
   "2027-01-05",
   "2027-01-06",
   "2027-01-07",
-  "2027-01-08"
+  "2027-01-08",
+  "2027-01-09"
  ],
  "alertes": [
   "Piscine Jean Taris, 2027-01-04 : case illisible",
@@ -24,9 +24,6 @@
    "nom": "Piscine Suzanne Berlioux (Les Halles)",
    "fiche": "https://www.paris.fr/lieux/piscine-suzanne-berlioux-les-halles-2916",
    "jours": {
-    "2026-12-30": {
-     "etat": "fermee"
-    },
     "2026-12-31": {
      "etat": "fermee"
     },
@@ -58,6 +55,10 @@
     "2027-01-08": {
      "etat": "inconnu",
      "raison": "non renseigné par paris.fr"
+    },
+    "2027-01-09": {
+     "etat": "inconnu",
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.861794,
@@ -69,7 +70,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 50,
    "type_bassin": null
   },
@@ -78,56 +79,20 @@
    "nom": "Piscine Marie-Marvingt",
    "fiche": "https://www.paris.fr/lieux/piscine-marie-marvingt-2",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "15:00"
-      ]
-     ],
-     "libelle": "07:00 à 15:00"
+     "etat": "fermee"
     },
     "2027-01-01": {
      "etat": "fermee"
     },
     "2027-01-02": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+     "etat": "fermee"
     },
     "2027-01-03": {
-     "etat": "inconnu",
-     "raison": "non renseigné par paris.fr"
+     "etat": "fermee"
     },
     "2027-01-04": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "08:30"
-      ],
-      [
-       "11:30",
-       "13:30"
-      ]
-     ],
-     "libelle": "Période scolaire : horaire d'ouverture grand public"
+     "etat": "fermee"
     },
     "2027-01-05": {
      "etat": "horaires",
@@ -184,6 +149,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaire d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
     }
    },
    "lat": 48.85906,
@@ -195,7 +170,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -204,20 +179,6 @@
    "nom": "Espace Sportif Pontoise",
    "fiche": "https://www.paris.fr/lieux/espace-sportif-pontoise-2918",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "06:30",
-       "19:45"
-      ],
-      [
-       "20:00",
-       "22:45"
-      ]
-     ],
-     "libelle": "Période scolaire"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -356,6 +317,16 @@
       ]
      ],
      "libelle": "Période scolaire"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "09:00",
+       "18:45"
+      ]
+     ],
+     "libelle": "Période scolaire"
     }
    },
    "lat": 48.848969,
@@ -367,7 +338,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 33,
    "type_bassin": null
   },
@@ -376,25 +347,15 @@
    "nom": "Piscine Jean Taris",
    "fiche": "https://www.paris.fr/lieux/piscine-jean-taris-3325",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
       [
        "07:00",
-       "15:00"
+       "13:00"
       ]
      ],
-     "libelle": "07:00 à 15:00"
+     "libelle": "07:00 à 13:00"
     },
     "2027-01-01": {
      "etat": "fermee"
@@ -483,6 +444,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaire d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
     }
    },
    "lat": 48.844762,
@@ -499,7 +470,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -508,16 +479,6 @@
    "nom": "Piscine Saint-Germain ",
    "fiche": "https://www.paris.fr/lieux/piscine-saint-germain-2919",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -615,6 +576,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.851825,
@@ -626,7 +597,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -635,16 +606,6 @@
    "nom": "Piscine Jacqueline Auriol",
    "fiche": "https://www.paris.fr/lieux/piscine-jacqueline-auriol-17349",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -735,6 +696,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "08:30",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.876307,
@@ -751,7 +722,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -760,16 +731,6 @@
    "nom": "Piscine Paul Valeyre",
    "fiche": "https://www.paris.fr/lieux/piscine-paul-valeyre-2921",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "10:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -872,6 +833,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaire d'ouverture grand public."
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public."
     }
    },
    "lat": 48.877967,
@@ -883,7 +854,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -892,16 +863,6 @@
    "nom": "Piscine Georges Drigny",
    "fiche": "https://www.paris.fr/lieux/piscine-georges-drigny-2920",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "22:30"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -1000,6 +961,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaire d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
     }
    },
    "lat": 48.882035,
@@ -1011,7 +982,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -1020,16 +991,6 @@
    "nom": "Piscine Catherine Lagatu",
    "fiche": "https://www.paris.fr/lieux/piscine-catherine-lagatu-5041",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -1140,6 +1101,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaire d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
     }
    },
    "lat": 48.871703,
@@ -1151,7 +1122,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -1160,16 +1131,6 @@
    "nom": "Piscine Château-Landon",
    "fiche": "https://www.paris.fr/lieux/piscine-chateau-landon-2923",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "22:30"
-      ]
-     ],
-     "libelle": "Vacances de Noël"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -1222,6 +1183,10 @@
     "2027-01-08": {
      "etat": "inconnu",
      "raison": "non renseigné par paris.fr"
+    },
+    "2027-01-09": {
+     "etat": "inconnu",
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.883241,
@@ -1238,7 +1203,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -1247,16 +1212,6 @@
    "nom": "Piscine Georges Rigal",
    "fiche": "https://www.paris.fr/lieux/piscine-georges-rigal-2924",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "10:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -1355,6 +1310,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaire d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
     }
    },
    "lat": 48.856603,
@@ -1371,7 +1336,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -1380,16 +1345,6 @@
    "nom": "Piscine de la Cour des Lions",
    "fiche": "https://www.paris.fr/lieux/piscine-de-la-cour-des-lions-2925",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -1492,6 +1447,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaire d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
     }
    },
    "lat": 48.860625,
@@ -1503,7 +1468,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -1512,16 +1477,6 @@
    "nom": "Piscine Roger Le Gall",
    "fiche": "https://www.paris.fr/lieux/piscine-roger-le-gall-2950",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "08:00",
-       "21:00"
-      ]
-     ],
-     "libelle": "08:00 à 21:00"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -1636,6 +1591,16 @@
       ]
      ],
      "libelle": "Période scolaire"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "08:00",
+       "21:00"
+      ]
+     ],
+     "libelle": "Période scolaire"
     }
    },
    "lat": 48.841654,
@@ -1652,7 +1617,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 50,
    "type_bassin": "découvrable en été"
   },
@@ -1661,16 +1626,6 @@
    "nom": "Piscine Jean Boiteux",
    "fiche": "https://www.paris.fr/lieux/piscine-jean-boiteux-2926",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -1773,6 +1728,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaire d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
     }
    },
    "lat": 48.842147,
@@ -1789,7 +1754,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -1798,16 +1763,6 @@
    "nom": "Piscine Dunois",
    "fiche": "https://www.paris.fr/lieux/piscine-dunois-2929",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "11:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -1902,6 +1857,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.83317,
@@ -1913,7 +1878,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -1922,9 +1887,6 @@
    "nom": "Piscine de la Butte aux Cailles",
    "fiche": "https://www.paris.fr/lieux/piscine-de-la-butte-aux-cailles-2927",
    "jours": {
-    "2026-12-30": {
-     "etat": "fermee"
-    },
     "2026-12-31": {
      "etat": "fermee"
     },
@@ -1951,6 +1913,9 @@
     },
     "2027-01-08": {
      "etat": "fermee"
+    },
+    "2027-01-09": {
+     "etat": "fermee"
     }
    },
    "lat": 48.826914,
@@ -1972,7 +1937,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 33,
    "type_bassin": "bassin extérieur de 25 m toute l'année"
   },
@@ -1981,16 +1946,6 @@
    "nom": "Piscine Château des Rentiers",
    "fiche": "https://www.paris.fr/lieux/piscine-chateau-des-rentiers-2928",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -2089,6 +2044,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.830706,
@@ -2100,7 +2065,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -2109,16 +2074,6 @@
    "nom": "Piscine Thérèse et Jeanne Brulé ",
    "fiche": "https://www.paris.fr/lieux/piscine-therese-et-jeanne-brule-19569",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:30",
-       "21:30"
-      ]
-     ],
-     "libelle": "Vacances de 🤶"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -2171,6 +2126,10 @@
     "2027-01-08": {
      "etat": "inconnu",
      "raison": "non renseigné par paris.fr"
+    },
+    "2027-01-09": {
+     "etat": "inconnu",
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.821598,
@@ -2182,7 +2141,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -2191,16 +2150,6 @@
    "nom": "Piscine Didot",
    "fiche": "https://www.paris.fr/lieux/piscine-didot-2932",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "10:00",
-       "19:30"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -2299,6 +2248,16 @@
       ]
      ],
      "libelle": "Périodes scolaires : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Périodes scolaires : horaires d'ouverture grand public"
     }
    },
    "lat": 48.824842,
@@ -2310,7 +2269,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -2319,9 +2278,6 @@
    "nom": "Piscine Aspirant Dunand",
    "fiche": "https://www.paris.fr/lieux/piscine-aspirant-dunand-2931",
    "jours": {
-    "2026-12-30": {
-     "etat": "fermee"
-    },
     "2026-12-31": {
      "etat": "fermee"
     },
@@ -2417,6 +2373,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.831822,
@@ -2428,7 +2394,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -2437,16 +2403,6 @@
    "nom": "Piscine Keller",
    "fiche": "https://www.paris.fr/lieux/piscine-keller-2936",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "20:30"
-      ]
-     ],
-     "libelle": "Vacances de Noël"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -2533,6 +2489,16 @@
       ]
      ],
      "libelle": "Période scolaire 3"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "09:00",
+       "20:00"
+      ]
+     ],
+     "libelle": "Période scolaire 3"
     }
    },
    "lat": 48.847387,
@@ -2549,7 +2515,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 50,
    "type_bassin": "découvrable en été"
   },
@@ -2558,16 +2524,6 @@
    "nom": "Piscine Blomet",
    "fiche": "https://www.paris.fr/lieux/piscine-blomet-2934",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -2670,6 +2626,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "13:30",
+       "20:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.843305,
@@ -2681,7 +2647,7 @@
      "modulable": true
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 50,
    "type_bassin": null
   },
@@ -2690,16 +2656,6 @@
    "nom": "Piscine Emile Anthoine",
    "fiche": "https://www.paris.fr/lieux/piscine-emile-anthoine-19201",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "22:30"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -2798,6 +2754,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "09:00",
+       "20:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.855695,
@@ -2814,7 +2780,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -2823,9 +2789,6 @@
    "nom": "Piscine Armand Massard",
    "fiche": "https://www.paris.fr/lieux/piscine-armand-massard-2933",
    "jours": {
-    "2026-12-30": {
-     "etat": "fermee"
-    },
     "2026-12-31": {
      "etat": "fermee"
     },
@@ -2903,6 +2866,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.843333,
@@ -2924,7 +2897,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 33,
    "type_bassin": null
   },
@@ -2933,16 +2906,6 @@
    "nom": "Piscine La Plaine ",
    "fiche": "https://www.paris.fr/lieux/piscine-la-plaine-2937",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -3041,6 +3004,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.827688,
@@ -3052,7 +3025,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -3061,16 +3034,6 @@
    "nom": "Piscine René et André Mourlon",
    "fiche": "https://www.paris.fr/lieux/piscine-rene-et-andre-mourlon-2938",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "10:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -3173,6 +3136,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.848738,
@@ -3184,7 +3157,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -3193,16 +3166,6 @@
    "nom": "Piscine Henry de Montherlant",
    "fiche": "https://www.paris.fr/lieux/piscine-henry-de-montherlant-2939",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "fermee"
     },
@@ -3293,6 +3256,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.867291,
@@ -3309,7 +3282,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -3318,9 +3291,6 @@
    "nom": "Piscine d'Auteuil",
    "fiche": "https://www.paris.fr/lieux/piscine-d-auteuil-3324",
    "jours": {
-    "2026-12-30": {
-     "etat": "fermee"
-    },
     "2026-12-31": {
      "etat": "fermee"
     },
@@ -3394,6 +3364,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.858187,
@@ -3410,7 +3390,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": "toit partiellement découvrable"
   },
@@ -3419,10 +3399,6 @@
    "nom": "Piscine Marjorie Gestring (Ex : Piscine Champerret)",
    "fiche": "https://www.paris.fr/lieux/piscine-marjorie-gestring-ex-piscine-champerret-2941",
    "jours": {
-    "2026-12-30": {
-     "etat": "inconnu",
-     "raison": "non renseigné par paris.fr"
-    },
     "2026-12-31": {
      "etat": "inconnu",
      "raison": "non renseigné par paris.fr"
@@ -3457,6 +3433,10 @@
     "2027-01-08": {
      "etat": "inconnu",
      "raison": "non renseigné par paris.fr"
+    },
+    "2027-01-09": {
+     "etat": "inconnu",
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.888555,
@@ -3473,7 +3453,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -3482,16 +3462,6 @@
    "nom": "Piscine Bernard Lafay",
    "fiche": "https://www.paris.fr/lieux/piscine-bernard-lafay-2940",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -3594,6 +3564,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.894474,
@@ -3610,7 +3590,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -3619,16 +3599,6 @@
    "nom": "Piscine des Amiraux",
    "fiche": "https://www.paris.fr/lieux/piscine-des-amiraux-2944",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -3731,6 +3701,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.894359,
@@ -3742,7 +3722,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 33,
    "type_bassin": null
   },
@@ -3751,16 +3731,6 @@
    "nom": "Piscine Solita Salgado",
    "fiche": "https://www.paris.fr/lieux/piscine-solita-salgado-20617",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d''ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -3863,6 +3833,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaire d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
     }
    },
    "lat": 48.896234,
@@ -3879,7 +3859,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -3888,16 +3868,6 @@
    "nom": "Piscine Hébert",
    "fiche": "https://www.paris.fr/lieux/piscine-hebert-2943",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "17:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture scolaire"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -4012,6 +3982,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture scolaire"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "17:30"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture scolaire"
     }
    },
    "lat": 48.893969,
@@ -4028,7 +4008,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": "découvrable en été"
   },
@@ -4037,9 +4017,6 @@
    "nom": "Piscine Bertrand Dauvin",
    "fiche": "https://www.paris.fr/lieux/piscine-bertrand-dauvin-2942",
    "jours": {
-    "2026-12-30": {
-     "etat": "fermee"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -4138,6 +4115,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.899597,
@@ -4154,7 +4141,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -4163,9 +4150,6 @@
    "nom": "Piscine Mathis",
    "fiche": "https://www.paris.fr/lieux/piscine-mathis-2946",
    "jours": {
-    "2026-12-30": {
-     "etat": "fermee"
-    },
     "2026-12-31": {
      "etat": "fermee"
     },
@@ -4243,6 +4227,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.890739,
@@ -4259,7 +4253,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -4268,16 +4262,6 @@
    "nom": "Piscine Rouvet",
    "fiche": "https://www.paris.fr/lieux/piscine-rouvet-2947",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d''ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -4380,6 +4364,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaire d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "07:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaire d'ouverture grand public"
     }
    },
    "lat": 48.893081,
@@ -4391,7 +4385,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 33,
    "type_bassin": null
   },
@@ -4400,16 +4394,6 @@
    "nom": "Piscine Georges Hermant",
    "fiche": "https://www.paris.fr/lieux/piscine-georges-hermant-2948",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "09:00",
-       "18:30"
-      ]
-     ],
-     "libelle": "Vacances de Noël"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -4462,6 +4446,10 @@
     "2027-01-08": {
      "etat": "inconnu",
      "raison": "non renseigné par paris.fr"
+    },
+    "2027-01-09": {
+     "etat": "inconnu",
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.882362,
@@ -4478,7 +4466,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 50,
    "type_bassin": "découvrable en été"
   },
@@ -4487,9 +4475,6 @@
    "nom": "Piscine Edouard Pailleron",
    "fiche": "https://www.paris.fr/lieux/piscine-edouard-pailleron-2945",
    "jours": {
-    "2026-12-30": {
-     "etat": "fermee"
-    },
     "2026-12-31": {
      "etat": "fermee"
     },
@@ -4521,6 +4506,10 @@
     "2027-01-08": {
      "etat": "inconnu",
      "raison": "non renseigné par paris.fr"
+    },
+    "2027-01-09": {
+     "etat": "inconnu",
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.880518,
@@ -4537,7 +4526,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 33,
    "type_bassin": null
   },
@@ -4546,16 +4535,6 @@
    "nom": "Piscine Alfred Nakache",
    "fiche": "https://www.paris.fr/lieux/piscine-alfred-nakache-4012",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d''ouverture grand public"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -4662,6 +4641,16 @@
       ]
      ],
      "libelle": "Période scolaire : horaires d'ouverture grand public"
+    },
+    "2027-01-09": {
+     "etat": "horaires",
+     "creneaux": [
+      [
+       "10:00",
+       "18:00"
+      ]
+     ],
+     "libelle": "Période scolaire : horaires d'ouverture grand public"
     }
    },
    "lat": 48.871483,
@@ -4673,7 +4662,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -4682,16 +4671,6 @@
    "nom": "Piscine Yvonne Godard",
    "fiche": "https://www.paris.fr/lieux/piscine-yvonne-godard-19543",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "08:00",
-       "20:00"
-      ]
-     ],
-     "libelle": "Période petite vacance"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -4744,6 +4723,10 @@
     "2027-01-08": {
      "etat": "inconnu",
      "raison": "non renseigné par paris.fr"
+    },
+    "2027-01-09": {
+     "etat": "inconnu",
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.860786,
@@ -4760,7 +4743,7 @@
      "modulable": false
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 25,
    "type_bassin": null
   },
@@ -4769,16 +4752,6 @@
    "nom": "Piscine Georges-Vallerey",
    "fiche": "https://www.paris.fr/lieux/piscine-georges-vallerey-2949",
    "jours": {
-    "2026-12-30": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "10:00",
-       "20:00"
-      ]
-     ],
-     "source": "vallerey-piscine.fr, relevé le 21/12/2026"
-    },
     "2026-12-31": {
      "etat": "horaires",
      "creneaux": [
@@ -4832,6 +4805,10 @@
     "2027-01-08": {
      "etat": "inconnu",
      "raison": "non renseigné par paris.fr"
+    },
+    "2027-01-09": {
+     "etat": "inconnu",
+     "raison": "non renseigné par paris.fr"
     }
    },
    "lat": 48.875489,
@@ -4844,7 +4821,7 @@
      "modulable": true
     }
    ],
-   "bassins_le": "2026-12-30",
+   "bassins_le": "2026-12-31",
    "longueur_bassin_m": 50,
    "type_bassin": "découvrable en été"
   }
