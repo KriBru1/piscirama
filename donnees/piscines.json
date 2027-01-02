@@ -1,5 +1,5 @@
 {
- "genere_le": "2027-01-02T04:43:02.590Z",
+ "genere_le": "2027-01-02T11:24:37.697Z",
  "source": "https://www.paris.fr/lieux/piscines/tous-les-horaires",
  "jours": [
   "2027-01-02",
@@ -14,10 +14,14 @@
   "2027-01-11"
  ],
  "alertes": [
+  "contrôle fiche : Piscine Catherine Lagatu, 2027-01-02 : la fiche indique « fermé » (Incident technique), le tableau 07:00-18:00 → affichée fermée",
+  "contrôle fiche : Piscine Dunois, 2027-01-02 : la fiche indique 07:00-12:00 (Mouvement social), le tableau 07:00-18:00",
+  "contrôle fiche : Piscine Bertrand Dauvin, 2027-01-02 : la fiche indique « fermé » (Incident technique), le tableau 07:00-18:00 → affichée fermée",
   "Piscine Jean Taris, 2027-01-04 : case illisible",
   "Piscine Jean Taris, 2027-01-11 : case illisible",
   "Piscine Saint-Germain , 2027-01-04 : case illisible",
   "Piscine Saint-Germain , 2027-01-11 : case illisible",
+  "Piscine Dunois, 2027-01-02 : paris.fr se contredit : la fiche indique 07:00-12:00 (Mouvement social)",
   "Piscine Henry de Montherlant, 2027-01-04 : case illisible",
   "Piscine Henry de Montherlant, 2027-01-11 : case illisible"
  ],
@@ -1040,14 +1044,8 @@
    "fiche": "https://www.paris.fr/lieux/piscine-catherine-lagatu-5041",
    "jours": {
     "2027-01-02": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+     "etat": "fermee",
+     "raison": "fermeture indiquée sur la fiche paris.fr (Incident technique)"
     },
     "2027-01-03": {
      "etat": "horaires",
@@ -1946,14 +1944,8 @@
    "fiche": "https://www.paris.fr/lieux/piscine-dunois-2929",
    "jours": {
     "2027-01-02": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petites vacances scolaires : horaires d'ouverture grand public"
+     "etat": "inconnu",
+     "raison": "paris.fr se contredit : la fiche indique 07:00-12:00 (Mouvement social)"
     },
     "2027-01-03": {
      "etat": "horaires",
@@ -4227,14 +4219,8 @@
    "fiche": "https://www.paris.fr/lieux/piscine-bertrand-dauvin-2942",
    "jours": {
     "2027-01-02": {
-     "etat": "horaires",
-     "creneaux": [
-      [
-       "07:00",
-       "18:00"
-      ]
-     ],
-     "libelle": "Petite vacances scolaires : horaires d'ouverture grand public"
+     "etat": "fermee",
+     "raison": "fermeture indiquée sur la fiche paris.fr (Incident technique)"
     },
     "2027-01-03": {
      "etat": "horaires",
